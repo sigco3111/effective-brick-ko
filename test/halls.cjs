@@ -36,7 +36,7 @@ try{
       }
       ok(maxRate<10.344);ok.equal(H.schedule(g.now+11,{...r.room,still:true}).x,0);
       const view=A.camera(g,w,h);
-      const center=view.proj([0,1.74,-5.786]);ok.equal(P.target(g,...center.slice(0,2))?.title,'Board train');
+      const center=view.proj([0,1.74,-5.786]);ok.equal(P.target(g,...center.slice(0,2))?.title,'열차 타기');
       for(let dt=0;dt<16;dt+=.5){
          const q=H.schedule(g.now+dt,r.room),v=S.dots.visible(g.s,view,g.now+dt);
          const actors=v.near.concat(v.far).filter(a=>a.role==='train');

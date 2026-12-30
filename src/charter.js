@@ -4,39 +4,39 @@
 Sky.charter=(()=>{
  const R=Sky.rules,S=R.spots,clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
  const resources=[
-   ['Brick clay','Construction costs $3M less.','Clay −$3M','#f7ae70','cube'],
-   ['Sun ridge','Adds 2 power to the grid.','Sun +2','#ffdb61','sun'],
-   ['Orchard','Adds 1 trust each round.','Grove +1','#bcf783','tree'],
-   ['Archive','Adds 1 idea each round.','Ink +1','#94e4ff','book'],
-   ['Waterfront','Adds $2M each round.','Port +$2M','#5ae3e0','water']
+   ['벽돌 점토','건설 비용이 $3M 줄어요.','점토 −$3M','#f7ae70','cube'],
+   ['햇빛 능선','전력망에 전력 2를 더해요.','태양 +2','#ffdb61','sun'],
+   ['과수원','라운드마다 신뢰 1을 더해요.','숲 +1','#bcf783','tree'],
+   ['기록관','라운드마다 아이디어 1을 더해요.','잉크 +1','#94e4ff','book'],
+   ['해안','라운드마다 $2M을 더해요.','항구 +$2M','#5ae3e0','water']
  ].map(([name,detail,short,tint,icon],id)=>({name,detail,short,tint,icon,id}));
  // Lanes used by each district are traced all the way to the nearest station.
  const plans=[
-   [5, 1, 2,1,0,0,'Each adjacent Guild adds $1M.'],
-   [7, 2,-2,2,0,-1,'Cuts the next build costs by $1M per Guild, up to $3M.'],
-   [6, 1,-1,2,0,0,'Earn $1M per different neighboring district type.'],
-   [8, 0,-1,1,1,1,'Gain 4 trust on opening. Extra ideas beside medieval blocks.'],
-   [9, 0,-1,0,0,0,'Routes nearby commuters to its station. +1 idea per busy line.'],
-   [6,-1, 0,1,0,2,'Offsets industry. Adds $1M beside Finance.'],
-   [9, 4,-2,3,0,-1,'+1 trust beside a park. The exchange runs on power.'],
-   [12,1, 7,1,0,0,'Feeds the grid. +2 power beside a lab.'],
-   [12,3,-3,0,1,-1,'A local station. Earn $2M for every allied city.'],
-   [11,0,-3,2,3,0,'Research campus. +1 idea beside a power plant.']
+   [5, 1, 2,1,0,0,'붙어 있는 길드마다 $1M을 더해요.'],
+   [7, 2,-2,2,0,-1,'길드마다 다음 건설 비용을 $1M씩, 최대 $3M까지 깎아요.'],
+   [6, 1,-1,2,0,0,'이웃한 구역 종류마다 $1M을 벌어요.'],
+   [8, 0,-1,1,1,1,'개장하면 신뢰 4를 얻어요. 중세 블록 옆이면 아이디어가 더 붙어요.'],
+   [9, 0,-1,0,0,0,'주변 통근자를 역으로 모아요. 붐비는 노선마다 아이디어 +1.'],
+   [6,-1, 0,1,0,2,'산업 부담을 상쇄해요. 파이낸스 옆이면 $1M이 더해져요.'],
+   [9, 4,-2,3,0,-1,'공원 옆이면 신뢰 +1. 거래소는 전력으로 돌아가요.'],
+   [12,1, 7,1,0,0,'전력망에 전력을 보태요. 랩 옆이면 전력 +2.'],
+   [12,3,-3,0,1,-1,'동네 역이에요. 동맹 도시마다 $2M을 벌어요.'],
+   [11,0,-3,2,3,0,'연구 캠퍼스예요. 발전소 옆이면 아이디어 +1.']
  ].map(([cost,cash,grid,trips,ideas,trust,detail],id)=>({id,...R.cards[id],cost,cash,grid,trips,ideas,trust,detail}));
  const facilities=[
-   {name:'Solar canopy',short:'Solar',icon:'sun',tint:'#ffe370',grid:2,detail:'Adds 3 lanes on every adjoining road, 2 power, $1M and 1 idea per round.'},
-   {name:'Walk-in clinic',short:'Clinic',icon:'heart',tint:'#ffac99',grid:-1,detail:'+1 trust per district served. Costs 1 power and $1M per round.'},
-   {name:'Public library',short:'Library',icon:'book',tint:'#82deff',grid:-2,detail:'+1 idea per district served. Costs 2 power and $1M per round.'}
+   {name:'태양광 차양',short:'태양',icon:'sun',tint:'#ffe370',grid:2,detail:'붙어 있는 도로마다 차로 3, 전력 2, 라운드마다 $1M과 아이디어 1을 더해요.'},
+   {name:'동네 의원',short:'의원',icon:'heart',tint:'#ffac99',grid:-1,detail:'돌보는 구역마다 신뢰 +1. 라운드마다 전력 1과 $1M이 들어요.'},
+   {name:'공공 도서관',short:'도서관',icon:'book',tint:'#82deff',grid:-2,detail:'돌보는 구역마다 아이디어 +1. 라운드마다 전력 2와 $1M이 들어요.'}
  ];
  // A zoning permit is independent of construction. Air rights over the
  // central intersection create homes, shops or studios without replacing
  // the district or consuming another build. Every resident needs one real
  // job within two streets (bridges count twice), or on a direct cable line.
  const zones=[
-   {name:'Clear',icon:'close',slots:0,grid:0,tint:'#e1e7e7',hint:'Remove the zoning. Keeps the district and its public works.'},
-   {name:'Homes',icon:'city',slots:3,grid:-1,tint:'#ffc375',hint:'Three residents. Each one without a job costs 1 trust per round.'},
-   {name:'Shops',icon:'money',slots:3,grid:-1,tint:'#91f5d5',hint:'Three jobs. Each worker earns $1M. An empty post costs $1M.'},
-   {name:'Studios',icon:'idea',slots:2,grid:-2,tint:'#c6b4ff',hint:'Two jobs. Each worker earns 1 idea. An empty post costs $1M.'}
+   {name:'지우기',icon:'close',slots:0,grid:0,tint:'#e1e7e7',hint:'용도 지정을 해제해요. 구역과 공공 시설은 그대로 남아요.'},
+   {name:'주거',icon:'city',slots:3,grid:-1,tint:'#ffc375',hint:'주민 셋. 일자리가 없는 주민마다 라운드마다 신뢰 1이 줄어요.'},
+   {name:'상점',icon:'money',slots:3,grid:-1,tint:'#91f5d5',hint:'일자리 셋. 일하는 주민마다 $1M을 벌어요. 빈자리는 $1M이 들어요.'},
+   {name:'작업실',icon:'idea',slots:2,grid:-2,tint:'#c6b4ff',hint:'일자리 둘. 일하는 주민마다 아이디어 1을 벌어요. 빈자리는 $1M이 들어요.'}
  ];
  const district=(c,n)=>S[n]?.core===-1&&c.owner[n]===0;
  const permit=(c,id)=>free(c)||!id?0:2;
@@ -105,35 +105,35 @@ Sky.charter=(()=>{
     return stats
  }
  const facility=(c,n)=>c.retro[n]?facilities[c.facility?.[n]||0]:null;
- const fields=['Trade','Energy','Civic'],tints=['#58dddb','#a7b3ff','#c9f873'];
+ const fields=['교역','에너지','시빅'],tints=['#58dddb','#a7b3ff','#c9f873'];
  const tech=[
-   ['Steel trusses',4,'Every new district costs $2M less.'],
-   ['Through lines',8,'All streets gain 2 lanes. Stations produce an extra idea.'],
-   ['Common market',13,'Allied cities each pay $3M per round. Enables Open Strait.'],
-   ['Microgrids',4,'Mills and solar plants each supply 3 more power.'],
-   ['Deep survey',8,'Two free scans per round, anywhere. Labs and archives give an extra idea.'],
-   ['Star lens',13,'Entire grid gains 4 power. Enables Solar Crown.'],
-   ['Public kitchens',4,'Gain 8 trust now and 1 per round.'],
-   ['Green streets',8,'Parks become transit stops and cost $2M less.'],
-   ['Civic dividend',13,'Every retrofit generates 1 trust per round. Enables Garden Union.']
+   ['강철 트러스',4,'새 구역마다 비용이 $2M 줄어요.'],
+   ['직통 노선',8,'모든 거리에 차로가 2 늘어요. 역은 아이디어를 하나 더 만들어요.'],
+   ['공동 시장',13,'동맹 도시마다 라운드마다 $3M을 내요. 열린 해협을 열 수 있어요.'],
+   ['마이크로그리드',4,'방앗간과 태양광 발전소가 전력을 3씩 더 공급해요.'],
+   ['정밀 조사',8,'라운드마다 어디든 무료 조사 두 번. 랩과 기록관은 아이디어를 하나 더 줘요.'],
+   ['별 렌즈',13,'전력망 전체가 전력 4를 얻어요. 태양 왕관을 열 수 있어요.'],
+   ['공공 부엌',4,'지금 신뢰 8을 얻고 라운드마다 1씩 더 얻어요.'],
+   ['초록 거리',8,'공원이 교통 정류장이 되고 비용이 $2M 줄어요.'],
+   ['시민 배당',13,'개조할 때마다 라운드마다 신뢰 1이 생겨요. 가든 유니언을 열 수 있어요.']
  ].map(([name,cost,desc],id)=>({id,name,cost,desc,req:id%3?id-1:-1,field:Math.floor(id/3)}));
  const taxes=[
-   ['Balanced',0,0,0,'No bonus or levy.'],
-   ['Exports',4,0,-3,'+$4M, −3 trust per round.'],
-   ['Academies',-3,2,0,'−$3M, +2 ideas per round.'],
-   ['Welfare',-3,0,2,'−$3M, +2 trust per round.']
+   ['균형',0,0,0,'보너스도 부담금도 없어요.'],
+   ['수출',4,0,-3,'+$4M, 라운드마다 신뢰 −3.'],
+   ['아카데미',-3,2,0,'−$3M, 라운드마다 아이디어 +2.'],
+   ['복지',-3,0,2,'−$3M, 라운드마다 신뢰 +2.']
  ].map(([name,cash,ideas,trust,desc])=>({name,cash,ideas,trust,desc}));
  const cities=[
-   {name:'Ochre Works',short:'Ochre',tint:'#ffab69',trade:'Buy batteries',reward:'+4 power for four rounds.',fee:4,pledge:'Permanent +4 power.',start:0,id:1,
-     bio:'Foundry owners. They follow mineral seams, then move for the port.'},
-   {name:'Violet Quay',short:'Violet',tint:'#d8a5ff',trade:'Fund a voyage',reward:'+5 ideas now.',fee:5,pledge:'Permanent +2 ideas per round.',start:29,id:2,
-     bio:'Sailors and scholars. They scout the shore and buy up libraries.'}
+   {name:'오커 웍스',short:'오커',tint:'#ffab69',trade:'배터리 사기',reward:'네 라운드 동안 전력 +4.',fee:4,pledge:'영구 전력 +4.',start:0,id:1,
+     bio:'주물 공장 주인들. 광맥을 따라 움직이다 항구를 위해 이주했어요.'},
+   {name:'바이올렛 키',short:'바이올렛',tint:'#d8a5ff',trade:'항해 후원',reward:'지금 아이디어 +5.',fee:5,pledge:'라운드마다 영구 아이디어 +2.',start:29,id:2,
+     bio:'선원과 학자들. 해안을 살피고 도서관을 사들여요.'}
  ];
  // The two navies have separate cargo manifests. Choose the supplier by
  // developed shoreline, never by information still hidden by the survey fog.
  const orders=[
-    [['Winter grain',0,2],['Power cells',7,1],['Engine parts',1,0]],
-    [['Visiting scholars',3,9],['Mail by rail',4,6],['Seed exchange',5,8]]
+    [['겨울 곡물',0,2],['전지',7,1],['엔진 부품',1,0]],
+    [['방문 학자',3,9],['철도 우편',4,6],['종자 교환',5,8]]
  ];
  const trades=c=>c.hard?3:2;
  const shipment=(c,i)=>orders[i][Math.floor(rng(c.seed,i,491)*orders[i].length)];
@@ -154,27 +154,27 @@ Sky.charter=(()=>{
     return {title:offer[0],types,ports,select,slot,id,live:r.pier>=0}
  }
  const goals=[
-   ['Open Strait','Unite the merchants of both shores.','link'],
-   ['Solar Crown','Run a city on the light of a second sun.','sun'],
-   ['Garden Union','Guarantee a green street for every Dot.','tree']
+   ['열린 해협','두 해안의 상인을 하나로 모으세요.','link'],
+   ['태양 왕관','두 번째 태양의 빛으로 도시를 돌리세요.','sun'],
+   ['가든 유니언','점마다 초록 거리를 마련하세요.','tree']
  ].map(([name,desc,icon],id)=>({name,desc,id,icon}));
  const incidents=[
-   ['High tide','A spring surge is rolling in. The pier kitchens need another pair of hands.',
-      ['Open the hall',-5,0,9],['Auction dry berths',8,0,-4]],
-   ['The night shift','Tired engineers have found a shortcut. Their names belong somewhere on the patent.',
-      ['Public patent',0,4,2],['Exclusive rights',11,0,-2]],
-   ['A warm machine','The town computer can reroute surplus heat to the pool or stay on overnight.',
-      ['Heat the pool',-2,0,8],['Run simulations',0,6,-2]],
-   ['The last acre','A well-meaning club offers to buy an orchard to measure the value of an orchard.',
-      ['Keep the fruit',-3,0,9],['Measure it',6,3,-2]],
-   ['One more bridge','A model of a bridge appears at the door. So does the bill.',
-      ['Fund a trial',-6,7,1],['Sell tiny bridges',8,0,0]],
-   ['In good hands','A retiring cartographer left an atlas and a modest fortune to the city.',
-      ['Train apprentices',0,5,1],['Share the estate',5,0,6]]
+   ['만조','봄 조수가 밀려와요. 부두 부엌에 일손이 하나 더 필요해요.',
+      ['홀 열기',-5,0,9],['마른 선석 경매',8,0,-4]],
+   ['야간 근무','지친 기술자들이 지름길을 찾았어요. 그 이름은 특허 어딘가에 들어가야 해요.',
+      ['공개 특허',0,4,2],['독점권',11,0,-2]],
+   ['따뜻한 기계','마을 컴퓨터가 남는 열을 수영장으로 돌리거나 밤새 켜 둘 수 있어요.',
+      ['수영장 데우기',-2,0,8],['시뮬레이션 돌리기',0,6,-2]],
+   ['마지막 한 에이커','선의의 클럽이 과수원의 가치를 재겠다며 과수원을 사겠대요.',
+      ['열매 지키기',-3,0,9],['가치 재기',6,3,-2]],
+   ['다리 하나 더','문 앞에 다리 모형이 놓였어요. 청구서도 같이요.',
+      ['시험 후원',-6,7,1],['작은 다리 팔기',8,0,0]],
+   ['좋은 손에','은퇴한 지도 제작자가 지도책과 적잖은 재산을 도시에 남겼어요.',
+      ['견습생 기르기',0,5,1],['유산 나누기',5,0,6]]
  ];
  const finds=[
-   ['A sealed kiln',7,0,0],['A star table',0,4,0],['A tiny library',0,2,3],
-   ['The oldest seed',0,0,7],['Shipwreck',5,2,0],['The first brick',3,1,4]
+   ['봉인된 가마',7,0,0],['별자리 탁자',0,4,0],['작은 도서관',0,2,3],
+   ['가장 오래된 씨앗',0,0,7],['난파선',5,2,0],['첫 벽돌',3,1,4]
  ];
  function rng(seed,a,b=0){
     let v=(seed^Math.imul(a+31,0x91e10da5)^Math.imul(b+17,0xe52116fb))>>>0;
@@ -227,7 +227,7 @@ Sky.charter=(()=>{
    c.seen[18]=c.seen[11]=true;c.relic[18]=c.relic[11]=-1;
    c.deck=shuffle(c,incidents.map((_,i)=>i),97);
    c.hand=[0,4,6];c.bag=shuffle(c,plans.map(p=>p.id).filter(i=>!c.hand.includes(i)),7);
-   changes(c,'Charter granted. Survey a striped parcel or build beside a city block.');
+   changes(c,'헌장이 내려졌어요. 줄무늬 구획을 조사하거나 도시 블록 옆에 지으세요.');
    forecast(c);return c
  }
  // A line is a simple path through up to six districts. Base-31 digits
@@ -366,13 +366,13 @@ Sky.charter=(()=>{
  function projects(c,A=audit(c)){
     return goals.map(p=>{
        const req=(label,x,y)=>({label,val:x,need:y,ok:x>=y});
-       const rows=[req('New districts',A.lots,8),req(tech[2+3*p.id].name,+has(c,2+3*p.id),1)];
-       if(p.id===0)rows.push(req('Allied cities',allies(c),2),req('Bazaars, Finance or Aeroports',A.count[2]+A.count[6]+A.count[8],2));
-       if(p.id===0&&c.hard)rows.push(req('Port orders for both cities',c.rivals.filter(r=>r.pier>=0).length,2));
-       if(p.id===1)rows.push(req('Helio districts',A.count[7],1),req('Quantum Labs',A.count[9],1),req('Spare power',A.grid,6));
-       if(p.id===2)rows.push(req('Terrace Parks',A.count[5],2),req('Trust',c.trust,85),req('Excess traffic',A.jams,0));
+       const rows=[req('새 구역',A.lots,8),req(tech[2+3*p.id].name,+has(c,2+3*p.id),1)];
+       if(p.id===0)rows.push(req('동맹 도시',allies(c),2),req('바자르, 파이낸스, 에어로포트',A.count[2]+A.count[6]+A.count[8],2));
+       if(p.id===0&&c.hard)rows.push(req('두 도시의 항구 주문',c.rivals.filter(r=>r.pier>=0).length,2));
+       if(p.id===1)rows.push(req('헬리오 구역',A.count[7],1),req('퀀텀 랩스',A.count[9],1),req('여유 전력',A.grid,6));
+       if(p.id===2)rows.push(req('테라스 공원',A.count[5],2),req('신뢰',c.trust,85),req('과도한 교통',A.jams,0));
        if(p.id===2)rows[4].ok=A.jams===0;
-       if(c.hard)rows.push(req('Residents at work',A.workers.filled,employedGoal));
+       if(c.hard)rows.push(req('일하는 주민',A.workers.filled,employedGoal));
        const done=rows.filter(r=>r.ok).length;
        return {...p,rows,done,ready:done===rows.length}
     })
@@ -462,12 +462,12 @@ Sky.charter=(()=>{
     gain(c,a.cash,a.ideas,a.trust);
     if(c.cash<0){c.trust=Math.max(0,c.trust+2*c.cash);c.cash=0}
     for(const r of c.rivals){r.power+=rivalsScore(c,r);expand(c,r)}
-    if(!c.trust)return loss(c,'Public trust ran out. Add parks or cut traffic before building high-rises.');
+    if(!c.trust)return loss(c,'공적 신뢰가 바닥났어요. 고층을 짓기 전에 공원을 늘리거나 교통을 줄이세요.');
     const won=projects(c).find(v=>v.ready);
     const leader=c.rivals.find(r=>!r.allied&&r.power>=c.threat);
     if(c.turn===c.limit||leader){
        if(won)return found(c,won.id);
-       return loss(c,leader?cities[leader.i].name+' won the mandate. Offer a pact or a blockade to slow the race.':'The mandate expired. Complete one project before the final round ends.')
+       return loss(c,leader?cities[leader.i].name+' 권한을 얻었어요. 협약이나 봉쇄로 경주를 늦추세요.':'권한이 만료됐어요. 마지막 라운드가 끝나기 전에 사업 하나를 마치세요.')
     }
     c.turn++;c.amended=0;c.permit=-1;c.scans=has(c,4)?2:1;c.redraw=false;
     c.hand=draw(c);c.event=c.turn%4===0?c.deck.shift():-1;
@@ -475,74 +475,74 @@ Sky.charter=(()=>{
  }
  // A single validator powers tooltips, input, AI play tests and deterministic replay.
  function check(c,op,n,id){
-    if(terminal(c))return 'The charter has ended';
-    if(!Number.isSafeInteger(n)||!Number.isSafeInteger(id))return 'Unknown plan';
+    if(terminal(c))return '헌장이 끝났어요';
+    if(!Number.isSafeInteger(n)||!Number.isSafeInteger(id))return '알 수 없는 계획';
     const site=S[n],r=c.rivals[n],p=tech[n];
-    const needs=v=>v>c.cash?'Need $'+(v-c.cash)+'M more':'';
-    if(free(c)&&op!=='build'&&op!=='retro'&&op!=='line'&&op!=='zone')return 'Utopia is open';
+    const needs=v=>v>c.cash?'필요 $'+(v-c.cash)+'M 더':'';
+    if(free(c)&&op!=='build'&&op!=='retro'&&op!=='line'&&op!=='zone')return '유토피아가 열렸어요';
     switch(op){
        case 'zone':
-          if(!district(c,n))return 'Choose one of your new districts';
-          if(!zones[id])return 'Unknown zone';
-          if(!free(c)&&c.permit!==-1)return 'Next permit in round '+(c.turn+1);
-          if(c.zones[n]===id)return id?'Already zoned here':'No zone to clear';
+          if(!district(c,n))return '새 구역 중 하나를 고르세요';
+          if(!zones[id])return '알 수 없는 용도';
+          if(!free(c)&&c.permit!==-1)return '다음 허가 라운드 '+(c.turn+1);
+          if(c.zones[n]===id)return id?'이미 용도가 지정됐어요':'해제할 용도가 없어요';
           return needs(permit(c,id));
        case 'line':{
-          if(n<0||n>1)return 'Unknown cable line';
-          if(c.amended&(1<<n)&&!free(c))return 'Reopen editing next round';
+          if(n<0||n>1)return '알 수 없는 케이블 노선';
+          if(c.amended&(1<<n)&&!free(c))return '다음 라운드에 다시 편집하세요';
           const a=decodeLine(id);
-          if(!validLine(c,a))return a?.length===1?'Select a second stop':'Connect neighboring districts';
-          if(id===encodeLine(c.lines[n]))return 'Route unchanged';
+          if(!validLine(c,a))return a?.length===1?'두 번째 정류장을 고르세요':'이웃한 구역을 연결하세요';
+          if(id===encodeLine(c.lines[n]))return '노선이 그대로예요';
           return needs(fare(c,n,a))
        }
        case 'build':
-          if(!site||!plans[id]||site.core>=0)return 'Choose a buildable parcel';
+          if(!site||!plans[id]||site.core>=0)return '지을 수 있는 구획을 고르세요';
           if(free(c))return '';
-          if(!c.seen[n])return 'Survey this parcel first';
-          if(c.owner[n]!==-1)return 'This parcel is already in use';
-          if(!frontier(c,n))return 'Connect to your city first';
+          if(!c.seen[n])return '이 구획을 먼저 조사하세요';
+          if(c.owner[n]!==-1)return '이미 쓰고 있는 구획이에요';
+          if(!frontier(c,n))return '먼저 내 도시와 연결하세요';
           return needs(price(c,n,id));
        case 'scan':
-          if(!canScan(c,n))return 'Scout the neighboring parcel first';
+          if(!canScan(c,n))return '이웃 구획을 먼저 살피세요';
           return needs(c.scans?0:3);
-       case 'swap':return c.redraw?'One redraw per round':n<0||n>2?'Pick a card':'';
+       case 'swap':return c.redraw?'라운드마다 한 번 새로 뽑기':n<0||n>2?'카드를 고르세요':'';
        case 'retro':
-          if(!site||site.core>=0||c.owner[n]!==0)return 'Choose one of your districts';
-          if(!facilities[id])return 'Unknown service';
-          if(c.retro[n]&&(!free(c)||id===c.facility[n]))return 'Already installed';
+          if(!site||site.core>=0||c.owner[n]!==0)return '내 구역 중 하나를 고르세요';
+          if(!facilities[id])return '알 수 없는 서비스';
+          if(c.retro[n]&&(!free(c)||id===c.facility[n]))return '이미 설치했어요';
           return needs(free(c)?0:6);
        case 'annex':
-          if(!site||c.owner[n]<1||cities.some(q=>q.start===n))return 'Protected capital';
-          if(!neighbor(c,n))return 'Reach their border first';
+          if(!site||c.owner[n]<1||cities.some(q=>q.start===n))return '보호된 수도';
+          if(!neighbor(c,n))return '먼저 그들의 경계에 닿으세요';
           return needs(signPrice(c,n));
        case 'study':
-          if(!p||has(c,n))return 'Already learned';
-          if(p.req>=0&&!has(c,p.req))return 'Requires '+tech[p.req].name;
-          return p.cost>c.ideas?'Need '+(p.cost-c.ideas)+' more ideas':'';
-       case 'tax':return !taxes[n]||c.tax===n?'Policy in force':'';
+          if(!p||has(c,n))return '이미 익혔어요';
+          if(p.req>=0&&!has(c,p.req))return '필요 '+tech[p.req].name;
+          return p.cost>c.ideas?'필요 '+(p.cost-c.ideas)+' more ideas':'';
+       case 'tax':return !taxes[n]||c.tax===n?'시행 중인 정책':'';
        case 'export':{
-          if(!r||r.pier>=0)return 'Already delivering';
-          if(r.allied)return 'Treaty signed';
-          if(r.frozen>=c.turn)return 'Blockade in effect';
-          if(r.power+4>=c.threat)return 'Would forfeit mandate';
-          if(!shipping(c,n).ports.includes(id))return 'Choose a supplier on the water';
+          if(!r||r.pier>=0)return '이미 배송 중이에요';
+          if(r.allied)return '조약을 맺었어요';
+          if(r.frozen>=c.turn)return '봉쇄가 진행 중이에요';
+          if(r.power+4>=c.threat)return '권한을 잃게 돼요';
+          if(!shipping(c,n).ports.includes(id))return '물 위의 공급자를 고르세요';
           return ''
        }
        case 'deal':case 'pact':case 'block':
-          if(!r||r.allied)return 'Already allied';
-          if(r.next>c.turn)return 'Available in round '+r.next;
-          if(op==='pact'&&c.hard&&r.pier<0)return 'Supply a port order first';
-          if(op==='pact'&&r.deals<trades(c))return 'Needs '+trades(c)+' trade credits';
+          if(!r||r.allied)return '이미 동맹이에요';
+          if(r.next>c.turn)return '사용 가능 라운드 '+r.next;
+          if(op==='pact'&&c.hard&&r.pier<0)return '항구 주문을 먼저 공급하세요';
+          if(op==='pact'&&r.deals<trades(c))return '필요 '+trades(c)+' trade credits';
           return needs(op==='pact'?8:op==='block'?4:cities[n].fee);
        case 'event':
-          if(c.event<0||n!==0&&n!==1)return 'No pending motion';
+          if(c.event<0||n!==0&&n!==1)return '계류 중인 안건이 없어요';
           return needs(-incidents[c.event][2+n][1]);
        case 'award':
-          if(n<0||n>2||c.rewards.includes(n))return 'Already collected';
+          if(n<0||n>2||c.rewards.includes(n))return '이미 받았어요';
           return '';
-       case 'found':return projects(c)[n]?.ready?'':'Requirements not yet met';
+       case 'found':return projects(c)[n]?.ready?'':'조건이 아직 안 갖춰졌어요';
        case 'grant':return '';
-       default:return 'Unknown operation'
+       default:return '알 수 없는 작업'
     }
  }
  function place(c,op,n,id){
@@ -578,14 +578,14 @@ Sky.charter=(()=>{
        case 'zone':{
           place(c,op,n,id);
           const w=employment(c);
-          line=site.name+' · '+(id?zones[id].name+' opened':'Cleared')+' · '+w.filled+' of '+w.homes+' residents at work.';
+          line=site.name+' · '+(id?zones[id].name+' opened':'해제됨')+' · '+w.filled+' of '+w.homes+' 일하는 주민.';
           break
        }
        case 'line':{
           const a=decodeLine(id);
           c.cash-=fare(c,n,a);c.lines[n]=a;
           if(!free(c))c.amended|=1<<n;
-          line=(n?'Coral':'Jade')+' line · '+(a.length?a.map(j=>S[j].name).join(' – '):'Service closed.');
+          line=(n?'코랄':'제이드')+' line · '+(a.length?a.map(j=>S[j].name).join(' – '):'서비스가 닫혔어요.');
           break
        }
        case 'scan':{
@@ -598,30 +598,30 @@ Sky.charter=(()=>{
        }
        case 'build':case 'retro':case 'annex':
           place(c,op,n,id);advance=true;
-          line=site.name+' · '+plans[c.slots[n]].name+({build:' opened',retro:' · '+(facilities[id]?.name||'Public works')+' installed',annex:' joined the city'})[op]+'.';break;
+          line=site.name+' · '+plans[c.slots[n]].name+({build:' opened',retro:' · '+(facilities[id]?.name||'공공 사업')+' installed',annex:' 도시에 합류했어요'})[op]+'.';break;
        case 'grant':
-          gain(c,6,1,1);advance=true;line='Municipal grant  +$6M · +1 idea · +1 trust';break;
+          gain(c,6,1,1);advance=true;line='시 보조금  +$6M · 아이디어 +1 · 신뢰 +1';break;
        case 'swap':
-          c.hand[n]=draw(c,1)[0];c.redraw=true;line='New plan · '+plans[c.hand[n]].name;break;
+          c.hand[n]=draw(c,1)[0];c.redraw=true;line='새 계획 · '+plans[c.hand[n]].name;break;
        case 'tax':
-          c.tax=n;line='Policy · '+taxes[n].name;break;
+          c.tax=n;line='정책 · '+taxes[n].name;break;
        case 'study':
           c.tech.push(n);c.ideas-=tech[n].cost;
           if(n===6)gain(c,0,0,8);
           if(n===4)c.scans++;
-          line='Researched '+tech[n].name+'.';break;
+          line='연구 완료 '+tech[n].name+'.';break;
        case 'export':
           r.pier=id;r.deals++;r.power+=4;
-          line=shipping(c,n).title+' from '+S[id].name+' · +$2M per round · '+cities[n].short+' +4 mandate.';break;
+          line=shipping(c,n).title+' from '+S[id].name+' · 라운드마다 +$2M · '+cities[n].short+' +4 mandate.';break;
        case 'deal':
           c.cash-=cities[n].fee;r.next=c.turn+2;r.deals++;
           if(n===0)r.until=Math.max(r.until,c.turn+3);else c.ideas+=5;
           line=cities[n].short+' · '+cities[n].reward;break;
        case 'block':
           c.cash-=4;r.frozen=c.turn+2;r.next=c.turn+3;r.pier=-1;r.deals=Math.max(0,r.deals-1);gain(c,0,0,-5);
-          forecast(c);line='Blockade · '+cities[n].short+' loses three rounds.';break;
+          forecast(c);line='봉쇄 · '+cities[n].short+' 세 라운드를 잃어요.';break;
        case 'pact':
-          c.cash-=8;r.allied=true;r.target=-1;line=cities[n].name+' joined the federation.';break;
+          c.cash-=8;r.allied=true;r.target=-1;line=cities[n].name+' 연방에 합류했어요.';break;
        case 'found':found(c,n);break;
        case 'event':{
           const choice=incidents[c.event][2+n];
@@ -629,7 +629,7 @@ Sky.charter=(()=>{
        }
        case 'award':{
           const reward=[[0,4,0],[6,0,0],[0,0,7]][n];
-          gain(c,...reward);c.rewards.push(n);line='Field bonus · '+delta(...reward);break
+          gain(c,...reward);c.rewards.push(n);line='현장 보너스 · '+delta(...reward);break
        }
     }
     if(line)changes(c,line);
@@ -642,7 +642,7 @@ Sky.charter=(()=>{
        const last=c.history.findLast(q=>q[0]==='tax')?.[1]??0;
        if(n!==last)c.history.push([op,n,id])
     }else if(!free(c)||op==='found')c.history.push([op,n,id]);
-    if(!c.trust&&!free(c))loss(c,'The council recalled you when trust reached zero.');
+    if(!c.trust&&!free(c))loss(c,'신뢰가 0이 되어 의회가 소환했어요.');
     else if(advance)closeRound(c);
     return true
  }

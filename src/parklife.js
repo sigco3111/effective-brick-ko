@@ -8,7 +8,7 @@ Sky.parklife=(()=>{
  const bulbs=shine(0xffda84),white=shine(0xfff4c8),H=tau*.25;
  const marble=[0xd74e51,0xde783a,0xf1af39,0x89c14a,0x21a795,0x2389b5,0x6955a4,0xb25088];
  const pitches=[48,51,53,55,58,60,63,65],start=.352,spacing=.434;
- const hasLyre=(s,n)=>R.openCity(s)&&s.slots[n]===-1&&Sky.utopia.gardens(n)[0]==='The Lyre';
+ const hasLyre=(s,n)=>R.openCity(s)&&s.slots[n]===-1&&Sky.utopia.gardens(n)[0]==='리라';
  function patch(m,x,z,w,d=1,col=teal){
     m.at(x,0,z,d===1?0:Math.PI,1,()=>{
        m.box(0,.047,0,w,.073,.116,oak);
@@ -172,7 +172,7 @@ Sky.parklife=(()=>{
  function seats(p){
     const k=Sky.utopia.gardens(p.n)[0],list=[];
     const point=(x,y,z,yaw,role='',id=-1)=>list.push({x:p.x+x,y,z:p.z+z,yaw,role,id});
-    if(k==='The Lyre'){
+    if(k==='리라'){
        for(let j=0;j<12;j++){
           const a=((j%2?1:-1)*(2+(j*3)%8)+.5)*.123,step=(j*19)%5;
           const rad=1.589+.284*step;
@@ -180,9 +180,9 @@ Sky.parklife=(()=>{
        }
        for(let i=-1;i<=1;i++)point(i*.377,.058,-1.073-.137*Math.abs(i),-i*.4,'recital',i===0?12:-1)
     }
-    if(k==='The Orangery')for(let i of [-1,1])point(.125*i,.024,1.563+.071*i,-i*H);
-    if(k==='Solstice Court')for(let i of [-1,1])point(-.782,.033,2.092+.098*i,-.263);
-    if(k==='Rain Garden')for(let i of [-1,1])point(.957+i*.139,.055,1.548+i*.049,i*H);
+    if(k==='오렌지 온실')for(let i of [-1,1])point(.125*i,.024,1.563+.071*i,-i*H);
+    if(k==='지점의 정원')for(let i of [-1,1])point(-.782,.033,2.092+.098*i,-.263);
+    if(k==='비의 정원')for(let i of [-1,1])point(.957+i*.139,.055,1.548+i*.049,i*H);
     return list
  }
  function place(g){
@@ -215,7 +215,7 @@ Sky.parklife=(()=>{
     if(j<0)return;
     const p=R.spots[n],edge=Math.abs(eye[0]-p.x);
     if(edge>.224&&eye[2]-p.z>1)return;
-    return {title:'Play stone '+(j+1),run:()=>sound(g,n,j)}
+    return {title:'돌 연주 '+(j+1),run:()=>sound(g,n,j)}
  }
  function performance(m,cam){
     const a=cam.lyre;

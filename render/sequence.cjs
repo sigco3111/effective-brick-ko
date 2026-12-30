@@ -5,7 +5,7 @@ const fps=30,at=t=>Math.round(t*fps),duration=72;
 const spans={deal:[0,5.6],locals:[5.6,9.6],exchange:[9.6,14.9],keep:[14.9,18.15],letter:[18.15,25.67],train:[25.67,31.18],station:[31.18,37.1],ascend:[37.1,45.6],bakery:[45.6,50.18],boat:[50.18,58.98],ferry:[58.98,72]};
 const captions=[
  [2.1,1,'BUILD','Swipe right to build a whole district. Swipe left to bank cash.'],
- [5.6,2,'MEET','Meet Penn. Every district has a Dot with a job to do.'],
+ [5.6,2,'만나기','Meet Penn. Every district has a Dot with a job to do.'],
  [9.6,2,'EXPLORE','That skybridge was on the card. Now it’s overhead.'],
  [11.75,2,'EXPLORE','Step inside the Exchange and ring the opening bell.'],
  [14.9,3,'CONNECT','Build Castle Ward beside the towers for a cross-era bonus.'],
@@ -16,7 +16,7 @@ const captions=[
  [31.18,6,'AIR MAIL','Echo wrote back. She’s opened a new stop on the pier.'],
  [34.2,6,'MOONLIGHT','Moonlight Station stays here when we start a new city.'],
  [37.1,7,'ASCEND','A lab and a solar district will get us over 100 progress.'],
- [42.43,7,'UTOPIA','Five builds. Welcome to post-singularity utopia.'],
+ [42.43,7,'유토피아','Five builds. Welcome to post-singularity utopia.'],
  [45.6,8,'NIGHT SHIFT','Oat has a problem. A train full of people just ordered toast.'],
  [50.18,9,'SET SAIL','We’re taking fresh rolls down the river in the Amity Belle.'],
  [54.4,9,'DELIVER','At Echo’s pier, unload before the bread gets cold.'],

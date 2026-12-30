@@ -229,7 +229,7 @@ Sky.carriage=(()=>{
     if(key==='rail.wave'){
        b.wave=g.now;
        G.cue(g,b.guest===12?'key72':'chime2');
-       G.note(g,b.guest===12?(b.solved?'Echo  “That’s my favourite part.”':'Echo  “Can you play the time?”'):'Skip  “The clock knows the tune.”','rail');
+       G.note(g,b.guest===12?(b.solved?'에코  "내가 제일 좋아하는 부분이야."':'에코  "그 시각을 연주해 줄래?"'):'스킵  "시계가 그 곡을 알아."','rail');
        return true
     }
     if(key!=='rail.1'&&key!=='rail.2')return false;
@@ -241,7 +241,7 @@ Sky.carriage=(()=>{
        b.solved=true;b.code='';b.wave=g.now;
        const ours=b.guest===12&&g.tune;
        G.cue(g,ours?'pianoAnswer'+g.tune:'pianoTrain');
-       G.note(g,ours?'Echo  “That’s our tune!”':b.guest===12?'Echo  “You saved me the walk home.”':'Skip  “Next stop, the piano bar.”','bell')
+       G.note(g,ours?'에코  "우리 곡이야!"':b.guest===12?'에코  "집까지 걷지 않아도 됐어."':'스킵  "다음 역, 피아노 바."','bell')
     }
     return true
  }
@@ -253,11 +253,11 @@ Sky.carriage=(()=>{
        return t>.015&&Sky.mesh.dot(q,q)-t*t<r*r
     };
     const o=cam.mates[0];
-    if(hit([o.x,o.y+.072,o.z],.05))return {title:'Wave to '+(o.id===12?'Echo':'Skip'),run:()=>turn(g,'rail.wave')};
+    if(hit([o.x,o.y+.072,o.z],.05))return {title:'손 흔들 대상 '+(o.id===12?'에코':'스킵'),run:()=>turn(g,'rail.wave')};
     const p=Sky.rail.at(cam.cabin.loop,cam.rail);
     for(const [i,[x,y,z]] of grips.entries()){
        if(hit(transform(p,x,y-.028,z),.017)){
-          const title='Ring bell '+(i+1);
+          const title='종 울리기 '+(i+1);
           return {title,run:()=>turn(g,'rail.'+(i+1))}
        }
     }

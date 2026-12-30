@@ -171,7 +171,7 @@ Sky.game=(()=>{
    const print=!!held&&!g.still&&(previewLevel(g)>.54||start>.76);
    if(!R.act(s,kind,kind==='build'?g.site:arg)){
      if(kind==='swap'||kind==='build'){
-       note(g,kind==='swap'?'One free swap per phase':old.blocked||'Site unavailable','lock');
+       note(g,kind==='swap'?'단계마다 무료 교체 한 번':old.blocked||'부지를 쓸 수 없어요','lock');
        g.bump=g.now;cue(g,'disabled')
      }return false
    }
@@ -195,15 +195,15 @@ Sky.game=(()=>{
       if(!before)focus(g,.427);
       centerSite(g,g.site,.427);
       if(s.stage!==phase||old.id===4&&s.levels[4]===1){
-        if(old.id===4&&s.levels[4]===1)note(g,'Metro open   /   Ride in Roam','rail');
-        else if(s.stage!==phase)note(g,R.stages[s.stage]+'   /   New swap ready','evolve')
+        if(old.id===4&&s.levels[4]===1)note(g,'메트로 개통   /   탐험에서 타기','rail');
+        else if(s.stage!==phase)note(g,R.stages[s.stage]+'   /   새 교체 준비','evolve')
       }
    }else if(kind==='pass'){
       centerSite(g,g.site);
-      if(!before)note(g,'Passed   +'+R.money(s.budget-cash)+'   /   1 day','wallet')
+      if(!before)note(g,'패스   +'+R.money(s.budget-cash)+'   /   1일','wallet')
    }else if(kind==='swap'||kind==='reserve'||kind==='plan'){
       centerSite(g,g.site,.415);
-      if(!before)note(g,'Swapped   /   No time spent','swap')
+      if(!before)note(g,'교체됨   /   시간 소모 없음','swap')
    }
    if(g.post&&(g.post.active>=0||g.post.invite>=0))Sky.letters.afterMove(g,kind,old);
     cue(g,kind==='reserve'?'swap':kind);save(g);notify(g);g.wire.warm?.(g);return true
@@ -343,7 +343,7 @@ Sky.game=(()=>{
          }
       }
       inspect(g,g.s.slots[site.n],g.page==='explore'?'explore':'map');cue(g,'tap')
-   }else if(g.page==null)note(g,'Choose a site beside the city','pin')
+   }else if(g.page==null)note(g,'도시 옆 부지를 고르세요','pin')
  }
  function down(g,x,y,rotate=false){
     if(g.press||g.pending||g.now<g.lock)return;

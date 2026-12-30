@@ -70,7 +70,7 @@ key('h');assert.equal(g.overlay.pick,0);
 assert.equal(T.click(g,'letters.to.1'),false);
 assert.equal(T.click(g,'letters.to.5'),false);
 key('Escape');assert.equal(g.overlay.k,3);
-assert.equal(g.overlay.screen,'reply');key('h');key('Enter');
+assert.equal(g.overlay.screen,'reply');key('h');key('들어가기');
 assert.equal(T.near(g),0);assert.equal(g.trip.receipt.i,0);
 shelf(0,3);assert.deepEqual(state(),start);
 assert.notEqual(S.scene.key(g.s),before);
@@ -79,7 +79,7 @@ assert.ok(S.scene.blocks(g.s).parts.some(v=>v.key==='parcel/0/3'));
 key('e');key('h');key('z');assert.equal(T.driving(g).ferry.parcel,1);
 assert.equal(B.parcel(g.post,1),-1);assert.equal(B.parcel(G.encode(g).letters,1),-1);
 key('z');assert.equal(T.driving(g).auto,false);key('z');assert.ok(T.driving(g).auto);
-until(()=>T.driving(g)?.near,24);assert.equal(T.driving(g).action,'Deliver');
+until(()=>T.driving(g)?.near,24);assert.equal(T.driving(g).action,'배달');
 key('z');assert.equal(T.near(g),1);
 shelf(1,1);assert.equal(B.parcel(lastSave.letters,1),1);assert.deepEqual(state(),start);
 // Walking HUD is cached in the browser. A reaction must clear even while
@@ -93,7 +93,7 @@ shelf(1,1);assert.equal(B.parcel(lastSave.letters,1),1);assert.deepEqual(state()
 }
 A.leave(g);wait();restore();G.start(g,3359,2);wait();
 assert.equal(g.post.tours,1);shelf(0,3);shelf(1,1);restore();
-key('v');key('1');key('h');key('Enter');shelf(1,1);
+key('v');key('1');key('h');key('들어가기');shelf(1,1);
 assert.equal(T.near(g),1);assert.equal(g.service.bank,4);
 key('e');key('h');key('z');A.leave(g);wait();restore();shelf(0,3);
 // Invalid input cannot manufacture a stamp, a recipient or an object.
@@ -111,7 +111,7 @@ for(let id=0;id<B.gifts.length;id++){
    for(let i=0;i<6;i++){
       if(i===from)continue;
       g=G.make({letters:fixture(undefined,film)});frame();const earlier=state();
-      assert.ok(T.show(g,from,'reply',k));key('h');key(''+(i+1));key('Enter');
+      assert.ok(T.show(g,from,'reply',k));key('h');key(''+(i+1));key('들어가기');
       assert.equal(T.near(g),i);assert.ok(S.footpaths.canStand(g.s,g.trip.x,g.trip.z));
       shelf(i,id);stories.add(B.thanks(g.post,i));assert.deepEqual(state(),earlier);
       restore();shelf(i,id,false);
@@ -125,17 +125,17 @@ assert.equal(stories.size,65);
 // Replacement is explicit. Selecting a pier, boarding, cancelling, or
 // restoring the old landmark cannot remove a previously delivered gift.
 g=G.make({letters:fixture()});frame();
-assert.ok(T.show(g,0,'reply',0));key('h');key('2');key('Enter');shelf(1,0);
+assert.ok(T.show(g,0,'reply',0));key('h');key('2');key('들어가기');shelf(1,0);
 const first=S.scene.blocks(g.s);assert.ok(first.parts.some(v=>v.key==='parcel/1/0'));
 assert.ok(T.show(g,0,'reply',1));key('h');key('2');key('z');wait(.46);
 assert.equal(T.driving(g).ferry.parcel,1);A.leave(g);wait();restore();shelf(1,0);
-assert.ok(T.show(g,0,'reply',1));key('h');key('2');key('Enter');shelf(1,1);
+assert.ok(T.show(g,0,'reply',1));key('h');key('2');key('들어가기');shelf(1,1);
 const second=S.scene.blocks(g.s);
 assert.notEqual(first.key,second.key);assert.ok(!second.parts.some(v=>v.key==='parcel/1/0'));
-assert.ok(T.show(g,1,'reply',3));key('Enter');
+assert.ok(T.show(g,1,'reply',3));key('들어가기');
 assert.equal(B.latest(g.post,1),3);shelf(1,1);restore();
 g.post.active=4;g.post.unread=-1;
-assert.ok(T.show(g,2,'reply',5));key('h');key('2');key('Enter');
+assert.ok(T.show(g,2,'reply',5));key('h');key('2');key('들어가기');
 assert.equal(g.post.active,4);shelf(1,5);
 // The mail route may skip other open stops. It follows the real guide.
 for(const hz of all?[22,60]:[30])for(let src=0;src<6;src++)for(let dst=0;dst<6;dst++){
@@ -195,6 +195,6 @@ for([w,h] of sizes){
   key('ArrowUp');assert.equal(g.overlay.pick,4);tap('letters.to.1');tap('letters.send');
   wait(.7);view();shelf(1,11,false);global.gc?.()
 }
-console.log('Night Post',stories.size,'distinct reactions,',loads,'restores,',landings,
+console.log('밤의 우편',stories.size,'distinct reactions,',loads,'restores,',landings,
   'ferry crossings,',views,'views,',taps,'pointer actions,',sizes.length,'screen sizes,',triangles,'finite triangles checked.');
 

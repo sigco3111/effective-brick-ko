@@ -75,7 +75,7 @@ function tour(){
   for(let i=0;i<3;i++){key('t');assert.equal(r.light,(i+1)%3)}
   key('f');hold(.9,'e');assert.ok(r.y>4);key('f');check(A.locate(r));
   key('h');assert.ok(r.guide);tap('recover');assert.ok(!r.guide);
-  key('v');assert.ok(r.map);key('ArrowRight');key('Enter');check(22);
+  key('v');assert.ok(r.map);key('ArrowRight');key('들어가기');check(22);
   key('0');check(22);
   tap('closeWalk');hold(.15);
   assert.equal(checkpoint(g),original,'Roaming changed the run');
@@ -118,10 +118,10 @@ function destinations(){
   tap('closeWalk');hold(.3);assert.equal(checkpoint(g),before);
   op('continue');hold(.8);op('book');op('pickCard3');hold(.85);op('site18');hold(.78);op('build');hold(1.5);
   assert.equal(g.s.slots[18],3);assert.ok(R.openCity(g.s));before=checkpoint(g);
-  key('r');check(18);assert.ok(A.description(g).includes('Castle Ward'));hold(.48);draw('replaced');
+  key('r');check(18);assert.ok(A.description(g).includes('캐슬 워드'));hold(.48);draw('replaced');
   key('Escape');assert.equal(checkpoint(g),before);
   const other=G.make(G.encode(g));G.frame(other,1100,780,3);G.key(other,'r');
-  assert.equal(A.locate(other.trip),18);assert.ok(A.description(other).includes('Castle Ward'));assert.ok(R.openCity(other.s));
+  assert.equal(A.locate(other.trip),18);assert.ok(A.description(other).includes('캐슬 워드'));assert.ok(R.openCity(other.s));
   console.log('Utopia and save/load passed');
 }
 function loss(){

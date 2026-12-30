@@ -210,7 +210,7 @@ Sky.fieldAudio=(()=>{
              if(recordings.urls){
                 const url=recordings.urls[name],timer=globalThis.AbortSignal?.timeout?.(18000);
                 const file=await fetch(url,{mode:'same-origin',signal:timer});
-                if(!file.ok)throw Error('Missing recording');
+                if(!file.ok)throw Error('녹음 파일 없음');
                 bytes=await file.arrayBuffer()
              }else{
                 const text=atob(recordings.data[name]),raw=new Uint8Array(text.length);
@@ -404,7 +404,7 @@ Sky.fieldAudio=(()=>{
        }
        for(const name of notes){
           const active=name==='motor'?prefs.fx:prefs.ambience;
-          bed(name,active?gains[name]*quiet:0,gains[name+'Pan']||0,t,gains[name+'Rate']||1);
+          bed(name,active?gains[name]*quiet:0,gains[name+'팬']||0,t,gains[name+'속도']||1);
           if(clips[name]&&!beds[name]&&t-times[name]>49){
              delete clips[name];pend.delete(name)
           }

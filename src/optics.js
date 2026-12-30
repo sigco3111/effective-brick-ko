@@ -4,9 +4,9 @@
 // No previous-frame history, so instant travel and rotating the city never smear.
 Sky.optics=(()=>{
  const presets=[
-   {name:'Performance',scale:1,adaptive:1,shadows:1,rays:1,ao:0,bloom:0,aa:1,sunbeams:0,detail:0},
-   {name:'Balanced',scale:2,adaptive:1,shadows:3,rays:3,ao:1,bloom:1,aa:2,sunbeams:1,detail:1},
-   {name:'Cinematic',scale:3,adaptive:1,shadows:3,rays:3,ao:2,bloom:2,aa:2,sunbeams:2,detail:2}
+   {name:'성능',scale:1,adaptive:1,shadows:1,rays:1,ao:0,bloom:0,aa:1,sunbeams:0,detail:0},
+   {name:'균형',scale:2,adaptive:1,shadows:3,rays:3,ao:1,bloom:1,aa:2,sunbeams:1,detail:1},
+   {name:'시네마틱',scale:3,adaptive:1,shadows:3,rays:3,ao:2,bloom:2,aa:2,sunbeams:2,detail:2}
  ];
  const initial={...presets[1],weather:0,season:0,vignette:1,grade:0,focus:0,grain:0,boardLight:0,sharp:1,shake:1,
     music:5,ambience:7,fx:7,steps:5,master:7,look:2,view:1,follow:0,bike:0,rate:1};
@@ -354,7 +354,7 @@ Sky.optics=(()=>{
           const f=gl.createFramebuffer();a.fb.push(f);gl.bindFramebuffer(gl.FRAMEBUFFER,f);return f
        }
        function validate(){
-          if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('This device cannot allocate the selected image buffers.')
+          if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('이 기기에서는 선택한 이미지 버퍼를 할당할 수 없어요.')
        }
        function texture(unit,u,v,depth=false){
           const t=gl.createTexture();a.tex.push(t);

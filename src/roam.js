@@ -3,8 +3,8 @@
 Sky.roam=(()=>{
  const {sin,cos,tau}=Sky.mesh,{clamp}=Sky.world,R=Sky.rules,F=Sky.footpaths;
  const L=Sky.layout,I=Sky.ink,{text,line,disk,icon,rect,poly,grad,colors:P,raise,flat}=I;
- const mapName=(s,n)=>n===31||n===32?Sky.cinema.name(n):n===30?'Meridian Bridge':n<0?'Riverfront':s.slots[n]<0?R.openCity(s)?Sky.utopia.gardens(n)[0]:'Greenbelt':Sky.panels.nameOf(s.slots[n]);
- const lights=['Daylight','Sunset','Blue hour','Utopia'];
+ const mapName=(s,n)=>n===31||n===32?Sky.cinema.name(n):n===30?'메리디안 다리':n<0?'강변':s.slots[n]<0?R.openCity(s)?Sky.utopia.gardens(n)[0]:'그린벨트':Sky.panels.nameOf(s.slots[n]);
+ const lights=['낮','노을','푸른 시간','유토피아'];
  const rows=[-3,-2,-1,0,2,3];
  const cameraY=.122;
  const round=n=>Math.round(n*10)/10;
@@ -64,39 +64,39 @@ Sky.roam=(()=>{
     return n
  }
  function description(g){
-    const r=g.trip,n=locate(r),d=r.fly?'Flying':g.settings?.bike&&Sky.follow.enabled(g)?'Cycling':'On foot';
+    const r=g.trip,n=locate(r),d=r.fly?'비행':g.settings?.bike&&Sky.follow.enabled(g)?'자전거':'도보';
     if(r.duet){
        const notes=(r.duet.input||r.duet.phrase).split('').join(' ');
        const line=Sky.duet.label(g).replace(/[.]+$/,'');
-       return 'Piano Lounge. '+line+'. '+(notes?notes+'. ':'')+'Play with 1 to 8. S keeps the tune. B cuts a record from the saved notes. R replays it. Escape leaves the duet.'
+       return '피아노 라운지. '+line+'. '+(notes?notes+'. ':'')+'1부터 8까지로 연주하세요. S는 곡을 저장하고, B는 저장한 음으로 레코드를 만듭니다. R은 다시 재생, Escape는 듀엣 나가기예요.'
     }
     if(r.commute)return Sky.commute.describe(g);
-    if(r.hedge)return r.hedge.done?'Hedge Maze complete.':'Hedge Maze at D6. Collect three lights and return to the north gate.';
+    if(r.hedge)return r.hedge.done?'산울타리 미로 완료.':'D6의 산울타리 미로. 불빛 셋을 모아 북쪽 문으로 돌아오세요.';
     if(r.meet)return Sky.meet.description(g);
-    if(r.map)return 'Travel map. '+mapName(g.s,r.selected)+' '+(R.spots[r.selected]?.name||'')+' selected. Enter to fast travel.'+(Sky.stroll.available(g)?' P for a guided walk.':'');
+    if(r.map)return '여행 지도. '+mapName(g.s,r.selected)+' '+(R.spots[r.selected]?.name||'')+' selected. Enter to fast travel.'+(Sky.stroll.available(g)?' P는 안내 산책이에요.':'');
     const v=Sky.stroll.current(g);
-    if(v)return (v.auto?'Following Finch to ':'Directions to ')+v.pin.name+'. '+Math.ceil(v.distance*17/25)*25+' metres or less remaining. Z to '+(v.auto?'take over.':'follow Finch.');
+    if(v)return (v.auto?'핀치를 따라 이동: ':'경로: ')+v.pin.name+'. '+Math.ceil(v.distance*17/25)*25+' 미터 이하 남음. Z는 '+(v.auto?'직접 조종하세요.':'핀치를 따라가세요.');
     if(g.post){
        const trip=Sky.letters.driving(g),d=Sky.letters.near(g);
-       if(trip)return trip.person+'. '+trip.goal+'. '+trip.action+' with Z.';
-       if(d>=0)return Sky.postbag.choice(Sky.postbag.latest(g.post,d)).place+'. E reads the letter.'+(Sky.musicbox?.available(g)>=0?' 1 winds the gift.':'')+(Sky.letters.nextPier(g)>=0?' Z boards the night ferry.':'')
+       if(trip)return trip.person+'. '+trip.goal+'. '+trip.action+' Z로.';
+       if(d>=0)return Sky.postbag.choice(Sky.postbag.latest(g.post,d)).place+'. E는 편지를 읽어요.'+(Sky.musicbox?.available(g)>=0?' 1은 선물을 감아요.':'')+(Sky.letters.nextPier(g)>=0?' Z는 밤 페리를 타요.':'')
     }
     if(r.craft)return Sky.helm.message(g);
-    if(r.room)return 'Inside '+Sky.places.name(r.room.id)+'. '+Sky.places.label(r.room)+'.';
-    if(r.car)return r.car.guide?'Driving to '+r.car.guide.name+'. Use the pedals or steering to take control.':'Driving in '+mapName(g.s,n)+'. '+lights[r.light]+'.';
-    if(r.wheel)return 'Riding the Bayfront wheel. '+lights[r.light]+'.';
+    if(r.room)return '안쪽 '+Sky.places.name(r.room.id)+'. '+Sky.places.label(r.room)+'.';
+    if(r.car)return r.car.guide?'운전 목적지: '+r.car.guide.name+'. 페달이나 조향으로 직접 몰 수 있어요.':'운전 중: '+mapName(g.s,n)+'. '+lights[r.light]+'.';
+    if(r.wheel)return '베이프런트 관람차를 타는 중. '+lights[r.light]+'.';
     if(r.ride?.pier)return Sky.shores.message(g);
-    if(r.ride?.tower)return 'Tideglass bell tower. Press 1 to 5 to ring a bell, Space for the bay window or X to go downstairs.';
+    if(r.ride?.tower)return '타이드글래스 종탑. 1~5로 종을 울리고, Space는 만의 창, X는 아래층으로 내려가요.';
     if(Sky.carriage.inside(r.ride)){
-       const a=r.ride,who=a.guest===12?'Echo':'Skip';
-       return lineName(g.s,a)+'. '+(a.done?'End of the line.':a.paused?'Paused.':'Riding.')+' Sitting with '+who+'. E to wave. '+(a.solved?'Encore!':'Play 12:12 with keys 1 and 2.')+' P to switch views. X to get off.'
+       const a=r.ride,who=a.guest===12?'에코':'스킵';
+       return lineName(g.s,a)+'. '+(a.done?'종점이에요.':a.paused?'일시정지.':'주행 중.')+' 함께 앉은 사람: '+who+'. E로 손 흔들기. '+(a.solved?'앙코르!':'1과 2 키로 12시 12분을 연주하세요.')+' P는 시점 전환, X는 내리기예요.'
     }
-    if(r.ride)return lineName(g.s,r.ride)+'. '+(r.ride.done?'End of the line.':r.ride.paused?'Paused.':'Riding.')+' '+lights[r.light]+'.';
+    if(r.ride)return lineName(g.s,r.ride)+'. '+(r.ride.done?'종점이에요.':r.ride.paused?'일시정지.':'주행 중.')+' '+lights[r.light]+'.';
     return d+' '+(n>=0&&n!==30?'in ':'at ')+mapName(g.s,n)+(R.spots[n]?' '+R.spots[n].name:'')+'. '+lights[r.light]+'.'
  }
  function nearest(r){const n=locate(r);return n<0?30:n}
  const railOpen=s=>R.openCity(s)||s.levels[4]>0;
- const lineName=(s,ride)=>ride?.tower?'Tideglass bells':ride?.air?'Bayliner':ride?.line!=null?Sky.gondola.label(ride.line):R.openCity(s)?'Skyrail':'Metro';
+ const lineName=(s,ride)=>ride?.tower?'타이드글래스 종':ride?.air?'베이라이너':ride?.line!=null?Sky.gondola.label(ride.line):R.openCity(s)?'스카이레일':'메트로';
  function survey(g){
     const r=g.trip,s=g.s,n=locate(r);
     if(r.home||r.fly||r.craft||r.ride||r.car||r.wheel||r.room||s.phase!=='play'||s.slots[n]!==-1)return -1;
@@ -105,13 +105,13 @@ Sky.roam=(()=>{
  }
  function plan(g){
     const n=survey(g),G=Sky.game;
-    if(g.trip.home){G.note(g,'Exit the tour to plan in your city','pin');return}
+    if(g.trip.home){G.note(g,'투어를 나가야 도시에서 계획할 수 있어요','pin');return}
     if(n<0){
-       G.note(g,'Stand on a vacant site beside the city','pin');return
+       G.note(g,'도시 옆 빈 부지에 서세요','pin');return
     }
     if(g.homeBoard){leave(g);Sky.chamber.select(g,n);G.save(g);return}
     leave(g);G.page(g,null);G.chooseSite(g,n,false);G.focus(g,.491);G.focusSite(g);
-    G.note(g,'Selected '+R.spots[n].name+' for '+R.cards[g.s.deck[0]].name,'pin')
+    G.note(g,'선택됨 '+R.spots[n].name+' for '+R.cards[g.s.deck[0]].name,'pin')
  }
  function carriage(r,dt,reset=false){
     const train=r.ride,ut=train.loop;
@@ -133,7 +133,7 @@ Sky.roam=(()=>{
  }
  function board(g){
     const r=g.trip,s=g.s,ut=R.openCity(s);
-    if(!railOpen(s)){Sky.game.note(g,'Build Metro Hub to open the line','rail');return}
+    if(!railOpen(s)){Sky.game.note(g,'메트로 허브를 지어 노선을 여세요','rail');return}
     clear(g);
     r.room=r.car=r.wheel=null;r.map=r.guide=r.fly=r.moved=false;
     r.ride={loop:ut,paused:false,done:false,d:ut?62.67:2.43,heading:0};
@@ -234,7 +234,7 @@ Sky.roam=(()=>{
        }
     }else if(key==='venue'){
        if(r.room||r.wheel)Sky.places.exit(g);
-       else if(!Sky.places.enter(g,locate(r)))Sky.game.note(g,'Visit a built district to go inside','city')
+       else if(!Sky.places.enter(g,locate(r)))Sky.game.note(g,'지은 구역을 방문하면 안으로 들어갈 수 있어요','city')
     }else if(key==='interact'&&r.room){Sky.places.activate(g);return true}
     else if(key==='airlift')return Sky.airways.board(g,r.map?r.selected:r.room?.n??locate(r));
     else if(key==='ride'){if(r.ride)disembark(g);else board(g)}
@@ -410,7 +410,7 @@ Sky.roam=(()=>{
       if(hit&&force>.09){
          r.obstructed??=t;
          if(t-r.obstructed>.439&&t>(r.caution||0)){
-           r.caution=t+9;Sky.game.note(g,g.l.mobile?'Fly higher to clear the rooftop':'Hold E to fly above the rooftop','fly')
+           r.caution=t+9;Sky.game.note(g,g.l.mobile?'더 높이 날아 지붕을 넘으세요':'E를 눌러 지붕 위로 날아오르세요','fly')
          }
       }else r.obstructed=null;
       if(r.tilt!=null){r.pitch+=(r.tilt-r.pitch)*q;if(Math.abs(r.tilt-r.pitch)<.004)r.tilt=null}

@@ -178,24 +178,24 @@ Sky.commute=(()=>{
     const op={escape:'back',r:'back',' ':'play',enter:'play',x:'explore',s:'speed',arrowright:'next'}[k];
     return op?action(g,'job.'+op):false
  }
- const lineName=a=>a.rail?D.label(a.link.line):'Bicycle';
+ const lineName=a=>a.rail?D.label(a.link.line):'자전거';
  function describe(g){
     const a=g.trip.commute;
-    return a.who.name+' travels from '+spots[a.link.a].name+' to '+spots[a.link.b].name+'. '+lineName(a)+'. '+(a.done?'Arrived.':a.paused?'Paused.':'In transit.')
+    return a.who.name+' travels from '+spots[a.link.a].name+' to '+spots[a.link.b].name+'. '+lineName(a)+'. '+(a.done?'도착.':a.paused?'일시정지.':'이동 중.')
  }
  function hud(c,g,l){
     const a=g.trip.commute,m=l.mobile,{W,H}=l,e=a.link;
     const x=m?12:25,y=m?15:22,h=m?68:76,width=Math.min(m?W-148:369,W-145);
     rect(c,x,y,width,h,16,'#0a1b30ed','#c8e6f950',1.3);
     icon(c,a.rail?'rail':'bike',x+29,y+h*.5,30,P.lime);
-    text(c,'TO WORK    /    '+lineName(a).toUpperCase(),x+56,y+20,13.8,P.mint,'number','left',width-69,1.26);
+    text(c,'일하러    /    '+lineName(a).toUpperCase(),x+56,y+20,13.8,P.mint,'number','left',width-69,1.26);
     text(c,a.who.name+'    '+spots[e.a].name+' → '+spots[e.b].name,x+55,y+h-22,m?23:26,'#fff','italic','left',width-72,-.577);
-    L.button(c,g,'job.back',W-x-116,y+9,116,50,'Zoning','navy','left',18);
+    L.button(c,g,'job.back',W-x-116,y+9,116,50,'용도 지정','navy','left',18);
     const home=Sky.arcades.names[g.s.charter.zones[e.a]],work=Sky.arcades.names[g.s.charter.zones[e.b]];
     const w=Math.min(W-24,652),left=(W-w)/2,top=H-(m?160:181);
     rect(c,left,top,w,m?141:150,19,'#091b30ef','#a0cce761',1.3);
     const d=Math.round(Math.min(a.pose.d,a.path.total)*17),total=Math.round(a.path.total*17);
-    const name=a.done?'Arrived at '+work:a.paused?'Paused   /   Drag to look around':a.rail&&a.pose.waiting?'At '+spots[a.pose.station].name+' station':a.t<2.1?'Leaving '+home:'Heading to '+work;
+    const name=a.done?'도착: '+work:a.paused?'일시정지   /   끌어서 둘러보기':a.rail&&a.pose.waiting?'At '+spots[a.pose.station].name+' station':a.t<2.1?'출발 '+home:'이동 목적지: '+work;
     text(c,name,left+16,top+24,m?17:19,a.done?P.lime:'#fff','bold','left',w-159);
     text(c,d+' / '+total+' m',left+w-16,top+24,16.85,P.mint,'number','right',132);
     const px=left+20,ww=w-40,py=top+54,p=a.pose.d/a.path.total;
@@ -210,10 +210,10 @@ Sky.commute=(()=>{
     let bx=left+13;
     const by=top+(m?78:83),step=w-26;
     for(const [op,title,unit,key] of [
-       ['play',a.done?'Replay':a.paused?'Resume':'Pause',.255,'Space'],
+       ['play',a.done?'다시 하기':a.paused?'이어하기':'일시정지',.255,'Space'],
        ['speed',a.rate+'×',.196,'S'],
-       ['next','Next Dot',.264,'Right'],
-       ['explore',a.done?'Explore':a.rail?'Get off':'Walk',.285,'X']
+       ['next','다음 점',.264,'오른쪽'],
+       ['explore',a.done?'탐험':a.rail?'내리기':'걷기',.285,'X']
     ]){
        const bw=unit*step;
        L.button(c,g,'job.'+op,bx+3,by,bw-6,49,title,op==='explore'?'lime':'navy',m?'':op==='next'?'right':op==='explore'?'walk':op==='play'?a.done?'loop':a.paused?'right':'pause':'',m?16.75:18,op==='next'&&a.total<2,title+' ('+key+')');

@@ -12,7 +12,7 @@ Sky.radio=(()=>{
     const j=receipt?m.receipt?.id:active?.id;
     const a={kind:'radio',tab,ride:Math.max(0,H.fleet.findIndex(v=>H.current(g)===v.kind)),
        job:j??0,receipt,medals:false,confirm:-1,bought:-1,input:null,back:0,
-       greeting:Q.recommendations(g),quiz:-1,pick:-1,from:tab,label:'Rides and radio'};
+       greeting:Q.recommendations(g),quiz:-1,pick:-1,from:tab,label:'탈것과 라디오'};
     G.cue(g,'page');return Sky.options.push(g,a)
  }
  function tab(g,i){
@@ -94,7 +94,7 @@ Sky.radio=(()=>{
        return accept(g,id,op!=='restart'&&g.service.paused?.id===id,op==='restart')
     }
     if(op==='pause'){
-       J.pause(g);Sky.options.close(g);G.note(g,'Checkpoint saved. Resume in Jobs.','ticket');return true
+       J.pause(g);Sky.options.close(g);G.note(g,'체크포인트 저장됨. 일감에서 이어서 하세요.','ticket');return true
     }
     if(op==='buy'){
        if(J.buy(g,i)){a.bought=i;clear(g);return true}return false
@@ -215,11 +215,11 @@ Sky.radio=(()=>{
     const left=mobile?13:(W-w)/2+(r.craft?49:0),right=left+w;
     const each=mobile?10:14,by=top+each,bh=h-2*each;
     drawTarget(c,g,p,near,hide,top+h+19);
-    const label=v?auto?'Take over':'Follow':j?J.action(g):auto?'Take over':'Auto route';
+    const label=v?auto?'직접 맡기':'따라가기':j?J.action(g):auto?'직접 맡기':'자동 경로';
     const glyph=v?auto?'pause':'walk':!j?'pin':near?'check':j.id===3&&!j.used||j.id===5&&!j.hint?'radio':auto?'pause':'right';
-    const head=j?J.jobs[j.id].name:'Finch Nine';
-    const sub=v?p.name:hide?p.clue:p?p.n==null||p.n>29?p.name:(Sky.rules.spots[p.n].name+'  ·  '+C.name(p.n)):'Finch is delivering';
-    const route=v?auto?'Guided':'On foot':j?(done+'/'+j.goals.length+'   /   '+J.clock(j.time)):b?.task==='wait'?'Waiting':'Marked';
+    const head=j?J.jobs[j.id].name:'핀치 나인';
+    const sub=v?p.name:hide?p.clue:p?p.n==null||p.n>29?p.name:(Sky.rules.spots[p.n].name+'  ·  '+C.name(p.n)):'핀치가 배달 중';
+    const route=v?auto?'안내':'도보':j?(done+'/'+j.goals.length+'   /   '+J.clock(j.time)):b?.task==='wait'?'대기 중':'표시됨';
     const info=(mobile?route:head+'    /    '+route).toUpperCase()+(p&&!hide?'    ·    '+distance+' M':'');
     const width=mobile?v?114:135:183,alt=other||!j;
     const bx=right-width-each,mid=top+h*.5;
@@ -240,11 +240,11 @@ Sky.radio=(()=>{
     hit(g,hoverInfo,left,top,bx-left-(alt?48:5),h,head+'. '+sub+'. '+route);
     if(alt){
        const k=other?'duty.swap':'duty.clear';
-       L.small(c,g,k,other?'loop':'close',bx-(mobile?25:31),mid,mobile?38:45,other?'Change destination ( ] )':'Clear waypoint',true)
+       L.small(c,g,k,other?'loop':'close',bx-(mobile?25:31),mid,mobile?38:45,other?'목적지 변경 ( ] )':'경유지 지우기',true)
     }
     button(c,g,j?'duty.action':'duty.auto',bx,by+(bh>56?(bh-52)/2:0),width,bh>56?52:bh,label,near||!auto?'lime':'light',mobile?'':glyph,mobile?17.47:18.58,false,label+' (Z)',touch?'':'Z');
     if(!mobile&&j&&!g.still&&j.time<6.28&&r.craft&&!auto&&!near){
-       const txt=r.craft.kind==='plane'?'WASD   Pilot       E / Q   Height       Shift   Boost':'W / S   Throttle       A / D   Steer       Space   Brake';
+       const txt=r.craft.kind==='plane'?'WASD   조종       E / Q   고도       Shift   가속':'W / S   스로틀       A / D   조향       Space   브레이크';
        Sky.enamel.inset(c,W/2-241,H-64,482,40,'base');
        text(c,txt,W/2,H-44,17,'#fff','bold','center',450)
     }

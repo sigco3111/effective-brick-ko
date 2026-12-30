@@ -5,20 +5,20 @@ Sky.meet=(()=>{
  const R=Sky.rules,D=Sky.dots,L=Sky.layout,A=Sky.roam;
  const {cast}=Sky.dotModel,{icon,rect,text,grad,flat,raise,disk,line,para,colors:P}=Sky.ink;
  const lines=[
-    ['You caught the first loaf. Mind the steam!','The mill’s stopped. Give the wheel a turn.','We ran a trial. The ducks preferred cash.'],
-    ['Can you hold this? Actually, it’s still hot.','Come in and light the forge with me.','We made the wheel’s last bolt here.'],
-    ['Go on, guess the spice on my sleeve.','Saffron! It glows under our lanterns.','The lanterns make every silk look twice as rich.'],
-    ['The keys? I keep them under my crown.','There’s a log on the hearth for you.','The throne on the left squeaks. Try the right.'],
-    ['Doors closing! Oh, it’s you. I’ll wait.','Come through the station for a window seat.','The best view is just past the bridge.'],
-    ['A new bud! Come see before it opens.','The glasshouse flowers open on cue.','I give the shy ones a little more time.'],
-    ['I’ve got the coffee. You ring the bell.','I pledged 10% of my coffee. Want a sip?','I take mine with two dots of milk.'],
-    ['Warm enough? I brought a spare sun.','The core’s ready. Want to light it?','The second sun has diminishing returns.'],
-    ['I can see my house from the flight deck.','Come inside. I’ll clear you for takeoff.','Try a low pass over the wheel.'],
-    ['That speck in orbit is my lunch.','Speed up the rings. I might get it back.','The control universe got there first.'],
-    ['I left a little room on the map for you.','Tap a block on my model and we’ll go there.','Would that brick have been laid anyway?'],
-    ['I set my watch by the boats.','Wind the tide clock and watch the sky.','The boats are always a minute late.'],
-    ['Do you know the tune the bridge hums?','Try the piano. I’ll take the low notes.','I wrote the last chord on the night train.'],
-    ['You can see every age of the city from up there.','I saved you a seat on the wheel.','I wave at the boats on every turn.']
+    ['첫 빵을 잡았네. 김 조심해!','방앗간이 멈췄어. 물레방아를 한 번 돌려 줘.','시험을 해 봤어. 오리들은 현금을 더 좋아하더라.'],
+    ['이거 좀 들어 줄래? 아, 아직 뜨거워.','들어와서 나랑 같이 화로에 불을 붙여.','관람차의 마지막 볼트를 여기서 만들었어.'],
+    ['자, 내 소매에 묻은 향신료가 뭔지 맞혀 봐.','사프란! 우리 등불 아래서 빛나.','등불이 걸리면 비단이 두 배는 고급스러워 보여.'],
+    ['열쇠? 내 왕관 아래에 두지.','벽난로에 네 몫 장작을 놓아 뒀어.','왼쪽 왕좌는 삐걱거려. 오른쪽을 써 봐.'],
+    ['문 닫습니다! 아, 너구나. 기다릴게.','역을 지나 창가 자리로 와.','제일 좋은 풍경은 다리만 지나면 있어.'],
+    ['새 봉오리야! 피기 전에 보러 와.','온실 꽃은 신호에 맞춰 펴.','부끄러운 꽃들에겐 시간을 조금 더 줘.'],
+    ['커피는 내가 준비했어. 종은 네가 울려.','내 커피의 10%를 기부했어. 한 모금 마실래?','나는 우유를 두 방울 넣어.'],
+    ['따뜻해? 여분의 태양을 가져왔어.','핵이 준비됐어. 점화해 볼래?','두 번째 태양은 효율이 점점 줄어.'],
+    ['비행 갑판에서 우리 집이 보여.','들어와. 이륙 허가를 내 줄게.','관람차 위로 낮게 한 번 날아 봐.'],
+    ['궤도 위 저 점이 내 점심이야.','고리를 빠르게 돌려 봐. 되찾을 수 있을지 몰라.','통제 우주가 먼저 도착했어.'],
+    ['지도에 네 자리를 조금 남겨 뒀어.','모형의 블록을 누르면 같이 거기로 가.','그 벽돌은 어차피 쌓였을까?'],
+    ['나는 배에 맞춰 시계를 맞춰.','조수 시계를 감고 하늘을 봐.','배는 늘 1분 늦어.'],
+    ['다리가 흥얼거리는 곡 알아?','피아노를 쳐 봐. 낮은 음은 내가 맡을게.','마지막 화음은 밤 열차에서 썼어.'],
+    ['저 위에선 도시의 모든 시대가 보여.','관람차에 네 자리를 남겨 뒀어.','한 바퀴 돌 때마다 배에 손을 흔들어.']
  ];
  function address(g){
     const s=g.s,n=g.trip?A.locate(g.trip):-1;
@@ -75,7 +75,7 @@ Sky.meet=(()=>{
        r.meet.said=r.meet.said%3+1;
        g.wire.change?.(g)
     }else{
-       const words=['Hi there!','Love this view.','Catch you at the wheel!','See you by the water.','Nice to see you!','Going my way?','Save me a seat!','Hey, neighbour!'];
+       const words=['안녕!','이 풍경 정말 좋아.','관람차에서 보자!','물가에서 봐.','반가워!','같은 방향이야?','자리 하나 남겨 줘!','어이, 이웃!'];
        const phrase=o.host?(Sky.postbag?.line(g.post,o.id)||lines[o.id][r.room?2:0]):Sky.arcades.greeting(g.s.charter,o)||words[o.seed%words.length];
        Sky.game.note(g,o.name+'   ·   '+phrase,'waveDot')
     }
@@ -85,8 +85,8 @@ Sky.meet=(()=>{
     const r=g.trip;
     if(r.fly&&r.y>3)return false;
     const a=D.pick(g.s,cam,g.still&&!r.room?0:g.now,dir);
-    if(a?.n===-121&&g.s.opening)return {title:'Meet '+a.name,run:()=>open(g,g.s.opening.n,true)};
-    return a&&{title:'Wave to '+a.name,run:()=>greet(g,a)}
+    if(a?.n===-121&&g.s.opening)return {title:'만나기 '+a.name,run:()=>open(g,g.s.opening.n,true)};
+    return a&&{title:'손 흔들 대상 '+a.name,run:()=>greet(g,a)}
  }
  function action(g,key){
     const r=g.trip,m=r.meet;
@@ -140,7 +140,7 @@ Sky.meet=(()=>{
  }
  function description(g){
     const m=g.trip.meet,a=cast[m.id];
-    return Sky.cinema.full(a.id)+', '+a.job+' in '+A.mapName(g.s,m.n)+'. '+(greeting(g,m))+' Left and right for neighbours. E to '+(m.guest?Sky.opening.verbs[g.s.opening.k].toLowerCase():'wave')+', W to walk, Enter to visit, Escape to return.'
+    return Sky.cinema.full(a.id)+', '+a.job+' in '+A.mapName(g.s,m.n)+'. '+(greeting(g,m))+' 좌우로 이웃을 봐요. E는 '+(m.guest?Sky.opening.verbs[g.s.opening.k].toLowerCase():'wave')+', W는 걷기, Enter는 방문, Escape는 돌아가기예요.'
  }
  function camera(g,w,h){
     const r=g.trip,m=r.meet;
@@ -160,10 +160,10 @@ Sky.meet=(()=>{
     Z.button(c,x+4,y-d*.46,w-4,d*.92,hot?'blue':'navy',3,2,down);
     Z.button(c,x,y-d*.515,d,d*1.03,'yellow',3,2);
     Sky.puppets.head(c,center,y-2,d*.98,id,hot);
-    Z.letter(c,short?'Dots':'Meet Dots',x+d+(short?5:9),y-1.5,mobile?16.5:18.9,'#fffadc','bold','left',w-d-(short?13:mobile?22:48),2);
+    Z.letter(c,short?'점들':'점 만나기',x+d+(short?5:9),y-1.5,mobile?16.5:18.9,'#fffadc','bold','left',w-d-(short?13:mobile?22:48),2);
     if(!mobile)Z.keycap(c,x+w-34,y-13,'G',false,23);
     c.restore();
-    L.hit(g,'meetDots',x,y-d*.55,w,d*1.1,'Meet the Dots · '+cast[id].name+' and neighbours (G)')
+    L.hit(g,'meetDots',x,y-d*.55,w,d*1.1,'점들을 만나 보세요 · '+cast[id].name+' 그리고 이웃 (G)')
  }
  const badgeWidth=l=>l.W-2*l.pad<533?91:143;
  function board(c,g,l,left,y,big,room=260){
@@ -178,7 +178,7 @@ Sky.meet=(()=>{
        badge(c,g,W-l.pad-202-bw,31.5,id,bw,true);
        return
     }
-    const title=g.s.lastSite>=0?'Meet '+cast[id].name:'Meet the Dots';
+    const title=g.s.lastSite>=0?'만나기 '+cast[id].name:'점들을 만나 보세요';
     const w=Math.min(402,room),x=left+(room-w)/2;
     const hot=L.hover(g,'meetDots'),held=g.held==='meetDots';
     const ty=y+(held?2:0);
@@ -187,10 +187,10 @@ Sky.meet=(()=>{
     else X.fill(c,x,y-32,w,64,'#141841eb',16);
     Sky.puppets.head(c,x+37,ty-4,66,id,hot);
     Z.letter(c,title,x+80,ty-13,22.8,'#fffad5','italic','left',w-130,2);
-    const info=R.uses(g.s)+4+' districts   /   '+D.population(g.s)+' Dots';
+    const info=R.uses(g.s)+4+'개 구역   /   '+D.population(g.s)+' 점';
     text(c,info,x+81,ty+12.4,16.6,'#b3eaff','bold','left',w-124);
     Z.keycap(c,x+w-39,ty-14,'G',hot,25);
-    L.hit(g,'meetDots',x,y-32,w,64,'Meet '+cast[id].name+' and other Dots (G). '+info)
+    L.hit(g,'meetDots',x,y-32,w,64,'만나기 '+cast[id].name+' 그리고 다른 점들 (G). '+info)
  }
  function draw(c,g,l){
     const r=g.trip,m=r.meet,a=cast[m.id],s=g.s;
@@ -199,24 +199,24 @@ Sky.meet=(()=>{
     c.fillStyle=grad(c,0,0,0,H,[[0,'#04162a51'],[.23,'#08243a00'],[.706,'#07132700'],[1,'#05142a78']]);
     c.fillRect(0,0,W,H);
     // Everything in the centre is tappable, including the character.
-    L.hit(g,'hello',W*.253,H*.146,W*.494,H*.628,'Wave to '+a.name);
+    L.hit(g,'hello',W*.253,H*.146,W*.494,H*.628,'손 흔들 대상 '+a.name);
     const bx=pad,by=pad,bw=mobile?Math.min(259,W-192):307;
     Sky.enamel.button(c,bx,by,bw,69,'black',4,2.4);
     icon(c,'pin',bx+28,by+34,28,P.lime);
-    text(c,m.guest?'OPENING DAY    /    '+R.spots[m.n].name:'MEET THE DOTS    '+(m.i+1)+' / '+m.sites.length,bx+52,by+19,13.52,P.mint,'number','left',bw-66,.84);
+    text(c,m.guest?'개장일    /    '+R.spots[m.n].name:'점들을 만나 보세요    '+(m.i+1)+' / '+m.sites.length,bx+52,by+19,13.52,P.mint,'number','left',bw-66,.84);
     text(c,A.mapName(s,m.n),bx+51,by+44,mobile?21:24,'#fff','italic','left',bw-65,-.6);
     const gap=mobile?50:58,y=pad+34.5;
     let xx=W-pad;
-    if(mobile){L.small(c,g,'closeMeet','close',xx-23,y,45,'Return',true);xx-=gap}
-    else{L.button(c,g,'closeMeet',xx-137,y-25,137,50,'Back','navy','left',19);xx-=148}
-    L.small(c,g,'daylight',r.light===2?'moon':'sun',xx-23,y,mobile?44:48,'Change light',true);
-    L.small(c,g,'studio','camera',xx-23-gap,y,mobile?44:48,'Photograph '+a.name+' (U)',true);
-    if(mobile)L.button(c,g,'club',pad,pad+77,133,43,'Club 88','navy','club',17.5,false,'Visit Club 88 (C)');
-    else L.button(c,g,'club',bx+bw+11,by+8,167,53,'Club 88','navy','club',20,false,'Visit Club 88 (C)');
+    if(mobile){L.small(c,g,'closeMeet','close',xx-23,y,45,'돌아가기',true);xx-=gap}
+    else{L.button(c,g,'closeMeet',xx-137,y-25,137,50,'뒤로','navy','left',19);xx-=148}
+    L.small(c,g,'daylight',r.light===2?'moon':'sun',xx-23,y,mobile?44:48,'조명 바꾸기',true);
+    L.small(c,g,'studio','camera',xx-23-gap,y,mobile?44:48,'사진 '+a.name+' (U)',true);
+    if(mobile)L.button(c,g,'club',pad,pad+77,133,43,'클럽 88','navy','club',17.5,false,'클럽 88 방문 (C)');
+    else L.button(c,g,'club',bx+bw+11,by+8,167,53,'클럽 88','navy','club',20,false,'클럽 88 방문 (C)');
     const author=Sky.postbag?.forHost(m.id);
     if(author>=0&&Sky.letters.native(g)&&Sky.postbag.unlocked(g.post,author)){
-       const s=Sky.postbag.person(author)+'’s letter';
-       L.button(c,g,'storyMeet',mobile?pad+142:bx+bw+189,mobile?pad+77:by+8,mobile?167:205,mobile?43:53,s,'light','letter',mobile?17.5:19,false,'Read '+s+' (V)')
+       const s=Sky.postbag.person(author)+'의 편지';
+       L.button(c,g,'storyMeet',mobile?pad+142:bx+bw+189,mobile?pad+77:by+8,mobile?167:205,mobile?43:53,s,'light','letter',mobile?17.5:19,false,'읽기 '+s+' (V)')
     }
     const size=mobile?46:58;
     for(const i of [-1,1]){
@@ -224,7 +224,7 @@ Sky.meet=(()=>{
        const id=i<0?'prevDot':'nextDot',hot=L.hover(g,id)||g.held===id;
        Sky.enamel.button(c,cx-size/2,cy-size/2,size,size,hot?'yellow':'blue',4,2.4,g.held===id);
        icon(c,i<0?'left':'right',cx,cy,size*.52,hot?P.dark:'white');
-       L.hit(g,id,cx-size/2,cy-size/2,size,size,i<0?'Previous Dot':'Next Dot')
+       L.hit(g,id,cx-size/2,cy-size/2,size,size,i<0?'이전 점':'다음 점')
     }
     const wide=!mobile,b=wide?Math.min(W-62,1114):Math.min(W-26,692),x=(W-b)*.5;
     const h=wide?108:186,v=H-h-(wide?25:18);
@@ -240,11 +240,11 @@ Sky.meet=(()=>{
     else para(c,sentence,nameX,v+73,b-43,20.6,'#fff','regular',24,2);
     const start=wide?x+b-470:x+13,ty=wide?v+24:v+h-71;
     const total=wide?449:b-26,space=wide?11:8,cell=(total-2*space)/3;
-    const verb=m.guest?Sky.opening.verbs[s.opening.k]:'Wave';
-    const buttons=[['waveDot',verb,'navy',m.guest?Sky.postbag.choice(s.opening.k).icon:'waveDot'],['walkDot',wide?'Walk here':'Walk','navy','walk'],['insideDot',s.slots[m.n]===13?'Ride wheel':'Go inside','lime',s.slots[m.n]===13?'wheel':'door']];
+    const verb=m.guest?Sky.opening.verbs[s.opening.k]:'손 흔들기';
+    const buttons=[['waveDot',verb,'navy',m.guest?Sky.postbag.choice(s.opening.k).icon:'waveDot'],['walkDot',wide?'여기로 걸어가기':'걷기','navy','walk'],['insideDot',s.slots[m.n]===13?'관람차 타기':'안으로 들어가기','lime',s.slots[m.n]===13?'wheel':'door']];
     for(let j=0;j<buttons.length;j++){
        const [key,label,theme,ic]=buttons[j];
-       L.button(c,g,key,start+j*(cell+space),ty,cell,58,label,theme,ic,wide?19:17.7,false,j===0?(m.guest?verb+' with '+a.name+' (E)':'Wave hello to '+a.name):j===1?'Walk with the Dots':'Visit '+Sky.places.name(s.slots[m.n]))
+       L.button(c,g,key,start+j*(cell+space),ty,cell,58,label,theme,ic,wide?19:17.7,false,j===0?(m.guest?verb+' with '+a.name+' (E)':'손 흔들 인사: '+a.name):j===1?'점들과 함께 걷기':'방문 '+Sky.places.name(s.slots[m.n]))
     }
     c.restore()
  }

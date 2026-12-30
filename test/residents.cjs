@@ -39,7 +39,7 @@ function story(k){
  assert.equal(g.post.active,k)
 }
 function reply(k,fresh=true,tab=false){
- if(tab){assert.ok(g.overlay.hasMail);key('Enter')}
+ if(tab){assert.ok(g.overlay.hasMail);key('들어가기')}
  else until(()=>g.overlay?.screen==='reply',3.6,'reply '+k);
  const p=g.post,i=k>>1;
  assert.equal(g.overlay.k,k);
@@ -49,7 +49,7 @@ function reply(k,fresh=true,tab=false){
  assert.ok(g.overlay.label.includes(B.reply(g.post,k)));
  if(!tab)assert.equal(g.overlay.fresh,fresh);
  assert.ok(B.line(p,B.host(i)));
- console.log('Arrived',k,B.person(i),B.choice(k).place,mask(g));
+ console.log('도착',k,B.person(i),B.choice(k).place,mask(g));
 }
 function build(){
  assert.ok(!R.quote(g.s,g.s.deck[0],g.site).blocked);
@@ -66,8 +66,8 @@ function go(){
 }
 frame(.13);
 const ask=q=>S.frequency.resolve(g,q);
-assert.ok(ask('Read my letters').body.includes('Metro Hub'));
-assert.ok(ask('Oat').body.includes('Echo'));
+assert.ok(ask('Read my letters').body.includes('메트로 허브'));
+assert.ok(ask('오트').body.includes('에코'));
 assert.ok(ask('air mail').body);
 const old=G.encode(g);delete old.letters;
 assert.deepEqual(G.make(old).post,g.post);
@@ -168,7 +168,7 @@ if(process.argv.includes('--print')){
    env.fs.mkdirSync(dest,{recursive:true});
    env.fs.writeFileSync(env.path.join(dest,'Effective-Brick-Postcards.png'),exported.toBuffer('image/png'))
 }
-assert.ok(G.key(souvenirs,'Enter'));assert.equal(souvenirs.overlay.k,active);
+assert.ok(G.key(souvenirs,'들어가기'));assert.equal(souvenirs.overlay.k,active);
 assert.deepEqual(R.save(g.s),history);
 assert.ok(g.service.bank>=24);
 const awarded=g.service.bank;
@@ -179,7 +179,7 @@ key('r');wait(.2);saveAndReturn();
 const saved=G.encode(g);G.start(g,3359,2);wait(.21);
 assert.equal(mask(g),B.signature(saved.letters));
 assert.equal(g.post.tours,1);
-assert.ok(ask('Does Echo remember?').body.includes('New city'));
+assert.ok(ask('Does Echo remember?').body.includes('새 도시'));
 assert.ok(ask('night ferry').body.includes('6 piers'));
 assert.ok(S.frequency.execute(g,ask('Does Oat remember?').choices[0]));
 assert.equal(T.near(g),1);A.leave(g);wait(.25);

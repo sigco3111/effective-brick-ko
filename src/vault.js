@@ -69,7 +69,7 @@ Sky.vault=(()=>{
  function visit(g,s){
     if(g.trip||g.overlay||g.pending)return false;
     const board=readPass(s);
-    if(!board){G().note(g,'Incomplete tour link. Your city is safe.','ticket');return false}
+    if(!board){G().note(g,'투어 링크가 완전하지 않아요. 도시는 안전합니다.','ticket');return false}
     const home=g.s;
     g.s=board;
     Sky.roam.enter(g,30);
@@ -77,18 +77,18 @@ Sky.vault=(()=>{
     // Start at the span, above traffic and clear of its twin cable fans.
     r.fly=true;r.y=r.height=5.16;r.pitch=-.297;r.yaw=Math.PI+.344;
     r.liveSky=false;r.light=board.stage===3?1:Math.min(1,board.stage);
-    G().note(g,'Visitor pass   /   Exit tour to return home','ticket');
+    G().note(g,'방문자 패스   /   투어를 나가면 집으로','ticket');
     return true
  }
  function archive(g){
     const {settings,mute,still,...state}=G().encode(g);
-    return JSON.stringify({title:'Effective Brick',version:1,state})
+    return JSON.stringify({title:'이펙티브 브릭',version:1,state})
  }
  function read(raw){
     if(typeof raw!=='string'||raw.length>limit||!raw.length)return null;
     try{
        const doc=JSON.parse(raw);
-       if(doc?.title!=='Effective Brick'||doc.version!==1)return null;
+       if(doc?.title!=='이펙티브 브릭'||doc.version!==1)return null;
        const a=doc.state;
        if(!a?.run||!a.notebook||typeof a.notebook!=='object'||Array.isArray(a.notebook))return null;
        if(!Number.isSafeInteger(a.wins)||!Number.isSafeInteger(a.best)||a.wins<0||a.best<0)return null;
@@ -102,26 +102,26 @@ Sky.vault=(()=>{
  }
  function summary(g){
     const run=g.homeBoard?.s||g.s,c=g.charter;
-    return [R.modes[run.mode].title+'    /    '+run.progress+' progress',c?(C.free(c)?C.goals[c.goal].name:'Charter    /    Round '+c.turn+(c.hard?'  ·  Expert':'')):'Charter not started',
+    return [R.modes[run.mode].title+'    /    '+run.progress+' progress',c?(C.free(c)?C.goals[c.goal].name:'헌장    /    라운드 '+c.turn+(c.hard?'  ·  전문가':'')):'헌장 시작 전',
       Sky.journal.count(g.notebook.visits)+' stamps    /    '+(g.post?.order.length||0)+' replies']
  }
  function report(g,msg,bad=false){
     const a=g.overlay;if(a?.kind!=='vault')return;
-    a.status=msg;a.bad=bad;a.label='Save and share. '+msg;
+    a.status=msg;a.bad=bad;a.label='저장 및 공유. '+msg;
     g.wire.change?.(g)
  }
  function open(g){
     if(g.overlay||g.trip||g.pending||g.council?.watch)return false;
     const previous=g.wire.backup?.();
     G().cue(g,'page');
-    return Sky.options.push(g,{kind:'vault',label:'Save and share. '+summary(g).join('. '),link:site+pass(g.s),undo:!!previous,
-         status:g.wire.saved?.()===false?'Autosave unavailable. Keep a file copy.':'Autosaved in this browser.',bad:g.wire.saved?.()===false})
+    return Sky.options.push(g,{kind:'vault',label:'저장 및 공유. '+summary(g).join('. '),link:site+pass(g.s),undo:!!previous,
+         status:g.wire.saved?.()===false?'자동 저장을 쓸 수 없어요. 파일 사본을 보관하세요.':'이 브라우저에 자동 저장했어요.',bad:g.wire.saved?.()===false})
  }
  function preview(g,raw,undo=false){
     const a=g.overlay;if(a?.kind!=='vault')return false;
     const next=read(raw);
-    if(!next){report(g,'Could not read this save. No changes made.',true);return false}
-    a.next=next;a.swap=undo;a.label='Check this save. '+summary(next).join('. ');a.status='';
+    if(!next){report(g,'이 저장 파일을 읽을 수 없어요. 변경은 없습니다.',true);return false}
+    a.next=next;a.swap=undo;a.label='이 저장을 확인하세요. '+summary(next).join('. ');a.status='';
     g.focus=g.hover=null;g.wire.change?.(g);return true
  }
  function apply(g){
@@ -129,19 +129,19 @@ Sky.vault=(()=>{
     if(!other||a.kind!=='vault')return false;
     const before=archive(g),wire=g.wire;
     if(wire.backup?.(before)===false){
-       report(g,'Cannot keep a recovery copy. No changes made.',true);return false
+       report(g,'복구 사본을 남길 수 없어요. 변경은 없습니다.',true);return false
     }
     const {now,w,h,still,mute,settings,touchDevice,filmLoaded,prints}=g;
     for(const k of Object.keys(g))delete g[k];
     Object.assign(g,other,{now,wire,still,mute,settings,touchDevice,filmLoaded,prints});
     wire.present?.reset?.();G().frame(g,w,h,now);g.lock=now+.2;
     G().save(g);wire.change?.(g);wire.warm?.(g);G().cue(g,'page');
-    G().note(g,wire.saved?.()===false?'Session only. Save this city to a file.':'City restored   /   Undo in Save & share','check');
+    G().note(g,wire.saved?.()===false?'이번 접속에만 남아요. 이 도시를 파일로 저장하세요.':'도시 복구됨   /   저장 및 공유에서 되돌리기','check');
     return true
  }
  function back(g){
     const a=g.overlay;
-    if(a.next){a.next=null;a.swap=false;report(g,'No changes made.');return true}
+    if(a.next){a.next=null;a.swap=false;report(g,'변경 사항이 없어요.');return true}
     return Sky.options.close(g)
  }
  function click(g,id){
@@ -156,8 +156,8 @@ Sky.vault=(()=>{
     if(action==='copy'){
        const done=ok=>{
           if(g.overlay!==a)return;
-          if(!ok){a.fail=true;report(g,'Clipboard blocked. Use Save link instead.',true)}
-          else report(g,'Tour link copied. Visitors get a read-only city.')
+          if(!ok){a.fail=true;report(g,'클립보드가 막혔어요. 대신 링크 저장을 쓰세요.',true)}
+          else report(g,'투어 링크를 복사했어요. 방문자는 읽기 전용 도시를 봅니다.')
        };
        try{Promise.resolve(wire.copy?.(a.link)).then(done,()=>done(false))}catch{done(false)}
     }
@@ -165,8 +165,8 @@ Sky.vault=(()=>{
        try{
           const file=action==='save';
           wire.file(file?'Effective-Brick-Save.json':'Effective-Brick-Tour.txt',file?archive(g):a.link,file?'application/json':'text/plain');
-          report(g,file?'Save file prepared. Keep the JSON to transfer cities.':'Tour address saved to a text file.')
-       }catch{report(g,'Download unavailable in this browser.',true)}
+          report(g,file?'저장 파일을 준비했어요. 도시를 옮기려면 JSON을 보관하세요.':'투어 주소를 텍스트 파일로 저장했어요.')
+       }catch{report(g,'이 브라우저에서는 다운로드할 수 없어요.',true)}
     }
     return true
  }
@@ -185,33 +185,33 @@ Sky.vault=(()=>{
     }
     const section=(x,y,s)=>text(c,s,x,y,14.4,P.mint,'number','left',403,1.38);
     const status=(w,y)=>text(c,a.status,w*.5,y,16.4,a.bad?'#ffbb92':P.mint,'regular','center',w-58);
-    Sky.panels.dialog(c,g,l,494,a.next?563:685,a.next?'Check this save':'Save & share','City Hall   /   '+(a.next?'File transfer':'Meridian Bay'),true,(w,h)=>{
+    Sky.panels.dialog(c,g,l,494,a.next?563:685,a.next?'이 저장 확인':'저장 및 공유','시청   /   '+(a.next?'파일 전송':'메리디안 베이'),true,(w,h)=>{
        const p=a.next||g,lines=summary(p),b=(w-68)/2;
        const y=a.next?140:344;
        if(!a.next){
-          section(30,139,'INVITE A VISITOR');
+          section(30,139,'방문자 초대');
           const s=g.s;
-          const label=s.charter?'Charter city':R.modes[s.mode].title;
+          const label=s.charter?'헌장 도시':R.modes[s.mode].title;
           text(c,label+'    /    '+R.count(R.uses(s)+4,'district'),30,173,22,pale,'bold','left',w-56);
-          para(c,'Visitors see your buildings and piers. Letters, turns, scores and photos stay private.',30,207,w-57,17.9,dim,'regular',22.5,3);
-          btn(a.fail?'link':'copy',28,261,w-56,a.fail?'Save link':'Copy tour link','lime','link');
+          para(c,'방문자는 건물과 부두만 봅니다. 편지와 턴, 점수, 사진은 공개되지 않아요.',30,207,w-57,17.9,dim,'regular',22.5,3);
+          btn(a.fail?'link':'copy',28,261,w-56,a.fail?'링크 저장':'투어 링크 복사','lime','link');
        }
-       section(30,y,a.next?(a.swap?'PREVIOUS SAVE':'INCOMING SAVE'):'CITIES, LETTERS & FIELD NOTES');
+       section(30,y,a.next?(a.swap?'이전 저장':'가져온 저장'):'도시, 편지, 현장 기록');
        rect(c,27,y+24,w-54,128,13,'#08172899','#b6d4ef31',1);
-       [ ['Cards','city'],['Council','flag'],['Field notes','quill'] ].forEach(([name,ic],i)=>{
+       [ ['카드','city'],['의회','flag'],['현장 기록','quill'] ].forEach(([name,ic],i)=>{
           const r=y+48+i*40;row(42,r,w-84,ic,name,lines[i]);
           if(i<2)line(c,[[43,r+20],[w-43,r+20]],'#bbd4f32c',1)
        });
        if(a.next){
-          para(c,'This replaces both cities, letters and field notes. You can undo it here. This device keeps its own settings and photo album.',29,332,w-60,18,dim,'regular',24,4);
+          para(c,'두 도시와 편지, 현장 기록을 모두 대신해요. 여기서 되돌릴 수 있습니다. 이 기기의 설정과 사진첩은 그대로예요.',29,332,w-60,18,dim,'regular',24,4);
           status(w,439);
-          btn('back',28,478,b,'Cancel','navy','left');btn('apply',40+b,478,b,'Restore save','lime','check')
+          btn('back',28,478,b,'취소','navy','left');btn('apply',40+b,478,b,'저장 복원','lime','check')
        }else{
-          text(c,'Photo files and settings stay on this device.',w/2,523,16.8,dim,'regular','center',w-58);
-          btn('save',28,551,b,'Save file','light','book');
-          btn('load',40+b,551,b,'Load file','navy','map');
+          text(c,'사진 파일과 설정은 이 기기에 남아요.',w/2,523,16.8,dim,'regular','center',w-58);
+          btn('save',28,551,b,'파일 저장','light','book');
+          btn('load',40+b,551,b,'파일 불러오기','navy','map');
           if(a.undo){
-             button(c,g,'vault.undo',28,618,154,41,'Undo import','navy','loop',16.2);
+             button(c,g,'vault.undo',28,618,154,41,'가져오기 되돌리기','navy','loop',16.2);
              text(c,a.status,w-28,638,16,a.bad?'#ffbb92':P.mint,'regular','right',w-224)
           }else status(w,640)
        }

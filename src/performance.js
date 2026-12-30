@@ -57,8 +57,8 @@ Sky.performance=(()=>{
  function meter(ctx,p,gpu,w,h,map){
     const now=performance.now();if(p.nextReadout>now)return;
     p.nextReadout=now+445;
-    const s=gpu?.stats,stats=s?'WebGL  '+['Low','Medium','High'][p.level]+'   /   '+s.traceSteps+' ray steps   /   '+Math.round(s.triangles/1000)+'k tris':'Software canvas';
-    const a=p.fps?p.fps+' fps   /   '+p.ms.toFixed(1)+' ms':'Sampling frames';
+    const s=gpu?.stats,stats=s?'WebGL  '+['낮음','중간','높음'][p.level]+'   /   '+s.traceSteps+'광선 단계   /   '+Math.round(s.triangles/1000)+'k 삼각형':'소프트웨어 캔버스';
+    const a=p.fps?p.fps+' fps   /   '+p.ms.toFixed(1)+' ms':'프레임 측정 중';
     ctx.textContent=a+'   /   '+map.width+' × '+map.height+'\n'+stats
  }
  // The moving map cursor and speedometer use tightly sized canvases.

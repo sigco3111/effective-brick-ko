@@ -49,13 +49,13 @@ Sky.planner=(()=>{
     const where=R.spots[n];
     const q=where?R.quote(s,id,where.n):null;
     const cmd=!q?'':hand?'focus':free?'plan':s.swapped?'':s.deck[1]===id?'swap':R.discovery(s)?'reserve':'';
-    const unlock=R.goal(s)===100?'Reach utopia to build for free':'Reach '+R.goal(s)+' progress for another swap';
-    const reason=!q?'There’s no empty waterfront lot. More open up in free build.':
-      !cmd?s.swapped?'Swap used. '+unlock+', or wait for this card to turn up.':
-        'In timed games you can only swap with the next card. Keep an eye on the deck.':
-      hand?(q.blocked?q.blocked+'. The site will stay selected.':'The card is in your hand. We’ll mark this lot. You decide when to build.'):
-      free?'Choose this district for free. You can check the site before building.':
-      'Use this phase’s swap to put '+q.c.name+' in your hand. Your current card goes next.';
+    const unlock=R.goal(s)===100?'유토피아에 닿으면 무료로 지을 수 있어요':'도달 '+R.goal(s)+' 다른 교체를 위한 진행도';
+    const reason=!q?'빈 해안 부지가 없어요. 자유 건설에서 더 열려요.':
+      !cmd?s.swapped?'교체 사용함. '+unlock+', 아니면 이 카드가 나올 때까지 기다리세요.':
+        '시간 제한 게임에서는 다음 카드와만 바꿀 수 있어요. 덱을 잘 살펴보세요.':
+      hand?(q.blocked?q.blocked+'. 부지는 선택된 상태로 남아요.':'카드가 손에 들어왔어요. 이 부지를 표시해 둘게요. 건설 시점은 직접 정하세요.'):
+      free?'이 구역을 무료로 고르세요. 짓기 전에 부지를 확인할 수 있어요.':
+      '이번 단계의 교체로 놓기: '+q.c.name+' 손에 있어요. 지금 카드는 그다음이 돼요.';
     return {k,task,id,n,q,cmd,where,reason,person:B.person(k>>1),host:B.host(k>>1)}
  }
  function accept(g){
@@ -89,8 +89,8 @@ Sky.planner=(()=>{
        const sites=all.filter(q=>+(free?q.fill:!q.water)===i);
        const best=free?sites[0]:sites.sort((a,b)=>b.join-a.join)[0];
        const count=sites.length;
-       const name=free?(i?'Rebuild':'Open lots'):i?'Inland':'Waterfront';
-       const why=!best?'None left':free?R.count(count,'site'):i?best.join?'+'+2*best.join+' from links':'No era links':'$2M refund';
+       const name=free?(i?'재건':'빈 부지'):i?'내륙':'해안';
+       const why=!best?'남은 것 없음':free?R.count(count,'site'):i?best.join?'+'+2*best.join+' from links':'시대 연결 없음':'$2M 환급';
        return {n:best?.n??-1,ic:free?i?'swap':'plus':i?'link':'water',name,why,count}
     })
  }
@@ -153,7 +153,7 @@ Sky.planner=(()=>{
        if(sel)continue;
        const rad=Math.min(33,step*.419,u,W-u,v-head,b+3-v);
        if(rad>0){
-          const note=free?bid.fill?'replace '+R.cards[s.slots[q.n]].name:'open lot':bid.water?'$2M refund':'+'+bid.join*2+' progress';
+          const note=free?bid.fill?'replace '+R.cards[s.slots[q.n]].name:'빈 부지':bid.water?'$2M 환급':'+'+bid.join*2+' progress';
           hit(g,key,u-rad,v-rad,rad*2,rad*2,q.name+'. '+note)
        }
     }
@@ -180,7 +180,7 @@ Sky.planner=(()=>{
     }
     const subY=row(spot&&!free?.509:.688);
     icon(c,risk?'time':bid.ic,xx+10,subY,m?19:22,fg);
-    text(c,risk?'Deadline missed':bid.why,xx+26,subY,m?16.4:17.3,note,'number','left',w-2*indent-26);
+    text(c,risk?'마감을 넘겼어요':bid.why,xx+26,subY,m?16.4:17.3,note,'number','left',w-2*indent-26);
     let outcome='';
     if(q&&!free){
        const yy=row(.78);
@@ -194,9 +194,9 @@ Sky.planner=(()=>{
           text(c,cash,xx+25,yy,m?17.8:19,fg,'number','left',moneyW-30);
           icon(c,'evolve',xx+moneyW+8,yy,m?19:22,fg);
           text(c,gain,xx+moneyW+22,yy,m?17.8:19,fg,'number','left',w-2*indent-moneyW-20);
-          outcome=cash+' left. '+gain+' progress.'+(risk?' Deadline missed.':'')
+          outcome=cash+' 남음. '+gain+' 진행도.'+(risk?' 마감을 넘겼어요.':'')
        }
-    }else if(q&&q.replace)outcome='Replaces '+R.cards[s.slots[q.n]].name;
+    }else if(q&&q.replace)outcome='대체 '+R.cards[s.slots[q.n]].name;
     hit(g,id,x,y,w,h,name+(outcome?'. '+outcome:''),!spot).pressed=sel
  }
  function compare(c,g,l,o){
@@ -204,40 +204,40 @@ Sky.planner=(()=>{
     const opts=bids(s),p=R.spots[o.n],xx=x+w*.5;
     Z.band(c,0,0,W,head,'deep',0);
     icon(c,'pin',pad+(m?30:48),head*.49,m?28:36,P.lime);
-    Z.letter(c,'Choose a site',pad+(m?54:84),head*.49,m?23:32,paper,'italic','left',m?174:305);
-    text(c,m?o.c.name:free?'Pick an open lot or replace a district.':'Waterfront saves money. Inland links earn progress.',W-pad-(m?76:113),head*.49,m?18.4:21,'#c8fff0','bold','right',m?W-305:W*.54);
-    small(c,g,'back','close',W-pad-(m?36:51),head/2,m?47:53,'Cancel site selection',true);
+    Z.letter(c,'부지 고르기',pad+(m?54:84),head*.49,m?23:32,paper,'italic','left',m?174:305);
+    text(c,m?o.c.name:free?'빈 부지를 고르거나 구역을 바꾸세요.':'해안은 돈을 아끼고, 내륙은 연결로 진행도를 벌어요.',W-pad-(m?76:113),head*.49,m?18.4:21,'#c8fff0','bold','right',m?W-305:W*.54);
+    small(c,g,'back','close',W-pad-(m?36:51),head/2,m?47:53,'부지 선택 취소',true);
     const edge=m?16:22,width=w-2*edge,smallH=h<200;
     const left=x+edge,right=left+width;
     const risk=!free&&!o.blocked&&forecast(s,o).lost;
-    const explain=free?(o.replace?'Replaces '+R.cards[s.slots[o.n]].name:'Free build'):
+    const explain=free?(o.replace?'대체 '+R.cards[s.slots[o.n]].name:'자유 건설'):
        R.money(o.days*R.income(s))+' income'+(o.gift?'   + '+R.money(o.gift)+' trade':'')+
-       (o.rebate?'   + '+R.money(o.rebate)+' refund':o.bonus?'   /   +'+o.bonus+' progress from links':'');
+       (o.rebate?'   + '+R.money(o.rebate)+' refund':o.bonus?'   /   +'+o.bonus+' 연결로 얻는 진행도':'');
     Z.window(c,x,y,w,h,'deep');
     if(!m){
        X.fill(c,left,y+22,width,188,navy,13);
        Sky.posters.draw(c,o.id,left+4,y+26,width-8,180);
        Z.letter(c,o.c.name,left+5,y+246,34,paper,'italic','left',width-91);
-       text(c,free?'FREE':R.money(o.cost),right-4,y+246,24.5,'#ffdc77','number','right',82);
+       text(c,free?'무료':R.money(o.cost),right-4,y+246,24.5,'#ffdc77','number','right',82);
        Z.rule(c,left+4,y+276,width-8);
-       text(c,free?'FIND A LOT':'AFTER BUILD',left+4,y+301,16.8,'#abdfff','number','left',width-155,1.7);
+       text(c,free?'부지 찾기':'건설 후',left+4,y+301,16.8,'#abdfff','number','left',width-155,1.7);
        Z.keycap(c,right-136,y+289,'1');
        Z.keycap(c,right-108,y+289,'2');
-       text(c,'Compare',right-4,y+301,16.8,'#e1edff','bold','right',75)
+       text(c,'비교',right-4,y+301,16.8,'#e1edff','bold','right',75)
     }
     const ty=y+(m?13:323),ch=m?smallH?84:90:106,cw=(width-10)*.5;
     for(const [i,a]of opts.entries())offer(c,g,a,i,o,left+i*(cw+10),ty,cw,ch,m);
-    const result=free?explain:o.blocked||(risk?'Deadline missed':R.money(o.balance)+' left   /   +'+o.points+' progress');
+    const result=free?explain:o.blocked||(risk?'마감을 넘겼어요':R.money(o.balance)+' 남음   /   +'+o.points+' progress');
     if(!m){
        Z.inset(c,left,y+446,width,122,'base');
        icon(c,'pin',left+26,y+470,24,paper);
-       const tag=p.name+'   '+(p.water?'Waterfront':'Inland');
+       const tag=p.name+'   '+(p.water?'해안':'내륙');
        text(c,tag,left+46,y+470,20.3,paper,'bold','left',width-183);
        icon(c,free?'infinite':'time',right-102,y+470,23,paper);
-       text(c,free?'Free':R.count(o.days,'day'),right-22,y+470,19.5,paper,'number','right',64);
+       text(c,free?'무료':R.count(o.days,'day'),right-22,y+470,19.5,paper,'number','right',64);
        text(c,explain,xx,y+500,18,'#c3e9ff','bold','center',width-27);
        Z.rule(c,left+16,y+516,width-32);
-       text(c,free?'No cost or deadline':result,xx,y+541,20.8,o.blocked||risk?'#ffab9a':aqua,'number','center',width-30)
+       text(c,free?'비용도 마감도 없음':result,xx,y+541,20.8,o.blocked||risk?'#ffab9a':aqua,'number','center',width-30)
     }else{
        const ty=y+(smallH?114:121);
        icon(c,'pin',left+17,ty,23,paper);
@@ -245,10 +245,10 @@ Sky.planner=(()=>{
        text(c,result,right-6,ty,18.8,o.blocked||risk?'#ffb289':aqua,'number','right',width-104)
     }
     const by=y+h-(m?41:57),sz=m?49:57;
-    small(c,g,'prevSite','left',left+sz/2,by,sz,'Previous site',true);
-    small(c,g,'nextSite','right',right-sz/2,by,sz,'Next site',true);
+    small(c,g,'prevSite','left',left+sz/2,by,sz,'이전 부지',true);
+    small(c,g,'nextSite','right',right-sz/2,by,sz,'다음 부지',true);
     const bw=width-2*sz-20;
-    button(c,g,'useSite',xx-bw*.5,by-sz*.5,bw,sz,'Use '+p.name,'lime','check',m?19.7:22.7,false,'Use site '+p.name+' (Enter)')
+    button(c,g,'useSite',xx-bw*.5,by-sz*.5,bw,sz,'사용 '+p.name,'lime','check',m?19.7:22.7,false,'부지 사용 '+p.name+' (Enter)')
  }
  function handle(g,id){
     if(g.page==='sites'&&(id==='offer0'||id==='offer1')){
@@ -285,17 +285,17 @@ Sky.planner=(()=>{
     const name=B?.person(i);
     const fresh=p&&k<0&&!p.order.length&&!(p.opened&1);
     const pin=waiting>=0||k>=0;
-    let action=waiting>=0?'Meet '+name:k>=0?(k&1?T.hand[i]:T.hint(g,k)):'';
+    let action=waiting>=0?'만나기 '+name:k>=0?(k&1?T.hand[i]:T.hint(g,k)):'';
     if(k>=0&&!(k&1)&&T.existing(g,k)<0){
        const id=B.choice(k).venue;
-       action=(g.s.deck[0]===id?'Plan ':R.openCity(g.s)||!g.s.swapped&&(R.discovery(g.s)||g.s.deck[1]===id)?'Get ':'Find ')+R.cards[id].name
+       action=(g.s.deck[0]===id?'계획 ':R.openCity(g.s)||!g.s.swapped&&(R.discovery(g.s)||g.s.deck[1]===id)?'가져오기 ':'찾기 ')+R.cards[id].name
     }
-    const label=reply>=0?'New reply':pin?name+'’s letter':next>=0||fresh?'From '+name:'Letters';
+    const label=reply>=0?'새 답장':pin?name+'의 편지':next>=0||fresh?'보낸 사람 '+name:'편지';
     return {k,i,label,pin,action,alert:reply>=0||next>=0||fresh}
  }
  function shelf(l,g){
     const m=l.mobile,x=m?11:l.pad+24,y=l.top+(m?11:17),h=m?53:60;
-    const icons=[['charter','flag',g.charter?'Resume Charter':'Meridian Charter','J'],['notes','quill','Field notes','F'],['passes','ticket','City tours','T'],['radio','radio','Rides & radio','L']];
+    const icons=[['charter','flag',g.charter?'헌장 이어하기':'메리디안 헌장','J'],['notes','quill','현장 기록','F'],['passes','ticket','도시 투어','T'],['radio','radio','탈것과 라디오','L']];
     const mail=letter(g),w=m?Math.min(mail.pin?211:242,l.W-205):272,gap=m?8:14;
     const letterW=mail.pin?h:m?Math.min(181,l.W-w-2*x-gap):195;
     const buttonW=mail.pin?(m?Math.min(242,l.W-w-h-2*x-2*gap):234):0;
@@ -314,7 +314,7 @@ Sky.planner=(()=>{
        if(hot)Z.button(c,tx-step/2+2,y+3,step-4,h-7,'blue',3,1.8,pressed);
        const dy=pressed?2:0;
        icon(c,ic,tx,y+h*.31+dy,m?23.6:27,hot?P.lime:paper);
-       const label=['Charter','Notes','Tours','Radio'][j];
+       const label=['헌장','기록','투어','라디오'][j];
        text(c,label,tx,y+h*.735+dy,m?13.5:14.7,hot?P.lime:paper,'bold','center',step-6);
        hit(g,id,tx-step/2,y,step,h,name+' ('+key+')');
        if(hot&&!g.toast&&!g.touchDevice){
@@ -325,7 +325,7 @@ Sky.planner=(()=>{
        }
     }
     const lead=mail.pin?'':mail.label;
-    button(c,g,'letters',r,y,letterW,h,lead,mail.alert?'light':'navy','letter',m?17.6:19.8,false,'Letters from residents (V). '+mail.label);
+    button(c,g,'letters',r,y,letterW,h,lead,mail.alert?'light':'navy','letter',m?17.6:19.8,false,'주민의 편지 (V). '+mail.label);
     if(mail.alert){
        I.disk(c,r+letterW-5,y+5,8,'#981935',navy,1.64);I.disk(c,r+letterW-5,y+3,7.25,'#ff4c32','#fff4c2',1.8)
     }
@@ -346,18 +346,18 @@ Sky.planner=(()=>{
  function controls(c,g,l,o){
     const {x,y,h,a,b,w,d,right,room,gap}=foot(l),m=l.mobile;
     const y0=y-h/2,flag=enabled(g),z=g.cameraTools;
-    const title=R.openCity(g.s)?'Sites':m?'Sites':'All sites';
-    small(c,g,'cameraTools',z?'close':'camera',x+a*.5,y,Math.min(a,h+1),z?'Hide camera controls':'Camera controls',true);
+    const title=R.openCity(g.s)?'부지':m?'부지':'모든 부지';
+    small(c,g,'cameraTools',z?'close':'camera',x+a*.5,y,Math.min(a,h+1),z?'카메라 조작 숨기기':'카메라 조작',true);
     g.hits[g.hits.length-1].pressed=!!z;
-    button(c,g,'roam',x+a+gap,y0,b,h,'Roam','blue','walk',m?18:22.4,false,'Roam the city on foot (R)');
+    button(c,g,'roam',x+a+gap,y0,b,h,'탐험','blue','walk',m?18:22.4,false,'도시를 걸어 둘러보기 (R)');
     const left=right-w-d-gap;
-    button(c,g,'blueprint',left,y0,w,h,'Preview',flag?'light':'navy','cube',m?17.8:20.8,!!o.blocked,'Show the proposed district (X)');
+    button(c,g,'blueprint',left,y0,w,h,'미리보기',flag?'light':'navy','cube',m?17.8:20.8,!!o.blocked,'지을 구역 미리 보기 (X)');
     g.hits[g.hits.length-1].pressed=flag&&!o.blocked;
-    button(c,g,'sites',right-d,y0,d,h,title,'navy','pin',m?17.8:20.8,false,'Compare sites (P)');
+    button(c,g,'sites',right-d,y0,d,h,title,'navy','pin',m?17.8:20.8,false,'부지 비교 (P)');
     // Edge controls keep the desk clear of the lattice of available sites.
     Sky.meet.board(c,g,l,m?x:x+a+b+2*gap,y,false,room);
     if(z&&!g.page){
-       const seq=[['turnL','turnL','Rotate left (Q)'],['turnR','turnR','Rotate right (E)'],['less','minus','Zoom out (-)'],['more','plus','Zoom in (+)'],['focus','locate','Center the camera (0)'],['explore','fullscreen','Explore fullscreen (C)']];
+       const seq=[['turnL','turnL','왼쪽 회전 (Q)'],['turnR','turnR','오른쪽 회전 (E)'],['less','minus','축소 (-)'],['more','plus','확대 (+)'],['focus','locate','카메라 중앙 (0)'],['explore','fullscreen','전체 화면 탐험 (C)']];
        const sep=m?55:61,dd=sep-4,at=y0-(m?44:53);
        Z.button(c,x,at-sep/2-5,seq.length*sep+16,sep+10,'black',4,2.5);
        for(let i=0;i<seq.length;i++){
@@ -369,7 +369,7 @@ Sky.planner=(()=>{
     if(!g.s.history.length&&!g.drag){
        const py=l.last+l.nh*.5+(l.H-l.last-l.nh*.5)*.5;
        if(py>l.last+l.nh*.5+17){
-          Z.letter(c,'Swipe left to pass or right to build',l.cx,py,17.4,'#ffffee','bold','center',l.cw-11,2)
+          Z.letter(c,'왼쪽으로 밀면 패스, 오른쪽으로 밀면 건설',l.cx,py,17.4,'#ffffee','bold','center',l.cw-11,2)
        }
     }
     if(!g.s.perks.length)return;
@@ -384,13 +384,13 @@ Sky.planner=(()=>{
  }
  function payoff(c,g,l,o,xx,w,h,pass,off){
     const free=R.openCity(g.s),a=forecast(g.s,o,pass),m=l.mobile;
-    const sub=free?(pass?'See another':'Free build'):off?o.blocked:a.lost?'Deadline missed':
-       pass?'+'+R.money(R.passGain(g.s))+'  /  1d':R.money(a.budget)+' left';
+    const sub=free?(pass?'다른 카드 보기':'자유 건설'):off?o.blocked:a.lost?'마감을 넘겼어요':
+       pass?'+'+R.money(R.passGain(g.s))+'  /  1d':R.money(a.budget)+' 남음';
     const col=a.lost&&!free||off?'#ffceac':pass?'#d5f7ff':'#44233a';
     const danger=!free&&a.lost&&!off&&!pass;
     text(c,sub,xx,h*.721,m?16.45:18,danger?'#702132':col,'number','center',w-48);
-    return free||off?sub:(pass?'Gain '+R.money(R.passGain(g.s))+' in one day':R.money(o.cost)+' for '+R.count(o.days,'day'))+
-       '. '+R.money(a.budget)+' left. '+a.progress+' progress.'+(a.lost?' Deadline missed.':'')
+    return free||off?sub:(pass?'얻기 '+R.money(R.passGain(g.s))+'하루 만에':R.money(o.cost)+' for '+R.count(o.days,'day'))+
+       '. '+R.money(a.budget)+' 남음. '+a.progress+' 진행도.'+(a.lost?' 마감을 넘겼어요.':'')
  }
  return {survey,bids,parcelMap,compare,delivery,forecast,enabled,swipeReady,preview,deciding,handle,letter,shelf,shortcuts,foot,controls,payoff}
 })();

@@ -12,7 +12,7 @@ Sky.musicbox=(()=>{
  const note=k=>'CDEFGABC'[+k-1],pitch=k=>[60,62,64,65,67,69,71,72][+k-1];
  const times=[.197,.576,1.041,1.422],span=2.39;
  // A piano, the wooden bus, Oat's bakery, the two flowers, two little
- // lights, a ship's bell, the clock and Sundae's three souvenirs.
+ // lights, a ship'의 종과 시계, 그리고 선데이's three souvenirs.
  const reeds=[
     ['felt',12,1.35],['thumb',-12,.57],['wood',0,.48],['wire',0,1.1],
     ['bell',12,1.16],['wire',12,1.21],['thumb',12,.91],['rim',12,.63],
@@ -53,14 +53,14 @@ Sky.musicbox=(()=>{
     const u=[p.x-.407*p.d,.391,p.z+.477*p.d].map((v,k)=>v-cam.eye[k]);
     const t=M.dot(dir,u)/M.dot(dir,dir);
     if(t<.01||t>2.84||Math.hypot(...u.map((v,k)=>v-t*dir[k]))>.158)return false;
-    return {title:'Wind up '+B.giftLabel(B.parcel(g.post,i)),run:()=>open(g)}
+    return {title:'태엽 감기 '+B.giftLabel(B.parcel(g.post,i)),run:()=>open(g)}
  }
  function describe(g,a){
     const who=B.person(a.pier),gift=B.giftLabel(B.parcel(g.post,a.pier));
-    a.label='Pier Orchestra. '+gift+' for '+who+'. '+B.thanks(g.post,a.pier)+' '+
-       (g.tune?'Your tune':'The 12:12')+'. '+a.theme.split('').map(note).join(' ')+'. Space winds the toy. Use 1 to 4 to play the pins. '+
-       (a.list.length>1?'Left and right change piers. A plays all '+a.list.length+' piers. ':'')+
-       (g.tune?'B makes a record. ':'')+(a.teach?'Z visits the piano. ':'')+'Escape returns to the pier.'
+    a.label='부두 오케스트라. '+gift+' for '+who+'. '+B.thanks(g.post,a.pier)+' '+
+       (g.tune?'네 곡':'12시 12분')+'. '+a.theme.split('').map(note).join(' ')+'. Space는 장난감 태엽 감기. 1~4로 핀을 연주해요. '+
+       (a.list.length>1?'좌우로 부두를 바꿔요. A는 전부 연주: '+a.list.length+' piers. ':'')+
+       (g.tune?'B는 레코드를 만들어요. ':'')+(a.teach?'Z는 피아노로 가요. ':'')+'Escape를 누르면 부두로 돌아가요.'
  }
  function play(g,a,all=false,tap=0){
     const list=[a.pier,...(all?a.list.filter(i=>i!==a.pier):[])];
@@ -246,7 +246,7 @@ Sky.musicbox=(()=>{
        const u=j*W/18,y0=83+7*(1-Math.abs(j/8));
        disk(c,mid+u,y0,5.1,'#58202d');disk(c,mid+u,y0,3.61,j%4===q.j&&q.lit?'white':'#ffdf72')
     }
-    Z.letter(c,a.all?a.list.length===6?'Six piers, one band!':'The waterfront band':B.giftLabel(id),mid,119,m?23:26,cream,'italic','center',m?281:475,2.5);
+    Z.letter(c,a.all?a.list.length===6?'부두 여섯, 밴드 하나!':'물가 밴드':B.giftLabel(id),mid,119,m?23:26,cream,'italic','center',m?281:475,2.5);
     const width=m?244:288,base=332;
     oval(c,mid,368,width*.589,18,'#111834');
     rect(c,mid-width/2,base+2,width,31,4,'#75212a');
@@ -293,21 +293,21 @@ Sky.musicbox=(()=>{
     const w=m?438:722,h=m?686:638,mid=w/2;
     const s=Math.min((l.W-(m?18:36))/w,(l.H-(m?23:51))/h,m?1.34:1.225);
     const x=(l.W-w*s)/2,y=(l.H-h*s)/2;
-    a.scale=s;g.hits=[];hit(g,'dismiss',0,0,l.W,l.H,'Back to pier');
+    a.scale=s;g.hits=[];hit(g,'dismiss',0,0,l.W,l.H,'부두로 돌아가기');
     c.save();rect(c,0,0,l.W,l.H,0,'#050f2c9d');
     c.translate(x,y);c.scale(s,s);
     hit(g,'box.frame',0,0,w,h,a.label,true);
     Z.window(c,0,0,w,h,'deep');
-    icon(c,'music',41,35,33,amber);Z.letter(c,'Pier Orchestra',68,36,m?24:31,cream,'italic','left',w-(g.tune?300:186));
-    if(g.tune)button(c,g,'box.disc',w-(m?219:272),14,m?91:145,44,'Side B','light',m?'':'music',m?17.3:20,false,'Make a record with the toys on your piers (B)',m?'':'B');
-    small(c,g,'box.sound',g.mute?'mute':'sound',w-91,35,44,g.mute?'Unmute (M)':'Mute (M)',true);
-    small(c,g,'box.close','close',w-35,35,44,'Back to the pier (Esc)',true);
+    icon(c,'music',41,35,33,amber);Z.letter(c,'부두 오케스트라',68,36,m?24:31,cream,'italic','left',w-(g.tune?300:186));
+    if(g.tune)button(c,g,'box.disc',w-(m?219:272),14,m?91:145,44,'B면','light',m?'':'music',m?17.3:20,false,'부두의 장난감으로 레코드 만들기 (B)',m?'':'B');
+    small(c,g,'box.sound',g.mute?'mute':'sound',w-91,35,44,g.mute?'음소거 해제 (M)':'음소거 (M)',true);
+    small(c,g,'box.close','close',w-35,35,44,'부두로 돌아가기 (Esc)',true);
     stage(c,w,m,a,q,id,g.still);
-    hit(g,'box.stage',20,76,w-40,303,'Spin the toy or tap to wind it up');
+    hit(g,'box.stage',20,76,w-40,303,'장난감을 돌리거나 눌러서 태엽을 감으세요');
     const many=a.list.length>1;
     if(many){
        for(let i of [0,1]){
-          const n=i?'next':'prev',name=i?'Next':'Previous';
+          const n=i?'next':'prev',name=i?'다음':'이전';
           small(c,g,'box.'+n,i?'right':'left',i?w-45:45,237,46,name+' gift',true)
        }
     }
@@ -319,29 +319,29 @@ Sky.musicbox=(()=>{
        const fg=Sky.pixel.panel(c,px,py,bw,kh-(down?4:0),active?down?'yellow':'mint':'paper',5,2.1,down);
        text(c,note(k)+(k==='8'?'′':''),px+bw/2,top+kh/2+(down?2:-2),30,fg,'bold','center',bw-39);
        text(c,String(j+1),px+17,py+17,14.6,'#90522c','number','center',17);
-       hit(g,code,px,top,bw,kh,'Play '+note(k)+' ('+(j+1)+')')
+       hit(g,code,px,top,bw,kh,'연주 '+note(k)+' ('+(j+1)+')')
     }
     const ty=top+kh+11,th=m?119:79;
     Z.inset(c,17,ty,w-34,th,'well');
     const portrait=m?64:70;
     const yy=ty+th/2-(m?14:0);
     Sky.puppets.head(c,63,yy-(g.still?0:q.beat*3),portrait,B.host(a.pier),q.lit);
-    const title=B.person(a.pier)+'    /    '+(a.all?'All '+a.list.length+' piers':g.tune?'Your tune':'The 12:12');
+    const title=B.person(a.pier)+'    /    '+(a.all?'모두 '+a.list.length+' piers':g.tune?'네 곡':'12시 12분');
     text(c,title.toUpperCase(),110,yy-16,15.5,'#8cffe3','number','left',w-156,.84);
     text(c,'“'+B.thanks(g.post,a.pier)+'”',110,yy+11,m?18.9:22,cream,'bold','left',w-150);
     if(many||m){
        const address=many?(a.list.indexOf(a.pier)+1)+' / '+a.list.length:'';
        if(!m)text(c,address,w-45,yy-16,17,'#ffe090','number','right',100);
-       else text(c,many?'Gift '+address+'    ·    Swipe to spin':'Swipe to spin the toy',mid,ty+th-19,16,'#b9e4ff','bold','center',w-65)
+       else text(c,many?'선물 '+address+'    ·    밀어서 돌리기':'밀어서 장난감을 돌리세요',mid,ty+th-19,16,'#b9e4ff','bold','center',w-65)
     }
-    const opts=[['box.wind','Wind up','lime','music','Space']];
-    if(many)opts.push(['box.all','All piers','light','bell','A']);
-    if(a.teach)opts.push(['box.teach','Piano','blue','music','Z']);
+    const opts=[['box.wind','태엽 감기','lime','music','Space']];
+    if(many)opts.push(['box.all','모든 부두','light','bell','A']);
+    if(a.teach)opts.push(['box.teach','피아노','blue','music','Z']);
     const b=(w-34-(opts.length-1)*10)/opts.length;
     for(let k=0;k<opts.length;k++){
        const [cmd,label,color,ic,key]=opts[k];
        button(c,g,cmd,17+k*(b+10),ty+th+12,b,h-ty-th-30,label,color,b<138?'':ic,m?19.1:21.3,false,
-          (cmd==='box.teach'?'Set the tune with Echo':label)+' ('+key+')',m?'':key)
+          (cmd==='box.teach'?'에코와 곡 정하기':label)+' ('+key+')',m?'':key)
     }
     for(let j=1;j<g.hits.length;j++){
        const b=g.hits[j];b.x=x+s*b.x;b.y=y+s*b.y;b.w*=s;b.h*=s

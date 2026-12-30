@@ -53,22 +53,22 @@ for(const [w,h] of [[1280,720],[390,844],[375,667],[966,430],[768,1024],[1904,87
       assert(!g.overlay&&!v.kit&&!g.settings.follow);
       assert.deepEqual({x:r.x,z:r.z,name:v.name,color:v.color},old);
       key('b');draw();tap('shop.model.0');tap('shop.trim.1');tap('shop.paint.2');tap('shop.camera');draw('sprint');
-      tap('shop.drive');assert(!g.overlay&&v.kit.model==='Sprint'&&v.kit.trim===1&&g.settings.follow);advance(50);
+      tap('shop.drive');assert(!g.overlay&&v.kit.model==='스프린트'&&v.kit.trim===1&&g.settings.follow);advance(50);
       r.light=0;draw('road');assert(g.cam.vehicle.kit===v.kit);
       for(let i=0;i<4;i++){
-         key('b');key(String(i+1));key('e');key('t');key('ArrowLeft');key('Enter');advance(1);
+         key('b');key(String(i+1));key('e');key('t');key('ArrowLeft');key('들어가기');advance(1);
          assert.equal(v.name,S.coach.models[i].name);
          key('w');advance(15);assert(Math.abs(v.speed-S.coach.models[i].gas*.25)<1e-4);assert(v.dive<0&&v.hub>0);
          A.keyUp(g,'w');key('s');advance(4);assert(v.dive>0&&v.lift>.3);A.keyUp(g,'s');key(' ');advance(15);A.keyUp(g,' ');assert.equal(v.speed,0);
          rides++
       }
       key('b');draw();tap('shop.trim.2');tap('shop.model.1');tap('shop.paint.6');draw('cab');tap('shop.drive');advance(70);
-      key('c');draw('park');assert.equal(r.park.kit.trim,2);assert.equal(r.park.name,'Coupe');
+      key('c');draw('park');assert.equal(r.park.kit.trim,2);assert.equal(r.park.name,'쿠페');
       assert.equal(r.park.color,0xbce452);
-      key('c');assert.equal(r.car.name,'Coupe');assert.equal(r.car.kit.trim,2);
+      key('c');assert.equal(r.car.name,'쿠페');assert.equal(r.car.kit.trim,2);
       key('v');r.selected=19;key('d');assert(r.car.guide);advance(11);
       const original=r.car.guide;
-      key('b');advance(41);key('1');key('Enter');assert(r.car.guide===original);
+      key('b');advance(41);key('1');key('들어가기');assert(r.car.guide===original);
       for(let i=0;i<4000&&r.car;i++)advance(1,.04);
       assert(!r.car);assert.equal(A.locate(r),19);
       assert.equal(JSON.stringify(g.s),before);global.gc?.()

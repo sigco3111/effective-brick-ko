@@ -11,23 +11,23 @@ Sky.council=(()=>{
     line(c,[[0,b.top],[W,b.top]],'#def3ff55',1);
     const left=m?13:pad+24;
     Sky.enamel.button(c,left,y-17,34,34,'blue',2,1.5);icon(c,'flag',left+17,y,22,P.lime);
-    Sky.enamel.letter(c,'Charter',left+44,y,m?22.6:26,'#fff9da','italic','left',m?80:98);
-    const round=R.openCity(g.s)?'UTOPIA':(m?'R':'ROUND ')+X.turn+' / '+X.limit;
+    Sky.enamel.letter(c,'헌장',left+44,y,m?22.6:26,'#fff9da','italic','left',m?80:98);
+    const round=R.openCity(g.s)?'유토피아':(m?'R':'라운드 ')+X.turn+' / '+X.limit;
     const rx=left+(m?135:153),rw=m?72:115;
     Sky.enamel.inset(c,rx,y-15,rw,30,'base');
     text(c,round,rx+rw/2,y+.2,m?15:14.5,X.turn>=X.limit-2&&!C.free(X)?danger:P.lime,'number','center',rw-10,.61);
-    hit(g,'cc.goals',left,y-23,rx-left+rw,46,'View projects and mandate duration');
-    const end=W-(m?10:pad+19),gap=m?43:51,items=[['cc.layer',u.layer?'map':'network',u.layer?'Land view':'Traffic view'],['cc.help','help','How to play'],['audio',g.mute?'mute':'sound','Toggle sound'],['cc.menu','menu','Charter menu']];
-    if(Sky.radio&&!u.routes)items.splice(1,0,['finch','radio','Ask Finch about the Charter (Q)']);
+    hit(g,'cc.goals',left,y-23,rx-left+rw,46,'사업과 권한 기간 보기');
+    const end=W-(m?10:pad+19),gap=m?43:51,items=[['cc.layer',u.layer?'map':'network',u.layer?'지형 보기':'교통 보기'],['cc.help','help','게임 방법'],['audio',g.mute?'mute':'sound','소리 전환'],['cc.menu','menu','헌장 메뉴']];
+    if(Sky.radio&&!u.routes)items.splice(1,0,['finch','radio','핀치에게 헌장 묻기 (Q)']);
     items.forEach(([id,ic,label],i)=>small(c,g,id,ic,end-(items.length-i-.5)*gap,y,gap-4,label,true));
     const a=m?13:rx+rw+Math.min(71,Math.max(14,(W-1289)*.14)),w=m?W-26:end-items.length*gap-20-a;
     const H=m?b.top-48:75,cy=m?74:y;
     const meters=[
-       ['Budget','wallet',R.money(X.cash),C.sign(A.cash),X.cash+A.cash<0],
-       ['Power','bolt',C.sign(A.grid),'',A.grid<0],
-       ['Traffic','car',A.jams,A.jams?(m?'over':'excess'):(m?'ok':'clear'),A.jams>0],
-       ['Trust','heart',X.trust,C.sign(A.trust),X.trust<35||A.trust<0],
-       ['Ideas','idea',X.ideas,C.sign(A.ideas),false]
+       ['예산','wallet',R.money(X.cash),C.sign(A.cash),X.cash+A.cash<0],
+       ['전력','bolt',C.sign(A.grid),'',A.grid<0],
+       ['교통','car',A.jams,A.jams?(m?'over':'excess'):(m?'ok':'clear'),A.jams>0],
+       ['신뢰','heart',X.trust,C.sign(A.trust),X.trust<35||A.trust<0],
+       ['아이디어','idea',X.ideas,C.sign(A.ideas),false]
     ];
     if(m)line(c,[[a,48],[a+w,48]],'#bfd9ec30',1);
     let x=a;
@@ -95,7 +95,7 @@ Sky.council=(()=>{
           if(free){
             if(!seen&&!can){icon(c,'lock',x,y,m?17:20,'#7a92a8')}
             else swatch(c,x,y-(m?0:6),Math.min(h*.55,m?31:38),known?resource.icon:'survey',tint,active);
-            if(!m&&can){if(known)rect(c,x-w*.455,y+span*.312-10,w*.91,21,6,'#081a2eea');text(c,known?resource.short:'Survey',x,y+span*.312,Math.min(15,k*.153),tint,'number','center',w-12)}
+            if(!m&&can){if(known)rect(c,x-w*.455,y+span*.312-10,w*.91,21,6,'#081a2eea');text(c,known?resource.short:'조사',x,y+span*.312,Math.min(15,k*.153),tint,'number','center',w-12)}
           }else if(!u.layer){
              if(rival)swatch(c,x,y-(m?0:6),Math.min(h*.59,m?29:35),'flag',hue,true,true);
              if(works)swatch(c,x,y,26,works.icon,works.tint,false,true);
@@ -121,7 +121,7 @@ Sky.council=(()=>{
           disk(c,x1,y1,m?7.5:10.5,C.cities[r.i].tint,navy,1.5);
           icon(c,'flag',x1,y1,m?10:14,dark)
        }
-       const label=u.routes?at+(our?' · Add or shorten route':' · Not owned'):at+' · '+(free?seen?resource.name:can?'Survey':'Unseen':Sky.panels.nameOf(X.slots[n])+' · '+(rival?rival.name:'Your city'));
+       const label=u.routes?at+(our?' · 노선 추가 또는 단축':' · 소유 아님'):at+' · '+(free?seen?resource.name:can?'조사':'미확인':Sky.panels.nameOf(X.slots[n])+' · '+(rival?rival.name:'내 도시'));
        hit(g,'cc.lot.'+n,x-k/2,y-h/2,k,h,label)
     }
     if(u.routes)Sky.bureau.map(c,g,l,anchors,k,h);
@@ -144,11 +144,11 @@ Sky.council=(()=>{
     if(!m){
        const left=b.mx+15,top=b.top+13,span=b.mw-30;
        const expiring=X.rivals.filter(r=>!r.allied).sort((a,b)=>b.power-a.power)[0];
-       const first=u.routes?'Line planner':u.layer?'Lines show trips / lanes':X.scans?X.scans+' free survey'+(X.scans>1?'s':''):'Survey  $3M';
+       const first=u.routes?'노선 계획':u.layer?'선은 통행 / 차로를 나타내요':X.scans?X.scans+' free survey'+(X.scans>1?'s':''):'조사  $3M';
        const ico=u.routes?'rail':u.layer?'network':'survey';
        const track=!C.free(X)&&u.projects[g.projectPin];
-       const progress=track?track.name+'   '+track.done+' / '+track.rows.length:A.lots+' / 8 districts';
-       const labels=[[first,ico,bright,'cc.layer'],[expiring?C.cities[expiring.i].short+'   '+expiring.power+' / '+X.threat:'All cities allied','flag',expiring?C.cities[expiring.i].tint:bright,'cc.neighbors'],[progress,track?'pin':'city',track?C.tints[track.id]:'#fff','cc.goals']];
+       const progress=track?track.name+'   '+track.done+' / '+track.rows.length:A.lots+' / 구역 8';
+       const labels=[[first,ico,bright,'cc.layer'],[expiring?C.cities[expiring.i].short+'   '+expiring.power+' / '+X.threat:'모든 도시 동맹','flag',expiring?C.cities[expiring.i].tint:bright,'cc.neighbors'],[progress,track?'pin':'city',track?C.tints[track.id]:'#fff','cc.goals']];
        const w=Math.min(span/3-8,228);
        labels.forEach(([label,ic,tint,id],i)=>{
           const x=left+span/2+(i-1)*(w+8)-w/2;
@@ -167,16 +167,16 @@ Sky.council=(()=>{
    Sky.posters.draw(c,id,x,y,w,h-(m?18:28));
    rect(c,x,y+h-(m?22:30),w,m?22:30,0,on?P.lime:navy);
    text(c,R.cards[id].name,x+w/2,y+h-(m?11:15),m?14.6:15.9,on?dark:'#fff','bold','center',w-8);
-   const val=C.free(X)?'Free':R.money(cost);
+   const val=C.free(X)?'무료':R.money(cost);
    rect(c,x+3,y+3,46,20,6,'#07182ce8');
    text(c,val,x+26,y+13,13.9,cost>X.cash?danger:'#fff','number','center',42);
    c.restore();
    rect(c,x,y,w,h,10,null,hue,on?3:1.3);
-   hit(g,q,x,y,w,h,R.cards[id].name+', '+val+'. Select this plan')
+   hit(g,q,x,y,w,h,R.cards[id].name+', '+val+'. 이 계획 선택')
  }
  function strip(c,g,x,y,w,h,q,m){
    const u=g.council,X=g.charter;
-   const tiles=[['Budget',R.money(Math.max(0,q.balance)),q.balance<0],['Power',C.sign(q.a.grid),q.a.grid<0],['Excess',q.a.jams,q.a.jams>0],['Trust',q.confidence,q.confidence<X.trust],['Ideas',X.ideas+q.a.ideas,false]];
+   const tiles=[['예산',R.money(Math.max(0,q.balance)),q.balance<0],['전력',C.sign(q.a.grid),q.a.grid<0],['초과',q.a.jams,q.a.jams>0],['신뢰',q.confidence,q.confidence<X.trust],['아이디어',X.ideas+q.a.ideas,false]];
    Sky.enamel.inset(c,x,y,w,h,'base');
    tiles.forEach(([name,v,bad],i)=>{
       const left=x+w*i/5;
@@ -193,7 +193,7 @@ Sky.council=(()=>{
     const rival=X.rivals.find(q=>q.target===n);
     const x=b.bx,y=b.by,w=b.bw,h=b.sheet,pad=m?12:20,left=x+pad,room=w-pad*2;
     const edge=left+room,xx=x+w/2;
-    const tag=seen?lot?resource.name:Sky.panels.nameOf(district):'Uncharted';
+    const tag=seen?lot?resource.name:Sky.panels.nameOf(district):'미개척';
     const hd=y+(m?23:35),base=y+h-(m?10:17),bh=m?43:55,by=base-bh;
     const ready=u.projects.find(q=>q.ready)&&!free;
     const btn=(id,x,y,w,h,title,mode,ic,size,block=false,aria)=>button(c,g,'cc.'+id,x,y,w,h,title,mode,ic,size,block,aria);
@@ -204,12 +204,12 @@ Sky.council=(()=>{
     Sky.enamel.letter(c,tag,left+52,hd,m?22.5:28,'#fff9da','italic','left',room-tools-60);
     if(eligible){
        const swapWidth=m?40:46;
-       if(!free)small(c,g,'cc.swap',X.redraw?'check':'swap',edge-tools+swapWidth/2,hd,swapWidth-2,X.redraw?'Redraw used':'Redraw the selected card',true);
-       btn('cards',edge-tools+swapWidth+4,hd-(m?17:20),tools-swapWidth-4,m?34:40,'Plans','navy','deck',m?15:17)
-    }else if(owned&&p.core<0)btn('zones',edge-tools,hd-17,tools,34,'Zoning','navy','city',16,false,'Zoning and jobs (D)');
-    else btn('pick',edge-tools,hd-17,tools,34,'Next site','navy','',16);
+       if(!free)small(c,g,'cc.swap',X.redraw?'check':'swap',edge-tools+swapWidth/2,hd,swapWidth-2,X.redraw?'새로 뽑기 사용함':'고른 카드 새로 뽑기',true);
+       btn('cards',edge-tools+swapWidth+4,hd-(m?17:20),tools-swapWidth-4,m?34:40,'계획','navy','deck',m?15:17)
+    }else if(owned&&p.core<0)btn('zones',edge-tools,hd-17,tools,34,'용도 지정','navy','city',16,false,'용도와 일자리 (D)');
+    else btn('pick',edge-tools,hd-17,tools,34,'다음 부지','navy','',16);
     if(!m)line(c,[[left,hd+32],[edge,hd+32]],'#e0ecff30',1.3);
-    const readyButton=()=>btn('goals',left,by,room,bh,'Found utopia','lime','trophy',19);
+    const readyButton=()=>btn('goals',left,by,room,bh,'유토피아 세우기','lime','trophy',19);
     if(eligible){
        const py=m?y+46:y+123;
        const ph=m?clamp(h-175,62,92):clamp(h*.188,106,131);
@@ -218,7 +218,7 @@ Sky.council=(()=>{
        if(!m){
           icon(c,resource.icon,left+11,y+92,21.5,resource.tint);
           text(c,resource.detail,left+30,y+91,16.7,resource.tint,'bold','left',room-35);
-          if(rival)text(c,C.cities[rival.i].short+' wants this parcel in round '+rival.due,left+30,y+111,13.9,danger,'number','left',room-35)
+          if(rival)text(c,C.cities[rival.i].short+' 이 구획을 원하는 라운드 '+rival.due,left+30,y+111,13.9,danger,'number','left',room-35)
        }
        const hand=X.hand.includes(id)?X.hand:[X.hand[0],X.hand[1],id];
        hand.forEach((id,j)=>miniature(c,g,id,left+j*(cw+8),py,cw,ph,j,m));
@@ -237,53 +237,53 @@ Sky.council=(()=>{
              text(c,C.sign(v),px+32,row,19,tint,'number','left',room/5-32);
              text(c,s,px+room/10-3,row+24,14.2,weak,'regular','center',room/5-2)
           });
-          const alert=q.a.shortage?'Power shortfall. Add a mill or solar plant.':q.a.jams?'Jammed roads. Try Transit or a Metro Hub.':q.a.trust<0?'Trust is falling. Parks or welfare can help.':X.hand.includes(id)?(q.cost<plan.cost?'Local savings  ·  −$'+(plan.cost-q.cost)+'M':'In hand  ·  No reserve fee'):'Reserve plan  ·  $3M fee included';
+          const alert=q.a.shortage?'전력이 모자라요. 방앗간이나 태양광 발전소를 더하세요.':q.a.jams?'도로가 막혔어요. 교통이나 메트로 허브를 써 보세요.':q.a.trust<0?'신뢰가 떨어져요. 공원이나 복지가 도움이 돼요.':X.hand.includes(id)?(q.cost<plan.cost?'지역 절감  ·  −$'+(plan.cost-q.cost)+'M':'손에 있음  ·  예비 수수료 없음'):'예비 계획  ·  $3M 수수료 포함';
           if(!free){
             rect(c,left,sy-78,room,38,9,'#162f48');
             icon(c,'info',left+20,sy-59,19,q.a.trust<0?danger:weak);
             text(c,alert,left+38,sy-59,15.1,q.a.trust<0?danger:pale,'bold','left',room-51)
           }
-          text(c,free?'FREE BUILD':'AFTER THIS ROUND',left,sy-23,13,weak,'number','left',room*.47,1.3);
-          text(c,free?'Open city':q.block||'One round',edge,sy-23,15.2,q.block?danger:'#fff','number','right',room*.52);
+          text(c,free?'자유 건설':'이번 라운드 후',left,sy-23,13,weak,'number','left',room*.47,1.3);
+          text(c,free?'도시 열기':q.block||'한 라운드',edge,sy-23,15.2,q.block?danger:'#fff','number','right',room*.52);
        }else if(sy-py-ph>23){
-          text(c,(q.block||'After build')+'   ·   '+(free?'Free':resource.short),left,sy-14,14.6,resource.tint,'bold','left',room-8)
+          text(c,(q.block||'건설 후')+'   ·   '+(free?'무료':resource.short),left,sy-14,14.6,resource.tint,'bold','left',room-8)
        }
        if(!free)strip(c,g,left,sy,room,m?45:68,q,m);
-       else text(c,'All districts are free. You can also replace a block.',xx,sy+(m?20:30),m?15.5:17,bright,'bold','center',room);
+       else text(c,'모든 구역이 무료예요. 블록을 바꿀 수도 있어요.',xx,sy+(m?20:30),m?15.5:17,bright,'bold','center',room);
        const w1=free&&!owned?0:room*.39;
-       if(free&&owned)btn('retro',left,by,w1,bh,'Works','navy','rise',m?16.5:18.4);
+       if(free&&owned)btn('retro',left,by,w1,bh,'공방','navy','rise',m?16.5:18.4);
        if(!free){
-          if(ready)btn('goals',left,by,w1,bh,'Utopia ready','lime','trophy',m?15:17);
-          else btn('do.grant',left,by,w1,bh,'Grant +$6M','navy','',m?16.5:18.4,false,'Take a grant of $6M, one idea, one trust, and end the round')
+          if(ready)btn('goals',left,by,w1,bh,'유토피아 준비 완료','lime','trophy',m?15:17);
+          else btn('do.grant',left,by,w1,bh,'보조금 +$6M','navy','',m?16.5:18.4,false,'$6M과 아이디어 1, 신뢰 1을 받고 라운드를 마칩니다')
        }
-       const label=q.block||((!lot?'Replace':'Build')+(free?'  ·  Free':'   '+R.money(q.cost)));
+       const label=q.block||((!lot?'교체':'건설')+(free?'  ·  무료':'   '+R.money(q.cost)));
        btn('build',left+w1+(w1?10:0),by,room-w1-(w1?10:0),bh,label,ready?'blue':'lime',q.block?'lock':'right',m?18:20.5,!!q.block,label+' · '+plan.name)
     }else{
        let title='',body='',foot='',op='',label='',cost=0,ic='survey',q=null;
        if(!seen){
-          title=C.canScan(X,n)?'Reveal this parcel':'Beyond survey range';
-          body=C.canScan(X,n)?'Find a local resource or a lost artifact. A survey never ends the round.':'Reveal an adjacent parcel, or research Deep survey to explore the whole region.';
-          foot=X.scans?X.scans+' free survey'+(X.scans>1?'s':'')+' left this round':'Extra surveys cost $3M each.';
-          op='scan';cost=X.scans?0:3;label=cost?'Survey  $3M':'Survey free'
+          title=C.canScan(X,n)?'이 구획 공개':'조사 범위 밖';
+          body=C.canScan(X,n)?'지역 자원이나 잃어버린 유물을 찾으세요. 조사는 라운드를 끝내지 않아요.':'이웃 구획을 공개하거나, 정밀 조사를 연구해 지역 전체를 살펴보세요.';
+          foot=X.scans?X.scans+' free survey'+(X.scans>1?'s':'')+' 이번 라운드에 남음':'추가 조사는 한 번에 $3M이 들어요.';
+          op='scan';cost=X.scans?0:3;label=cost?'조사  $3M':'조사 무료'
        }else if(r){
           const city=C.cities[r.i],cap=city.start===n;
-          title=city.name+(r.allied?'  ·  Allied':cap?'  ·  Capital':'  ·  Outpost');
-          body=cap?X.hard?'Protected capital. Supply a port order and earn three credits, then sign a pact.':'The capital is protected. Trade twice and propose an alliance to remove this city from the race.':'A connected outpost may join your city. An acquisition cuts their mandate by six and cancels one trade credit.';
+          title=city.name+(r.allied?'  ·  동맹':cap?'  ·  수도':'  ·  전초기지');
+          body=cap?X.hard?'보호된 수도예요. 항구 주문을 공급해 공적 3을 얻은 뒤 협약을 맺으세요.':'수도는 보호되고 있어요. 두 번 교역하고 동맹을 제안하면 이 도시를 경주에서 뺄 수 있어요.':'연결된 전초기지는 내 도시로 올 수 있어요. 인수하면 그들의 권한이 6 줄고 교역 공적 1이 사라져요.';
           foot=city.name+'    '+r.power+' / '+X.threat+' mandate';
-          if(!cap&&C.neighbor(X,n)){op='annex';q=B.forecast(g,op,n);cost=q.cost;label='Acquire '+R.money(cost);ic='flag'}
-          else {op='deal.'+r.i;label='Negotiate';ic='link'}
+          if(!cap&&C.neighbor(X,n)){op='annex';q=B.forecast(g,op,n);cost=q.cost;label='매입 '+R.money(cost);ic='flag'}
+          else {op='deal.'+r.i;label='협상';ic='link'}
        }else if(owned){
           const core=p.core>=0,works=C.facility(X,n);
           const zone=X.zones[n];
-          title=core?'Founding district':zone?C.zones[zone].name+'   ·   '+a.workers.used[n]+' / '+C.zones[zone].slots+' filled':works?works.name:'Public works';
-          body=core?'City services start here. Neighboring commuters can finish their trips at this stop.':works?works.detail:'Install a solar canopy, clinic or library. Choose one upgrade per district.';
-          const list=[a.services[1][n]?'Clinic':'',a.services[2][n]?'Library':''].filter(Boolean);
-          foot=core?'This site is protected.':list.length?'Served by   ·   '+list.join('   +   '):resource.name+'  ·  '+resource.detail;
-          if(core){op='see';label='Visit district';ic='walk'}
-          else{op='retro';label=works?'View services':'Retrofit  $6M';ic=works?works.icon:'rise'}
+          title=core?'창설 구역':zone?C.zones[zone].name+'   ·   '+a.workers.used[n]+' / '+C.zones[zone].slots+' filled':works?works.name:'공공 사업';
+          body=core?'도시 서비스가 여기서 시작돼요. 이웃 통근자들이 이 정류장에서 이동을 마칠 수 있어요.':works?works.detail:'태양광 차양, 의원, 도서관 중 하나를 설치하세요. 구역마다 업그레이드는 하나예요.';
+          const list=[a.services[1][n]?'의원':'',a.services[2][n]?'도서관':''].filter(Boolean);
+          foot=core?'이 부지는 보호되고 있어요.':list.length?'제공   ·   '+list.join('   +   '):resource.name+'  ·  '+resource.detail;
+          if(core){op='see';label='구역 방문';ic='walk'}
+          else{op='retro';label=works?'서비스 보기':'개조  $6M';ic=works?works.icon:'rise'}
        }else{
-          title='Extend the grid';body='Build a neighboring district to connect this site to your city.';foot=resource.detail;
-          op='pick';label='Find frontier';ic='right'
+          title='전력망 확장';body='이웃 구역을 지어 이 부지를 도시와 연결하세요.';foot=resource.detail;
+          op='pick';label='변경 찾기';ic='right'
        }
        const blocked=['annex','scan'].includes(op)?C.check(X,op,n,0):'';
        const can=!blocked;
@@ -303,17 +303,17 @@ Sky.council=(()=>{
        else{
           const fy=m?by-26:y+419;
           text(c,blocked||foot,xx,fy,m?15:17.5,blocked?danger:bright,'bold','center',room);
-          if(!m&&rival)text(c,C.cities[rival.i].short+' wants this parcel in round '+rival.due,xx,fy+32,16,danger,'number','center',room);
+          if(!m&&rival)text(c,C.cities[rival.i].short+' 이 구획을 원하는 라운드 '+rival.due,xx,fy+32,16,danger,'number','center',room);
           if(!m&&q)strip(c,g,left,by-89,room,65,q,m);
           else if(!m&&a.local[n]){
-             const z=a.local[n];text(c,C.delta(z.cash,z.ideas,z.trust)||'Public service',xx,by-59,17,weak,'number','center',room)
+             const z=a.local[n];text(c,C.delta(z.cash,z.ideas,z.trust)||'공공 서비스',xx,by-59,17,weak,'number','center',room)
           }else if(!m&&!r){
-             const hint=u.layer?'Traffic view   ·   Trips / road capacity':'One build, grant or retrofit per round';
+             const hint=u.layer?'교통 보기   ·   통행 / 도로 용량':'라운드마다 건설, 보조금, 개조 중 하나';
              text(c,hint,xx,by-57,16,weak,'number','center',room)
           }
        }
        const leftOp=ready?'goals':!lot&&op!=='see'?'see':free?'exit':'do.grant';
-       btn(leftOp,left,by,room*.39,bh,ready?'Utopia ready':leftOp==='see'?'Visit':free?'Close city':'Grant +$6M',ready?'lime':'navy',leftOp==='see'?'walk':'',m?16:18.25);
+       btn(leftOp,left,by,room*.39,bh,ready?'유토피아 준비 완료':leftOp==='see'?'방문':free?'도시 닫기':'보조금 +$6M',ready?'lime':'navy',leftOp==='see'?'walk':'',m?16:18.25);
        btn(op,left+room*.39+9,by,room*.61-9,bh,label,'lime',can?ic:'lock',m?17:19.2,!can,blocked||label)
     }
  }
@@ -327,8 +327,8 @@ Sky.council=(()=>{
     const y=l.H-b.dock+7,h=b.dock-(m?13:23);
     const hiring=X.hard&&u.a.lots>0&&u.a.workers.filled<C.employedGoal&&X.permit<0;
     const entries=C.free(X)?
-      [['cc.goals','trophy','Utopia'],['cc.notes','book','Journal'],['cc.routes','rail','Transit'],['cc.see','walk','Roam'],['cc.log','calendar','Record'],['cc.exit','door','Leave']]:
-      [['cc.tech','idea','Research',canStudy],['cc.neighbors','flag','Cities',cargo],['cc.routes','rail','Transit'],[active?'cc.vote':hiring?'cc.zones':'cc.policy',active?'hand':hiring?'city':'settings',active?'Vote':hiring?'Zoning':'Policy',active||hiring],['cc.goals',pin?'pin':'trophy',pin&&m?C.fields[pin.id]+' '+pin.done+'/'+pin.rows.length:'Projects',ready],['cc.see','walk','Roam']];
+      [['cc.goals','trophy','유토피아'],['cc.notes','book','일지'],['cc.routes','rail','교통'],['cc.see','walk','탐험'],['cc.log','calendar','레코드'],['cc.exit','door','나가기']]:
+      [['cc.tech','idea','연구',canStudy],['cc.neighbors','flag','도시',cargo],['cc.routes','rail','교통'],[active?'cc.vote':hiring?'cc.zones':'cc.policy',active?'hand':hiring?'city':'settings',active?'표결':hiring?'용도 지정':'정책',active||hiring],['cc.goals',pin?'pin':'trophy',pin&&m?C.fields[pin.id]+' '+pin.done+'/'+pin.rows.length:'사업',ready],['cc.see','walk','탐험']];
     Sky.enamel.button(c,x,y,W,h,'navy',3,2);
     const w=W/entries.length;
     entries.forEach(([id,ic,title,pulse],j)=>{

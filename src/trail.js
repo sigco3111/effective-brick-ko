@@ -58,7 +58,7 @@ Sky.trail=(()=>{
           if(index>=0){
              p.found|=1<<index;p.trace=null;p.last=g.now;G.cue(g,'bell')
           }else if(p.found===mark)stop(g);
-          else if(change)G.note(g,'The north gate needs all three lights.','lock')
+          else if(change)G.note(g,'북쪽 문에는 불빛 셋이 모두 필요해요.','lock')
        }
     }
  }
@@ -114,7 +114,7 @@ Sky.trail=(()=>{
        c.fillStyle=grad(c,0,0,0,H,[[0,'#0b1a3285'],[.311,'#071b2f00'],[.663,'#081b3000'],[1,'#0819329f']]);c.fillRect(0,0,W,H);
        floor(c,g,x-ww,top,ww);
        rect(c,side,top,statusWidth,m?108:125,16,navy,'#bfdadc66',1.31);
-       text(c,'D6    /    HEDGE MAZE',side+17,top+21,14.5,P.mint,'number','left',statusWidth-30,1.22);
+       text(c,'D6    /    산울타리 미로',side+17,top+21,14.5,P.mint,'number','left',statusWidth-30,1.22);
        text(c,duration(p.time+p.cost),side+17,top+54,m?29:34,'#fff','number','left',statusWidth*.53-13);
        for(let j=0;j<3;j++){
           const x=side+statusWidth*(.609+j*.137),y=top+54;
@@ -122,34 +122,34 @@ Sky.trail=(()=>{
           disk(c,x,y,m?12:16,lit?'#775227':'#1e3748',lit?'#fed356':'#88a3b7',1.29);
           icon(c,'spark',x,y,m?17:22,lit?'#ffde7c':'#618096')
        }
-       const sub=p.found===mark?'Reach the north gate':p.cost?'Hints   +'+p.cost+'s':'Collect the three lights';
+       const sub=p.found===mark?'북쪽 문에 도착하세요':p.cost?'힌트   +'+p.cost+'s':'불빛 셋을 모으세요';
        text(c,sub,side+17,top+(m?87:98),m?16.6:18.6,p.found===mark?P.lime:'#fff','bold','left',statusWidth-29);
        if(!p.active){
           const w=Math.min(W-2*side,546),y=m?top+ww+19:H-139;
           rect(c,(W-w)*.5,y,w,100,16,navy,'#f3f7ff47',1.24);
-          text(c,'Find all three lights, then the north gate.',W/2,y+32,m?20.7:23.1,'#fff','italic','center',w-36,-.47);
-          text(c,m||g.touchDevice?'Drag to look. The clock starts when you walk.':'WASD to move    /    Drag to look    /    Shift to sprint',W/2,y+68,m?16.4:17.4,P.mint,'bold','center',w-32)
+          text(c,'불빛 셋을 모두 찾은 뒤 북쪽 문으로 가세요.',W/2,y+32,m?20.7:23.1,'#fff','italic','center',w-36,-.47);
+          text(c,m||g.touchDevice?'끌어서 둘러보세요. 걷기 시작하면 시계가 돌아가요.':'WASD로 이동    /    끌어서 둘러보기    /    Shift로 달리기',W/2,y+68,m?16.4:17.4,P.mint,'bold','center',w-32)
        }
        Sky.walkHud.joystick(c,g,l);
-       if(!p.trace)B('mazeHelp',x-182,H-side-109,182,49,'Hint   +5s','light','idea');
+       if(!p.trace)B('mazeHelp',x-182,H-side-109,182,49,'힌트   +5초','light','idea');
        else{
           rect(c,x-182,H-side-109,182,49,13,navy);
-          text(c,'Follow the line',x-91,H-side-85,17.3,P.lime,'bold','center',166)
+          text(c,'선을 따라가세요',x-91,H-side-85,17.3,P.lime,'bold','center',166)
        }
-       B('mazeExit',x-182,H-side-49,182,49,'Exit maze','navy','walk');
+       B('mazeExit',x-182,H-side-49,182,49,'미로 나가기','navy','walk');
        return
     }
     const w=Math.min(W-28,478),h=419,xx=(W-w)/2,y=H*.5-h/2;
     rect(c,0,0,W,H,0,'#06182a7d');raise(c,.369,4,16);
     rect(c,xx,y,w,h,23,'#091d33fa','#e0f0fa6b',1.43);flat(c);
-    text(c,p.record?'PERSONAL BEST':'D6    /    HEDGE MAZE',W/2,y+42,16.2,P.lime,'number','center',w-60,1.72);
+    text(c,p.record?'개인 최고':'D6    /    산울타리 미로',W/2,y+42,16.2,P.lime,'number','center',w-60,1.72);
     for(let i=-1;i<=1;i++)icon(c,'spark',W/2+i*52,y+98+(i!==0?6:0),i===0?53:39,'#ffd272');
-    text(c,'North gate open',W/2,y+159,35.7,'#fff','italic','center',w-54,-1.045);
+    text(c,'북쪽 문 열림',W/2,y+159,35.7,'#fff','italic','center',w-54,-1.045);
     text(c,duration(p.score*.1),W/2,y+218,49.1,P.mint,'number','center',w-30);
-    text(c,p.steps+' paths crossed   /   Hints +'+p.cost+'s',W/2,y+261,17.5,'#d9e8f8','bold','center',w-58);
-    text(c,'Best   '+duration(g.notebook.mazeBest*.1),W/2,y+302,17.9,'#fff','number','center',w-50);
-    B('mazeExit',xx+22,y+340,(w-55)/2,55,'Keep walking','navy','walk');
-    B('mazeAgain',W/2+5.5,y+340,(w-55)/2,55,'Race again','lime','loop')
+    text(c,p.steps+'지나온 길   /   힌트 +'+p.cost+'s',W/2,y+261,17.5,'#d9e8f8','bold','center',w-58);
+    text(c,'최고   '+duration(g.notebook.mazeBest*.1),W/2,y+302,17.9,'#fff','number','center',w-50);
+    B('mazeExit',xx+22,y+340,(w-55)/2,55,'계속 걸으세요','navy','walk');
+    B('mazeAgain',W/2+5.5,y+340,(w-55)/2,55,'다시 달리기','lime','loop')
  }
  return {enter,leave,advice,tick,key,click,hud}
 })();

@@ -137,7 +137,7 @@ for(const [w,h] of [[1280,720],[390,844],[960,490],[427,681],[1990,800],[556,663
          const folk=ppl.near.concat(ppl.far).filter(p=>p.seed>=8200&&p.seed<8291&&p.n===n);
          assert(folk.length>0);sky+=folk.length;
          const hero=folk[0],[x,y]=cam.proj([hero.x,hero.y+.09,hero.z]);
-         if(S.places.target(g,x,y)?.title?.startsWith('Wave'))picks++;
+         if(S.places.target(g,x,y)?.title?.startsWith('손 흔들기'))picks++;
          assert(S.places.pick(g,x,y));assert(g.toast.text.includes(' · '));assert(S.arcades.greeting(g.s.charter,hero).length>5);
          assert(G.key(g,'r'))
       }

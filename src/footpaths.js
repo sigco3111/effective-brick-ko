@@ -235,10 +235,10 @@ Sky.footpaths=(()=>{
       return {x,z,yaw,pitch:.18}
     }
     const name=id<0&&R.openCity(s)?Sky.utopia.gardens(n)[0]:'';
-    const a=name==='Rain Garden'?[.975,3.922,-.521,-1.127,.056]:
-       name==='The Lyre'?[0,3.883,0,-.91,-.041]:
-       name==='Sky Terrace'?[.069,2.702,-1.57,-1.941,.231]:
-       name==='The Orangery'?[0,2.982,-1.412,-1.422,.091]:approach(s,id);
+    const a=name==='비의 정원'?[.975,3.922,-.521,-1.127,.056]:
+       name==='리라'?[0,3.883,0,-.91,-.041]:
+       name==='하늘 테라스'?[.069,2.702,-1.57,-1.941,.231]:
+       name==='오렌지 온실'?[0,2.982,-1.412,-1.422,.091]:approach(s,id);
     const [x,z]=clear(s,p.x+a[0],p.z+a[1]);
     return {x,z,yaw:Math.atan2(p.x+a[2]-x,p.z+a[3]-z),pitch:a[4]}
   }

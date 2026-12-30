@@ -36,7 +36,7 @@ for(const [w,h] of [[1280,720],[390,844],[960,490],[427,681],[1990,800],[556,663
       assert.equal(G.make(g.last).settings.follow,1);assert(!g.cam.avatar);
       go(30);draw('bridge');assert(g.cam.avatar);
       const hero=g.cam.avatar,v=g.cam.proj([hero.x,hero.y+.069,hero.z]);
-      assert.equal(S.places.target(g,v[0],v[1]).title,'Wave as Scout');
+      assert.equal(S.places.target(g,v[0],v[1]).title,'스카우트로 손 흔들기');
       assert(S.places.pick(g,v[0],v[1]));r.yaw+=Math.PI;r.pitch=.02;
       draw('hello',.53);assert(g.cam.avatar.wave>.8);
       key('u');assert(g.overlay.base.avatar.wave>.8);draw('portrait');
@@ -48,7 +48,7 @@ for(const [w,h] of [[1280,720],[390,844],[960,490],[427,681],[1990,800],[556,663
          assert(p[1]<g.l.H*.88&&p[1]>g.l.H*.44,[w,i,p]);
          if(i===16)draw('abbey');
       }
-      go(16);key('Enter');assert(r.room);draw();assert(!g.cam.avatar);key('Escape');
+      go(16);key('들어가기');assert(r.room);draw();assert(!g.cam.avatar);key('Escape');
       go(30);r.yaw=Math.PI;r.pitch=.155;key('w');advance(23);draw('jog');assert(g.cam.avatar.walk>.7);
       advance(47);draw('board');assert(g.cam.avatar.board>.8);up('w');advance(33);
       assert(g.cam.avatar.board<.01);

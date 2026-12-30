@@ -217,8 +217,8 @@ Sky.utopia=(()=>{
     0,4,5,2,1, 3,4,0,0,2, 1,5,2,6,3
  ];
  const reserves=[
-    ['Rain Garden','water'],['The Lyre','music'],['The Orangery','sun'],['Sky Terrace','city'],
-    ['Solstice Court','spark'],['New Acre','tree'],['Hedge Maze','network']
+    ['비의 정원','water'],['리라','music'],['오렌지 온실','sun'],['하늘 테라스','city'],
+    ['지점의 정원','spark'],['새 밭','tree'],['산울타리 미로','network']
  ];
  const gardens=n=>reserves[allocation[n]];
  const mint=0x7eb886,concrete=0xd6ddcb,velvet=0x2e8561,russet=0xa45536;

@@ -39,7 +39,7 @@ for(const [w,h] of [[1280,720],[390,844],[320,497],[432,691],[810,714],[540,951]
          const [u,v,d]=g.cam.proj([B.X+x*Math.cos(B.A),B.Y+y-rad,B.Z-x*Math.sin(B.A)]);
          assert(d>0&&u>0&&v>0&&u<g.l.W&&v<g.l.H,[w,h,i,u,v]);
          assert(!L.find(g,u,v),'Projection covered '+[u,v,w,h]);
-         const hit=P.target(g,u,v);assert.equal(hit?.title,'Ring bell '+(i+1));
+         const hit=P.target(g,u,v);assert.equal(hit?.title,'종 울리기 '+(i+1));
          A.input(g,'down',1,u,v);A.input(g,'up',1,u,v);
          draw(i===1?'swing':null,.217);
          assert.equal(r.ride.last,i);picks++;

@@ -47,7 +47,7 @@ function locationMix(ffmpeg,rate,fps,record,sounds,result,send){
     if(!frames.some(q=>q[key]>.005))continue;
     const raw=decode(key);layers++;
     const start=fade,limit=Math.min(Math.floor((bank.loops[key]+.12)*rate),raw.length/2-2),span=limit-start;
-    const angle=key+'Pan',drive=key+'Rate';
+    const angle=key+'팬',drive=key+'속도';
     let v=0,w=0,pitch=1,t=start;
     const inertia=1-Math.exp(-1/(fps*(key==='motor'?.077:key==='train'?.103:.21)));
     for(let j=0;j<frames.length;j++){

@@ -5,22 +5,22 @@ Sky.garage=(()=>{
  const {text,line,rect,poly,disk,grad,halo,icon,colors:P}=Sky.ink;
  const {button,small,hit,hover}=Sky.layout,{clamp}=Sky.world;
  const {models}=Sky.coach;
- const trims=['Standard','Circuit','City cab'];
+ const trims=['표준','순환','시내 택시'];
  const swatches=[
-    ['Porcelain',0xf7efe2],['Clementine',0xf89435],['Brick',0xde3b42],['Blossom',0xe594ba],
-    ['Marina',0x367fdb],['Lagoon',0x32c4b7],['Citron',0xbce452],['Graphite',0x394754]
+    ['포슬린',0xf7efe2],['클레멘타인',0xf89435],['벽돌',0xde3b42],['꽃',0xe594ba],
+    ['마리나',0x367fdb],['석호',0x32c4b7],['시트론',0xbce452],['흑연',0x394754]
  ];
  const css=n=>'#'+(n&0xffffff).toString(16).padStart(6,'0');
  function label(g){
     const a=g.overlay;
-    a.label='Garage. '+models[a.model].alias+' '+models[a.model].name+'. '+trims[a.trim]+'. '+(a.color<0?'Factory':swatches[a.color][0])+
-       ' paint. '+(a.follow?'Follow camera.':'First person.')+' Enter to drive, Escape to cancel.';
+    a.label='차고. '+models[a.model].alias+' '+models[a.model].name+'. '+trims[a.trim]+'. '+(a.color<0?'팩토리':swatches[a.color][0])+
+       ' paint. '+(a.follow?'추적 카메라.':'1인칭.')+' Enter는 주행, Escape는 취소예요.';
     g.wire.change?.(g)
  }
  function open(g){
     const v=g.trip?.car;
     if(!v||g.overlay)return false;
-    const color=!v.kit&&v.name==='Comet'?0x49c5c3:v.color;
+    const color=!v.kit&&v.name==='코멧'?0x49c5c3:v.color;
     Sky.options.push(g,{kind:'garage',model:Math.max(0,models.findIndex(m=>m.name===(v.kit?.model||v.name))),
        paint:color,color:swatches.findIndex(s=>s[1]===color),trim:v.kit?.trim||0,follow:g.settings.follow,
        yaw:-.974,pitch:.282});
@@ -105,7 +105,7 @@ Sky.garage=(()=>{
     // Project contact pools through the same orthographic axes as the tyres.
     c.rotate(a.yaw);
     for(let s of [-1,1])for(let e of [-1,1]){
-       const j=model.name==='Estate'?.136:.127;
+       const j=model.name==='에스테이트'?.136:.127;
        halo(c,dw*.151*s,dw*e*j*.611/.3666,dw*.118,'#050e1af1','#07122500')
     }
     c.scale(.509,1.03);
@@ -115,13 +115,13 @@ Sky.garage=(()=>{
     Sky.enamel.letter(c,model.alias,x+18,y+26,w>530?29:24,'#fff9da','italic','left',w*.46);
     text(c,(model.name+' / '+model.tag).toUpperCase(),x+w-18,y+26,w>530?16:13.5,P.mint,'number','right',w*.51,1.4);
     c.restore();
-    hit(g,'shop.view',x+53,y+12,w-106,h-21,'Turn the car a quarter turn. Drag to look around.');
-    for(const i of [-1,1])small(c,g,'shop.turn.'+i,i===1?'right':'left',cx+i*(w*.5-26),y+h-27,38,i===1?'Rotate right':'Rotate left',true);
-    text(c,g.touchDevice||g.l.mobile?'Drag to rotate':'Drag or use the arrow keys',cx,y+h-18,15.8,'#ddedff','bold','center',w-116)
+    hit(g,'shop.view',x+53,y+12,w-106,h-21,'차를 사분의 일 바퀴 돌리세요. 끌어서 둘러볼 수 있어요.');
+    for(const i of [-1,1])small(c,g,'shop.turn.'+i,i===1?'right':'left',cx+i*(w*.5-26),y+h-27,38,i===1?'오른쪽 회전':'왼쪽 회전',true);
+    text(c,g.touchDevice||g.l.mobile?'끌어서 회전':'끌거나 방향키를 쓰세요',cx,y+h-18,15.8,'#ddedff','bold','center',w-116)
  }
  function stats(c,a,x,y,w){
     const v=models[a.model];
-    const list=[['Acceleration',null],['Corner speed',Math.round(v.corner*61.2)+' km/h'],['Boost',Math.round(v.boost*61.2)+' km/h']];
+    const list=[['가속도',null],['코너 속도',Math.round(v.corner*61.2)+' km/h'],['가속',Math.round(v.boost*61.2)+' km/h']];
     for(let i=0;i<3;i++){
        const u=x+w*(i+.5)/3;
        if(i)line(c,[[u-w/6,y+3],[u-w/6,y+44]],'#90adca70',1);
@@ -140,15 +140,15 @@ Sky.garage=(()=>{
     const a=g.overlay,m=l.mobile,w=m?468:1068,h=m?816:593;
     const z=Math.min((l.W-(m?18:72))/w,(l.H-(m?22:54))/h,m?1.36:1.262);
     const x=(l.W-w*z)/2,y=(l.H-h*z)/2;
-    g.hits=[];hit(g,'dismiss',0,0,l.W,l.H,'Cancel changes');
+    g.hits=[];hit(g,'dismiss',0,0,l.W,l.H,'변경 취소');
     c.fillStyle='#061427ba';c.fillRect(0,0,l.W,l.H);
     c.save();c.translate(x,y);c.scale(z,z);
-    hit(g,'sheet',0,0,w,h,'Meridian Garage',true);
+    hit(g,'sheet',0,0,w,h,'메리디안 차고',true);
     Sky.enamel.window(c,0,0,w,h);
     icon(c,'car',37,35,29,P.lime);
-    Sky.enamel.letter(c,'Meridian Garage',64,35,m?27:32,'#fff9da','italic','left',w-142);
-    if(!m)text(c,'Change cars for this drive.',w-87,36,18.5,'#bcd3e6','regular','right',398);
-    small(c,g,'shop.close','close',w-36,35,43,'Cancel changes',true);
+    Sky.enamel.letter(c,'메리디안 차고',64,35,m?27:32,'#fff9da','italic','left',w-142);
+    if(!m)text(c,'이번 주행에 쓸 차를 바꾸세요.',w-87,36,18.5,'#bcd3e6','regular','right',398);
+    small(c,g,'shop.close','close',w-36,35,43,'변경 취소',true);
     const sw=m?428:592;
     a.span=z*sw;
     stage(c,g,20,69,sw,m?264:405);
@@ -158,40 +158,40 @@ Sky.garage=(()=>{
        const key='shop.'+id+'.'+i,chosen=j===i;
        Sky.enamel.button(c,px,py,bw,bh,chosen?'yellow':hover(g,key)?'blue':'navy',3,2,chosen);
        text(c,lab,px+bw*.5,py+bh*.5,17.5,chosen?P.dark:'#f2faff','bold','center',bw-11);
-       hit(g,key,px,py,bw,bh,lab+(chosen?', selected':''))
+       hit(g,key,px,py,bw,bh,lab+(chosen?', 선택됨':''))
     };
     const cap=(s,py,tip)=>{
        text(c,s,sx,py,15.33,P.mint,'number','left',span*.47,1.62);
        if(tip)text(c,tip,sx+span,py,16.1,'#c6ddf1','bold','right',span*.52)
     };
     const ty=m?433:87;
-    cap('MODEL',ty,!m?'1 – 4':'');
+    cap('모형',ty,!m?'1 – 4':'');
     for(let i=0;i<4;i++){
        const step=(span+8)/4;
        hot('model',a.model,i,models[i].name,sx+step*i,ty+19,step-8,m?49:55)
     }
     const py=m?532:202;
-    cap('PAINT',py,(a.color<0?'Factory':swatches[a.color][0])+(!m?'   /   Q  E':''));
+    cap('페인트',py,(a.color<0?'팩토리':swatches[a.color][0])+(!m?'   /   Q  E':''));
     for(let i=0;i<8;i++){
        const k='shop.paint.'+i,cx=sx+(i+.5)*span/8,cy=py+43;
        const hot=hover(g,k),active=i===a.color;
        disk(c,cx,cy,21.2,'#0a1522',active?P.lime:hot?'white':'#84a0b685',active?2.7:1.4);
        disk(c,cx,cy,17.15,css(swatches[i][1]));
        c.save();c.beginPath();c.arc(cx,cy,13.4,Math.PI*1.095,Math.PI*1.544);c.lineWidth=2;c.strokeStyle='#ffffff89';c.stroke();c.restore();
-       hit(g,k,cx-span/16,cy-24,span/8,48,swatches[i][0]+' paint'+(active?', selected':''))
+       hit(g,k,cx-span/16,cy-24,span/8,48,swatches[i][0]+' paint'+(active?', 선택됨':''))
     }
     const fy=m?625:315;
-    cap('TRIM',fy,!m?'T':'');
+    cap('트림',fy,!m?'T':'');
     for(let i=0;i<3;i++){
        const step=(span+8)/3;
        hot('trim',a.trim,i,trims[i],sx+step*i,fy+19,step-8,m?49:54)
     }
     const by=m?733:488;
     const gap=11,cw=span*.483;
-    button(c,g,'shop.camera',sx,by,cw,m?58:63,a.follow?'Follow':'First person','navy','camera',18.5,false,'Camera set to '+(a.follow?'follow':'first person')+'. Change camera (P)');
-    button(c,g,'shop.drive',sx+cw+gap,by,span-cw-gap,m?58:63,'Drive','lime','right',21.4,false,'Take this car (Enter)');
-    if(!m)text(c,'P changes the camera. Enter to drive.',sx+span/2,444,17.6,'#bdcee0','regular','center',span);
-    else text(c,'Applies to this drive.',w/2,713,15.66,'#bdd2df','regular','center',span);
+    button(c,g,'shop.camera',sx,by,cw,m?58:63,a.follow?'따라가기':'1인칭','navy','camera',18.5,false,'카메라 설정: '+(a.follow?'follow':'1인칭')+'. 카메라 변경 (P)');
+    button(c,g,'shop.drive',sx+cw+gap,by,span-cw-gap,m?58:63,'운전','lime','right',21.4,false,'이 차 타기 (Enter)');
+    if(!m)text(c,'P는 카메라 변경, Enter는 주행이에요.',sx+span/2,444,17.6,'#bdcee0','regular','center',span);
+    else text(c,'이번 주행에 적용돼요.',w/2,713,15.66,'#bdd2df','regular','center',span);
     for(const q of g.hits.slice(1)){q.x=x+z*q.x;q.y=y+z*q.y;q.w*=z;q.h*=z}
     c.restore()
  }

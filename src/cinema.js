@@ -3,69 +3,69 @@
 // not a character, a line of dialogue or a piece of borrowed artwork.
 Sky.cinema=(()=>{
  const streets=[
-    ['Glass Slipper Lane','A shoe smaller than a minute hand sits over the door.'],
-    ['Pendragon Steps','Once a king mistook a quarry for a cutlery drawer.'],
-    ['Platform Quarter','The missing fraction of a platform is under the bricks.'],
-    ['Iron Orchard','A very tall visitor ate the entire scrapyard.'],
-    ['Spindle Field','One loose thread, and the whole garden fell asleep.'],
-    ['Marmalade Court','A parcel from Peru still arrives for the station bear.'],
-    ['Solaris Reach','Some mornings the sea remembers your dreams.'],
-    ['Tin Heart Row','The smith keeps an oilcan for matters of the heart.'],
-    ['Cornfield Loop','The best equations here came from a dusty bookshelf.'],
-    ['Polar Terminus','Listen for a sleigh bell at the end of the line.'],
-    ['Adriatic Rise','A scarlet speck over the water always means the mail is in.'],
-    ['Blue Dune','Too many blue eyes for an ordinary spice market.'],
-    ['Emerald Arcade','All the paving stones used to be yellow.'],
-    ['Wardrobe Green','A lamppost stays lit through the longest winter.'],
-    ['Montmartre Hill','The mill turned red on the first night of the cabaret.'],
-    ['Bramble Bank','A terraced bathhouse waits at the end of a flooded track.'],
-    ['Twin Pines Wharf','Two pines stood here before a clock lost one minute.'],
-    ['Folded Plaza','At noon the buildings on opposite streets almost touch.'],
-    ['Ivory Stock','The printers argue over the exact shade of a business card.'],
-    ['Blue Note Walk','A lamppost has a better dance partner than most of us.'],
-    ['Cloud Falls','There are enough balloons in that attic to take the house south.'],
-    ['Saffron Moor','No matter how far you walk, the horizon is painted.'],
-    ['Prater Pier','Everyone has a different price from the top of the wheel.'],
-    ['Origami Canal','A paper unicorn survives the rain under a neon sign.'],
-    ['Green Boot Way','A tiny plant in an old boot sent a signal to the stars.'],
-    ['Umbrella Bend','The umbrellas here make better aircraft than most planes.'],
-    ['Willow Warren','A very short resident had a very long way to return a ring.'],
-    ['Foxglove Hill','The apple farmers have a peculiar insurance policy.'],
-    ['Minuet Maze','The last dance on the other side of the labyrinth starts at thirteen.'],
-    ['Porchlight Point','A basket, a bicycle and a moon were all it took to leave town.']
+    ['유리 구두 길','분침보다 작은 구두가 문 위에 걸려 있다.'],
+    ['펜드래건 계단','한때 왕이 채석장을 수저 서랍으로 착각했다.'],
+    ['플랫폼 쿼터','사라진 승강장의 자투리는 벽돌 아래에 있다.'],
+    ['철의 과수원','아주 키 큰 손님이 고철장을 통째로 먹어 치웠다.'],
+    ['물레 들판','실 한 가닥이 풀리자 정원 전체가 잠들었다.'],
+    ['마멀레이드 코트','페루에서 온 소포가 아직도 역의 곰에게 배달된다.'],
+    ['솔라리스 리치','어떤 아침에는 바다가 네 꿈을 기억한다.'],
+    ['양철 심장 거리','대장장이는 마음의 문제를 위해 기름통을 챙겨 둔다.'],
+    ['옥수수밭 순환로','이곳 최고의 방정식은 먼지 쌓인 책장에서 나왔다.'],
+    ['극지 종점','노선 끝에서 썰매 방울 소리를 들어 보세요.'],
+    ['아드리아 언덕','물 위의 새빨간 점은 늘 우편이 도착했다는 뜻이다.'],
+    ['푸른 모래언덕','평범한 향신료 시장이라기엔 파란 눈이 너무 많다.'],
+    ['에메랄드 아케이드','포장돌이 전부 노랗던 시절이 있었다.'],
+    ['옷장 공원','가장 긴 겨울에도 가로등 하나는 불이 꺼지지 않는다.'],
+    ['몽마르트르 언덕','카바레 첫날 밤에 물레방아가 붉게 물들었다.'],
+    ['가시덤불 둑','물에 잠긴 길 끝에 계단식 목욕탕이 기다린다.'],
+    ['쌍둥이 소나무 부두','시계가 1분을 잃기 전, 이 자리에 소나무 둘이 서 있었다.'],
+    ['접힌 광장','정오가 되면 마주 보는 거리의 건물들이 거의 닿는다.'],
+    ['상아 지대','인쇄공들이 명함의 정확한 색조를 두고 다툰다.'],
+    ['블루 노트 길','가로등 하나가 우리 대부분보다 나은 춤 상대를 두고 있다.'],
+    ['구름 폭포','저 다락의 기구만으로도 집째 남쪽으로 날아갈 수 있다.'],
+    ['사프란 황야','아무리 걸어도 지평선은 칠해져 있다.'],
+    ['프라터 부두','관람차 꼭대기에서는 누구나 다른 값을 매긴다.'],
+    ['종이접기 운하','종이 유니콘이 네온사인 아래에서 비를 견딘다.'],
+    ['초록 장화 길','낡은 장화 속 작은 식물이 별로 신호를 보냈다.'],
+    ['우산 굽이','이곳 우산은 웬만한 비행기보다 잘 난다.'],
+    ['버들 굴','아주 작은 주민이 아주 먼 길을 돌아 반지를 돌려줬다.'],
+    ['디기탈리스 언덕','사과 농부들은 아주 별난 보험에 들었다.'],
+    ['미뉴에트 미로','미로 저편의 마지막 춤은 열셋에 시작한다.'],
+    ['현관등 언덕','바구니와 자전거, 그리고 달 하나면 마을을 떠날 수 있었다.']
  ];
  const hosts=[
-    ['Roux','I made a tasting menu for a critic with very small paws.'],
-    ['Rockwell','We sold a whole scrapyard to someone with an enormous appetite.'],
-    ['Indigo','My best spice comes in on the back of something too large to park.'],
-    ['Spindle','The castle staff just submitted a hundred years of overtime.'],
-    ['Sixth Stop','The last train skims the water and takes no return tickets.'],
-    ['Wellies','I once grew a whole world in a left boot.'],
-    ['Watermark','The coffee is free. The bone-white stationery cost a fortune.'],
-    ['Icarus','We have one payload and an appointment with the sun.'],
-    ['Adriatic','A crimson pilot taught me to read the ripples before landing.'],
-    ['Dust','Tell me which books fell off the shelf. I can work out when.'],
-    ['Fold','I keep a little spinning top next to the building plans.'],
-    ['Pines','That tower has caught one bolt of lightning more than it needed.'],
-    ['Lamplight','There is a yellow dress and a pair of tap shoes in the piano stool.'],
-    ['Prater','A wheel turns. Everyone looks like a Dot from up there.']
+    ['루','아주 작은 앞발을 가진 평론가를 위해 시식 메뉴를 만들었어.'],
+    ['록웰','엄청난 식성의 손님에게 고철장을 통째로 팔았어.'],
+    ['인디고','내 최고의 향신료는 주차가 안 될 만큼 큰 것의 등에 실려 와.'],
+    ['물레','성의 직원들이 백 년치 초과근무를 청구했어.'],
+    ['여섯 번째 정류장','막차는 물 위를 스치듯 달리고 돌아오는 표는 받지 않아.'],
+    ['장화','예전에 왼쪽 장화 하나에 온 세상을 길렀어.'],
+    ['워터마크','커피는 무료야. 뼛빛 편지지는 엄청 비쌌지.'],
+    ['이카루스','짐은 하나뿐이고, 태양과 약속이 있어.'],
+    ['아드리아','진홍빛 조종사가 착륙 전에 물결을 읽는 법을 가르쳐 줬어.'],
+    ['먼지','어떤 책이 책장에서 떨어졌는지 알려 줘. 언제인지 계산할 수 있어.'],
+    ['접기','설계 도면 옆에 작은 팽이를 둬.'],
+    ['소나무','저 탑은 필요보다 번개를 한 번 더 맞았어.'],
+    ['램프 불빛','피아노 의자 안에 노란 드레스와 탭슈즈가 있어.'],
+    ['프라터','관람차가 돌아. 위에서 보면 모두 점처럼 보여.']
  ];
  // A shuffled crowd can repeat a first name. The surname ties it to a
  // story and the resident's home. The seed and all appearances stay stable.
- const surnames=['Kettle','Peachpit','Padding','Whimsy','Lenses','Orbit','Whistle','Mitts','Neon','Hound',
-   'Spindle','Sepia','Marmalade','Velvet','Kansas','Hillhole','Stone','Moonrise','Macaw','Porchlight',
-   'Gumdrop','Clockwork','Mushroom','Blanca','Sidewalk','Starkey','Greenwood','March','Spirals','Checkmate',
-   'Roadway','Stardust','Evergreen','Tangerine','Whitby','Sundae','Marigold','Nautilus','Sherwood','Bearwood',
-   'Kestrel','Truman','Tea','Dust','Labyrinth','Sands','Bells','Sherbet','Peru','Moors','Firefly'];
+ const surnames=['케틀','피치핏','패딩','휘심','렌즈','궤도','휘파람','미츠','네온','하운드',
+   '물레','세피아','마멀레이드','벨벳','캔자스','Hillhole','돌','달이 뜸','마코','현관등',
+   '검드롭','태엽','버섯','블랑카','보도','스타키','그린우드','행진','나선','체크메이트',
+   '도로','스타더스트','에버그린','탠저린','휘트비','선데이','메리골드','노틸러스','셔우드','베어우드',
+   '케스트럴','트루먼','차','먼지','미궁','모래','종','셔벗','페루','황야','파이어플라이'];
  const films=[
-    ['Twin Pines Wharf','In the oldest port, a clock was struck by lightning. What went missing?',['A pine','A ticket','A lantern'],0,'Tick left a parcel for you beside the second tree.'],
-    ['Ivory Stock','The printers in the financial district argue over which detail?',['A security seal','A shade of white','The price of coffee'],1,'Penn printed your name in the most expensive white.'],
-    ['Green Boot Way','What made one lonely machine send a message into orbit?',['A new spring','An umbrella','A seedling'],2,'Clover found a sprout on your workbench.'],
-    ['Prater Pier','Where does Sundae say people look smallest?',['From the bay','From a wheel','From a train'],1,'Sundae handed you the last ticket of the evening.'],
-    ['Cornfield Loop','Quill’s clock has no hands. What tells the time?',['Falling books','Rising water','A taxi meter'],0,'A page slipped out. Someone pencilled your initials on it.'],
-    ['Adriatic Rise','Jet learned to land a plane by watching what?',['Spinning tops','Lanterns','Ripples'],2,'The airmail stamp on this envelope is still warm.']
+    ['쌍둥이 소나무 부두','가장 오래된 항구에서 시계가 벼락을 맞았어. 무엇이 사라졌을까?',['소나무','표','등불'],0,'틱이 두 번째 나무 옆에 소포를 두고 갔어.'],
+    ['상아 지대','금융가 인쇄공들은 어떤 세부 사항을 두고 다툴까?',['보안 봉인','하양의 색조','커피 값'],1,'펜이 가장 비싼 하양으로 네 이름을 찍었어.'],
+    ['초록 장화 길','외로운 기계 하나가 무엇 때문에 궤도로 신호를 보냈을까?',['새 태엽','우산','새싹'],2,'클로버가 네 작업대에서 새싹을 찾았어.'],
+    ['프라터 부두','선데이는 사람들이 어디서 가장 작아 보인다고 했지?',['만에서','관람차에서','열차에서'],1,'선데이가 그날 저녁 마지막 표를 네게 건넸어.'],
+    ['옥수수밭 순환로','퀼의 시계에는 바늘이 없어. 무엇이 시간을 알려 줄까?',['떨어지는 책','차오르는 물','택시 미터기'],0,'종이 한 장이 빠져 있었어. 누군가 연필로 네 이니셜을 적어 뒀더라.'],
+    ['아드리아 언덕','제트는 무엇을 보고 비행기 착륙을 배웠을까?',['팽이','등불','물결'],2,'이 봉투의 항공 우편 우표는 아직 따뜻해.']
  ];
- const name=n=>streets[n]?.[0]||({30:'Meridian Bridge',31:'Paradise Pier',32:'Wick Light'})[n]||'Meridian Strait';
- const full=id=>id===14?'Scout Moonrise':Sky.dotModel.cast[id].name+' '+hosts[id][0];
+ const name=n=>streets[n]?.[0]||({30:'메리디안 다리',31:'파라다이스 부두',32:'윅 라이트'})[n]||'메리디안 해협';
+ const full=id=>id===14?'스카우트 문라이즈':Sky.dotModel.cast[id].name+' '+hosts[id][0];
  return {streets,hosts,films,name,full,surnames}
 })();

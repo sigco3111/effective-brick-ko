@@ -1,5 +1,5 @@
 'use strict';
-// "Right of Way" — a slow moving bass line against clipped, syncopated bow strokes.
+// "통행권" — a slow moving bass line against clipped, syncopated bow strokes.
 // Pitches are MIDI numbers. Each voicing keeps a common tone with its neighbour.
 Sky.music=(()=>{
  const chords={
@@ -20,7 +20,7 @@ Sky.music=(()=>{
     const tap=(t,n,d,v,a,p,s,q=0)=>{if(a>.001)put(t,n,d,v,a*gain,p,s,q)};
     for(let i=0;i<changes.length;i++){
        const t=start+i*duration,ch=chords[changes[i]],j=i+seed;
-       if(!ch)throw Error('Unknown harmony '+changes[i]);
+       if(!ch)throw Error('알 수 없는 화음 '+changes[i]);
        const [root,base,third,fifth,high]=ch,side=j%2?-1:1;
        const long=duration+Math.min(1.32,duration*.36),tilt=Math.sin(j*1.41);
        const stage=rising?.82+.34*i/changes.length:1;

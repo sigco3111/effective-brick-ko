@@ -44,13 +44,13 @@ Sky.keepsake=(()=>{
           text(c,a.code+'   '+a.person.toUpperCase(),u,y+h*.302,h*.192,accent,'number','left',area,.57);
           text(c,a.name,u,y+h*.608,h*.242,fg,'bold','left',area)
        }
-       if(!print)hit(g,key,tx+1,y+1,b-2,h-2,'Visit '+a.person+' at '+a.name+', '+a.code+' ('+(i+1)+')')
+       if(!print)hit(g,key,tx+1,y+1,b-2,h-2,'방문 '+a.person+' at '+a.name+', '+a.code+' ('+(i+1)+')')
     }
  }
  function heading(c,s,w,y,k,compact=false){
     const r=s.win;
-    const cap=(r.districts===1?'1 new district':r.districts+' new districts')+'   /   '+R.count(s.time,'day')+'   /   '+r.progress+' progress';
-    const title='Post-singularity utopia';
+    const cap=(r.districts===1?'새 구역 1':r.districts+'개 새 구역')+'   /   '+R.count(s.time,'day')+'   /   '+r.progress+' 진행도';
+    const title='포스트 특이점 유토피아';
     const size=compact?Math.min(39,w*.089):57*k;
     const a=compact?Math.min(w*.446,217):Math.min(461*k,w*.45);
     if(!compact){
@@ -84,21 +84,21 @@ Sky.keepsake=(()=>{
     const mail=Sky.planner.letter(g);
     button(c,g,'letters',edge-u*2-11,22,u,k,mail.label,mail.alert?'light':'navy','mail',compact?16.5:20,false,mail.label+' (V)');
     if(mail.alert)disk(c,edge-u-16,26,compact?5.6:7.6,'#ee4334',cream,1.77);
-    button(c,g,'save',edge-u,22,u,k,compact?'Save':'Save print','navy','camera',compact?17.6:19.5,!!g.saving,'Save a souvenir of your city as a PNG (K)');
+    button(c,g,'save',edge-u,22,u,k,compact?'저장':'사진 저장','navy','camera',compact?17.6:19.5,!!g.saving,'도시 기념품을 PNG로 저장 (K)');
     const d=compact?1:Math.min(1,w/945);
     heading(c,g.s,W,header,d,compact);
-    const hint=compact||g.touchDevice?'Tap a neighbour to visit':'Pick a neighbour to visit    /    1 – '+stops(g.s).length;
+    const hint=compact||g.touchDevice?'이웃을 눌러 방문하세요':'방문할 이웃 고르기    /    1 – '+stops(g.s).length;
     Z.letter(c,hint,W*.5,top-(compact?21:23),compact?16.6:18.1,'#ecf5ff','bold','center',w-11,2.4);
     lineUp(c,g,x,top,w,h,m);
     if(compact){
-       button(c,g,'continue',x,buttons,w,50,'Keep building for free','lime','infinite',20.7);
-       button(c,g,'roam',x,buttons+60,(w-10)*.5,49,'Roam','navy','walk',19.3);
-       button(c,g,'new',W*.5+5,buttons+60,(w-10)*.5,49,'New city','navy','city',19.3)
+       button(c,g,'continue',x,buttons,w,50,'무료로 계속 짓기','lime','infinite',20.7);
+       button(c,g,'roam',x,buttons+60,(w-10)*.5,49,'탐험','navy','walk',19.3);
+       button(c,g,'new',W*.5+5,buttons+60,(w-10)*.5,49,'새 도시','navy','city',19.3)
     }else{
        const a=w*.259,b=w-2*a-32;
-       button(c,g,'roam',x,buttons,a,58,'Roam the streets','navy','walk',21);
-       button(c,g,'continue',x+a+16,buttons,b,58,'Keep building for free','lime','infinite',23);
-       button(c,g,'new',x+w-a,buttons,a,58,'New city','navy','city',21)
+       button(c,g,'roam',x,buttons,a,58,'거리를 걸어보기','navy','walk',21);
+       button(c,g,'continue',x+a+16,buttons,b,58,'무료로 계속 짓기','lime','infinite',23);
+       button(c,g,'new',x+w-a,buttons,a,58,'새 도시','navy','city',21)
     }
     if(q<.44)g.hits.length=b;
     c.restore()
@@ -124,8 +124,8 @@ Sky.keepsake=(()=>{
     });
     c.translate(1670,119);c.rotate(.074);
     X.image(c,seal,-172,-65,344,130);
-    text(c,'MERIDIAN',55,-18,29,cream,'number','center',188,1.67);
-    text(c,'BAY',56,16,36,cream,'italic','center',171,3.9);
+    text(c,'메리디안',55,-18,29,cream,'number','center',188,1.67);
+    text(c,'베이',56,16,36,cream,'italic','center',171,3.9);
     c.restore();
     c.save();c.lineWidth=16*k;c.strokeStyle=cream;c.strokeRect(8*k,8*k,w*k-16*k,h*k-16*k);c.restore()
  }

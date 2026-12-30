@@ -31,7 +31,7 @@ for(const [w,h] of sizes){
  assert.equal(g.trip.room.id,11);
  for(let k=0;k<3;k++)tap('interact');
  wait(2.5);assert.equal(g.overlay.k,9);
- tap('letters.letter.5');assert.ok(g.overlay.label.includes('tide clock'));
+ tap('letters.letter.5');assert.ok(g.overlay.label.includes('조수 시계'));
  tap('letters.list');tap('letters.cards');assert.equal(g.overlay.pick,9);
  tap('letters.card.1');assert.equal(g.overlay.screen,'letter');assert.equal(g.overlay.pick,1);
  tap('letters.list');tap('letters.cards');tap('letters.card.9');assert.equal(g.overlay.k,9);

@@ -3,13 +3,13 @@ Sky.places=(()=>{
  const A=Sky.roam,{sin,cos,tau}=Sky.mesh,{clamp}=Sky.world;
  // A district has one visitable interior. The city clock and the deck never move on a visit.
  const venues=[
-    ['Mill House','Start mill','Stop mill'],['The Foundry','Light forge','Cool forge'],
-    ['Silk Arcade','Light lanterns','Dim lanterns'],['Great Hall','Light hearth','Bank fire'],
-    ['Central Station','Board train','Board train'],['Glasshouse','Open blooms','Fold blooms'],
-    ['The Exchange','Ring bell','Close market'],['Sun Chamber','Ignite core','Cool core'],
-    ['Flight Deck','Take off','Take off'],['Orbital Lab','Spin up','Slow orbit'],
-    ['Map Room','See utopia','See city'],['Tideglass Abbey','Wind clock','Wind clock'],
-    ['Piano Lounge','Play piano','Play again'],['Bayfront Wheel','Ride wheel','Get off']
+    ['방앗간 집','방앗간 돌리기','방앗간 멈추기'],['주물 공장','화로 피우기','화로 끄기'],
+    ['실크 아케이드','등불 켜기','등불 끄기'],['대회당','벽난로 피우기','불 줄이기'],
+    ['센트럴 역','열차 타기','열차 타기'],['유리온실','꽃 피우기','꽃 접기'],
+    ['거래소','종 울리기','시장 닫기'],['태양의 방','핵 점화','핵 식히기'],
+    ['비행 갑판','이륙','이륙'],['궤도 랩','가동','궤도 늦추기'],
+    ['지도실','유토피아 보기','도시 보기'],['타이드글래스 수도원','시계 태엽 감기','시계 태엽 감기'],
+    ['피아노 라운지','피아노 연주','다시 연주'],['베이프런트 관람차','관람차 타기','내리기']
  ];
  const name=id=>venues[id][0],label=room=>venues[room.id][room.active?2:1];
  function enter(g,n){
@@ -111,7 +111,7 @@ Sky.places=(()=>{
     const sharp=y>1.151&&z<.687&&j>=0&&j<34&&![2,6].includes(j%7);
     const index=sharp?j:Math.round(f);
     if(index<0||index>34)return false;
-    return {title:'Play '+('CDEFGAB'[index%7])+(sharp?'♯':'')+(2+Math.floor(index/7)),run:()=>piano(g,index,sharp)}
+    return {title:'연주 '+('CDEFGAB'[index%7])+(sharp?'♯':'')+(2+Math.floor(index/7)),run:()=>piano(g,index,sharp)}
  }
  // Two-sided ray/triangle intersection on demand. Ordinary look and walking
  // bypass picking. Interactions use the same facade geometry as the renderer.
@@ -170,16 +170,16 @@ Sky.places=(()=>{
           }
        }
        if(Sky.journal&&r.room.id===11&&cz<-14&&Math.hypot(cx,eye[1]+dir[1]*t-9.18)<3.32&&t<range)
-          return {title:'Play Rose Light',run:()=>Sky.journal.play(g,0)};
-       if(r.room.id===11&&cz<-12.15&&Math.abs(cx)<3.51&&t<range)return {title:'Wind the tide clock',run:()=>activate(g)};
+          return {title:'장미빛 연주',run:()=>Sky.journal.play(g,0)};
+       if(r.room.id===11&&cz<-12.15&&Math.abs(cx)<3.51&&t<range)return {title:'조수 시계 태엽 감기',run:()=>activate(g)};
        if(d<t+.02||t<18&&Math.abs(cx)<3.3&&cz<1.77&&eye[1]+dir[1]*t>.08)
           return {title:label(r.room),run:()=>activate(g)};
-       if(t<18&&cz>5.9&&Math.abs(cx)<1.44)return {title:'Go outside',run:()=>exit(g)};
+       if(t<18&&cz>5.9&&Math.abs(cx)<1.44)return {title:'밖으로 나가기',run:()=>exit(g)};
        return false
     }
     if(g.s.charter){const cabin=Sky.gondola.target(g,cam,dir);if(cabin)return cabin}
     const car=Sky.drive.carAt(g,x,y);
-    if(car)return {title:'Drive '+(car.name||Sky.world.carName(car.color)),run:()=>Sky.drive.enter(g,car)};
+    if(car)return {title:'운전 '+(car.name||Sky.world.carName(car.color)),run:()=>Sky.drive.enter(g,car)};
     let n=-1,stall=false,best=r.fly?32:14.6;
     for(const part of Sky.scene.blocks(g.s).parts){
        if(part.n<0||g.s.slots[part.n]<0||!cam.test(part.x,4,part.z,8.8))continue;
@@ -188,9 +188,9 @@ Sky.places=(()=>{
        if(d<best){n=part.n;best=d;stall=part.stall}
     }
     if(n<0)return false;
-    if(stall)return {title:'Meet '+Sky.postbag.person(g.s.opening.k>>1),run:()=>Sky.meet.open(g,n,true)};
+    if(stall)return {title:'만나기 '+Sky.postbag.person(g.s.opening.k>>1),run:()=>Sky.meet.open(g,n,true)};
     const id=g.s.slots[n];
-    return {title:(id===13?'Ride ':'Enter ')+name(id),run:()=>enter(g,n)}
+    return {title:(id===13?'타기 ':'Enter ')+name(id),run:()=>enter(g,n)}
  }
  function pick(g,x,y){
     const hit=target(g,x,y);if(!hit)return false;

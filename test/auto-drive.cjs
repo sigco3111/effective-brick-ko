@@ -40,7 +40,7 @@ function traverse(s,label){
     assert.equal(A.locate(r),n,label+' wrong arrival for '+j+' to '+n);
     assert.ok(r.park&&r.parkRoute);
     if(s.slots[n]>=0){
-      key('Enter');assert.ok(r.room?.n===n||r.wheel&&n===22);key('Escape');
+      key('들어가기');assert.ok(r.room?.n===n||r.wheel&&n===22);key('Escape');
       served++
     }
     const park=r.park;
@@ -81,8 +81,8 @@ function opener(){
   console.log('Switching from an existing timed game gets the five-build opener')
 }
 opener();interruption();
-traverse(R.fresh(R.SEED,2),'Discovery');
+traverse(R.fresh(R.SEED,2),'탐험');
 const ut=R.showcase();
-traverse(ut,'Utopia');
+traverse(ut,'유토피아');
 for(const p of R.spots)if(ut.slots[p.n]<0)ut.slots[p.n]=p.n%10;
 traverse(ut,'Complete');

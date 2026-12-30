@@ -94,10 +94,10 @@ function install(k,prev=-1){
       let selection=S.places.target(g,x,y);
       // A pedestrian can briefly cross between a walking visitor and the
       // cart. Respect that occlusion and wait for them to pass.
-      for(let f=0;f<24&&selection?.title.startsWith('Wave to ');f++){
+      for(let f=0;f<24&&selection?.title.startsWith('손 흔들 대상 ');f++){
          time(.32);selection=S.places.target(g,x,y)
       }
-      ok.equal(selection?.title,'Meet '+B.person(k>>1),'Pick '+k+' at '+[x,y]+' got '+selection?.title);
+      ok.equal(selection?.title,'만나기 '+B.person(k>>1),'고르기 '+k+' at '+[x,y]+' got '+selection?.title);
       if(p[0]===spot.x){ok.ok(selection.run());time();ok.ok(g.trip.meet.guest);key('Escape')}
       traces++
    }
@@ -131,8 +131,8 @@ for(let k=0;k<12;k++){
   if(k%3===2)global.gc?.()
 }
 const letterless=G.make();
-ok.ok(!letterless.s.opening&&Q.resolve(letterless,'Who remembers me?').body.includes('Echo'));
-ok.ok(Q.resolve(letterless,'Do you remember me?').body.includes('Scout'));
+ok.ok(!letterless.s.opening&&Q.resolve(letterless,'Who remembers me?').body.includes('에코'));
+ok.ok(Q.resolve(letterless,'Do you remember me?').body.includes('스카우트'));
 // The confirmation includes the same information for keyboard and screen reader users.
 for(const [player,keep] of [[letterless,/best score and win count/],[g,/letters, piers and records/]]){
    const replay={...player,hits:[],nextMode:player.s.mode,nextSeed:player.s.seed,page:'confirm'};

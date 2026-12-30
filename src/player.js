@@ -252,7 +252,7 @@
     question.addEventListener('keydown',e=>{
        e.stopPropagation();
        if(e.isComposing||e.repeat)return;
-       if(e.key==='Enter'){e.preventDefault();stamp();Sky.radio.submit(g);question.blur();dirty=true;paint()}
+       if(e.key==='들어가기'){e.preventDefault();stamp();Sky.radio.submit(g);question.blur();dirty=true;paint()}
        else if(e.key==='Escape'){e.preventDefault();question.blur();if(g.overlay?.kind==='radio')Sky.options.close(g);dirty=true;paint()}
     });
     question.addEventListener('keyup',e=>e.stopPropagation())
@@ -280,10 +280,10 @@
     if(g.hits===lastHits)return;
     lastHits=g.hits;
     const s=g.s,o=R.quote(s,s.deck[0],g.site),site=R.spots[o.n];
-    const progress=R.discovery(s)?'Day '+(s.time+1)+'. '+s.progress+' of 100 progress.':R.count(s.days,'day')+' left. '+s.progress+' of '+R.goal(s)+' progress.';
-    const description=R.openCity(s)?'Post-singularity utopia. Build for free with no deadline.':R.stages[s.stage]+'. '+R.money(s.budget)+', earning '+R.money(R.income(s))+' per day. '+progress;
-    const card=s.phase==='lost'?' Deadline missed.':s.phase==='choose'?' Choose a bonus.':' '+o.c.name+'. '+(R.openCity(s)?'Free.':R.money(o.cost)+', '+R.count(o.days,'day')+', '+o.points+' progress. '+o.c.effect)+' Site '+site?.name+'. '+(o.blocked||'');
-    const label=(g.overlay?(g.overlay.kind==='settings'?'Graphics and sound. Changes apply immediately.':g.overlay.kind==='photo'||g.overlay.kind==='vault'||g.overlay.kind==='garage'||g.overlay.kind==='radio'||g.overlay.kind==='club'||(g.overlay.kind==='letters'||g.overlay.kind==='musicbox')?g.overlay.label:'Field notes. '+(g.overlay.label||'')):g.trip?Sky.roam.description(g):g.homeBoard?Sky.chamber.describe(g):g.page==='menu'?'Effective Brick. Meridian Bay. '+(g.front==='new'?'Choose a game mode.':'Build a city or roam the bay.'):description+card)+(g.toast?' '+g.toast.text:'');
+    const progress=R.discovery(s)?'일 '+(s.time+1)+'. '+s.progress+' / 100 진행도.':R.count(s.days,'day')+' 남음. '+s.progress+' / '+R.goal(s)+' progress.';
+    const description=R.openCity(s)?'포스트 특이점 유토피아. 마감 없이 무료로 지으세요.':R.stages[s.stage]+'. '+R.money(s.budget)+', earning '+R.money(R.income(s))+' per day. '+progress;
+    const card=s.phase==='lost'?' 마감을 넘겼어요.':s.phase==='choose'?' 보너스를 고르세요.':' '+o.c.name+'. '+(R.openCity(s)?'무료.':R.money(o.cost)+', '+R.count(o.days,'day')+', '+o.points+' progress. '+o.c.effect)+' 부지 '+site?.name+'. '+(o.blocked||'');
+    const label=(g.overlay?(g.overlay.kind==='settings'?'그래픽과 소리. 변경은 곧바로 적용돼요.':g.overlay.kind==='photo'||g.overlay.kind==='vault'||g.overlay.kind==='garage'||g.overlay.kind==='radio'||g.overlay.kind==='club'||(g.overlay.kind==='letters'||g.overlay.kind==='musicbox')?g.overlay.label:'현장 기록. '+(g.overlay.label||'')):g.trip?Sky.roam.description(g):g.homeBoard?Sky.chamber.describe(g):g.page==='menu'?'이펙티브 브릭. 메리디안 베이. '+(g.front==='new'?'게임 모드를 고르세요.':'도시를 짓거나 만을 둘러보세요.'):description+card)+(g.toast?' '+g.toast.text:'');
     if(announcing!==label){status.textContent=label;announcing=label}
     const live=g.pending?[]:g.hits.filter(q=>!q.aliasOf&&!['sheet','dismiss','stick'].includes(q.id));
     const signature=g.page+' '+live.map(h=>h.id+' '+h.label+h.disabled+(h.pressed??'')).join('/');
@@ -359,7 +359,7 @@
     }catch{return false}
  };
  function writeFile(b,file){
-    if(!b)throw Error('Empty export');
+    if(!b)throw Error('빈 내보내기');
     const link=document.createElement('a'),url=URL.createObjectURL(b);
     link.href=url;link.download=file;document.body.appendChild(link);link.click();link.remove();
     setTimeout(()=>URL.revokeObjectURL(url),60000)
@@ -385,12 +385,12 @@
     g.wire.previewSheet=async(canvas,file,album='')=>{
        const from=g.overlay;
        const content=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
-       if(!content)throw Error('Empty postcard sheet');
+       if(!content)throw Error('빈 엽서 시트');
        if(g.overlay!==from||(album?from?.page!=='jukebox':from?.screen!=='cards')||proof.open)return;
        active=URL.createObjectURL(content);
-       proof.querySelector('#proof-tip').textContent=canvas.width+' × '+canvas.height+' PNG. You can also hold or right-click the picture to save it.';
-       proof.setAttribute('aria-label',album?'Record sleeve':'Postcards from Meridian Bay');
-       photo.alt=album||'Your postcards from Meridian Bay. '+g.post.order.map(k=>Sky.postbag.choice(k).place).join(', ')+'.';
+       proof.querySelector('#proof-tip').textContent=canvas.width+' × '+canvas.height+' PNG. 그림을 길게 누르거나 오른쪽 클릭해도 저장할 수 있어요.';
+       proof.setAttribute('aria-label',album?'레코드 슬리브':'메리디안 베이의 엽서');
+       photo.alt=album||'메리디안 베이에서 보낸 엽서. '+g.post.order.map(k=>Sky.postbag.choice(k).place).join(', ')+'.';
        photo.src=active;link.href=active;link.download=file;
        proof.showModal()
     }
@@ -454,8 +454,8 @@
    if(g.saving)return;g.saving=true;pace.reset();
    try{
      const m=g.trip?.meet,onFoot=!!g.trip,print=g.page==='victory'&&g.s.win;
-     const shotName=m?Sky.dotModel.cast[m.id].name+' at '+Sky.roam.mapName(g.s,m.n):g.trip?.room?Sky.places.name(g.trip.room.id):g.trip?.wheel?'Bayfront Wheel':onFoot?Sky.roam.mapName(g.s,Sky.roam.locate(g.trip)):'Meridian Bay';
-     G.note(g,onFoot?'Taking a photograph…':'Rendering your city view…','camera');dirty=true;
+     const shotName=m?Sky.dotModel.cast[m.id].name+' at '+Sky.roam.mapName(g.s,m.n):g.trip?.room?Sky.places.name(g.trip.room.id):g.trip?.wheel?'베이프런트 관람차':onFoot?Sky.roam.mapName(g.s,Sky.roam.locate(g.trip)):'메리디안 베이';
+     G.note(g,onFoot?'사진을 찍는 중…':'도시 풍경을 그리는 중…','camera');dirty=true;
      const w=1920,h=1080,s=R.clone(g.s),v={...g.v,ax:.5,ay:.5},t=g.now;
      v.span=Math.max(v.span,v.span/g.l.W*g.l.H*w/h);
      const canvas=Sky.canvas(w,h),c=canvas.getContext('2d'),cam=onFoot?Sky.roam.camera(g,w,h):S.camera(v,w,h);
@@ -473,10 +473,10 @@
      c.fillStyle=Sky.ink.grad(c,0,0,0,h,[[0,'#03132591'],[.21,'#0e142300'],[.767,'#0e142300'],[1,'#061627ae']]);c.fillRect(0,0,w,h);
      Sky.ink.logo(c,48,65,1.37);
      Sky.ink.text(c,shotName,45,h-71,54,'#fff','italic','left',683,-1.789);
-     Sky.ink.text(c,(R.openCity(s)?'Post-singularity utopia':R.stages[s.stage])+'    /    '+(4+R.uses(s))+' districts',w-48,h-62,27,'#fff','bold','right');
+     Sky.ink.text(c,(R.openCity(s)?'포스트 특이점 유토피아':R.stages[s.stage])+'    /    '+(4+R.uses(s))+' districts',w-48,h-62,27,'#fff','bold','right');
      }
-     await g.wire.download(canvas,'Effective-Brick-'+(print?'Utopia-':'')+shotName.replaceAll(' ','-')+'-'+s.seed+'.png');G.note(g,'City view ready','check')
-   }catch{G.note(g,'Unable to save this view.','info')}
+     await g.wire.download(canvas,'Effective-Brick-'+(print?'Utopia-':'')+shotName.replaceAll(' ','-')+'-'+s.seed+'.png');G.note(g,'도시 풍경 준비 완료','check')
+   }catch{G.note(g,'이 풍경을 저장할 수 없어요.','info')}
    g.saving=false;dirty=true
  }
  const pointers=new Map();let pinch=null;
@@ -598,7 +598,7 @@
  window.addEventListener('keydown',e=>{
    clearAim();
    if(!alive||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;
-   if(e.code==='Backquote'||e.key==='F3'){
+   if(e.code==='백틱'||e.key==='F3'){
       e.preventDefault();pace.stats=!pace.stats;heads.hidden=!pace.stats;pace.nextReadout=0;dirty=true;return
    }
    stamp();if(G.key(g,e.key)){e.preventDefault();dirty=true;paint()}
@@ -686,7 +686,7 @@
  paint();
  if(landing)loading.style.transition='none';
  loading.style.opacity=0;setTimeout(()=>loading.remove(),420);
- if(!storage)G.note(g,'Local saving isn’t available in this browser.');
+ if(!storage)G.note(g,'이 브라우저에서는 기기 저장을 쓸 수 없어요.');
  requestAnimationFrame(frame);
  function prepareCity(){
     warm();
@@ -697,6 +697,6 @@
  if(landing)requestAnimationFrame(()=>setTimeout(()=>graphics().then(prepareCity),0));
  else prepareCity()
 })().catch(err=>{
- const b=document.querySelector('#boot small');if(b)b.textContent='Could not load Effective Brick. '+err.message;
+ const b=document.querySelector('#boot small');if(b)b.textContent='이펙티브 브릭을 불러오지 못했어요. '+err.message;
  console.error(err)
 });

@@ -18,7 +18,7 @@ Sky.drive=(()=>{
      for(let j=0;j<2;j++){
        const start=j?b:a,end=j?a:b,dir=(i+j*2)&3;
        // Stay on the landward side of the quay where the side rails begin.
-       // Allow a mirror's clearance from the elevated rail's center piers.
+       // Allow a mirror'고가 철도에서의 여유's center piers.
        const off=small?0:i&1&&(z===5||z===15)?(z===5?.168:-.168)*DX[dir]:.168;
        const edge={a:start,b:end,i:dir,length,off,small};
        start.to[dir]=edge;edges.push(edge)
@@ -149,7 +149,7 @@ Sky.drive=(()=>{
          best.set(lane,cost);todo.push({lane,cost,prev:cur})
       }
    }
-   if(!end){Sky.game.note(g,'No road to this site','info');return false}
+   if(!end){Sky.game.note(g,'이 부지로 가는 도로가 없어요','info');return false}
    const lanes=[];
    for(let q=end;q;q=q.prev)lanes.push(q.lane);
    lanes.reverse();
@@ -168,7 +168,7 @@ Sky.drive=(()=>{
       const a=r.car;
       a.guide=null;a.speed=0;a.signal=a.held=0;a.door=1;a.braking=true;
       a.stop=n;a.passengers=r.errand===1&&g.post?.active===1?1:g.shift?.job?.onboard||0;r.at=r.selected=n;r.hint=false;r.arrived=n;
-      Sky.roam.clear(g);Sky.game.cue(g,'bell');Sky.game.note(g,(a.bus?'Line 88':'Checkmate')+'   /   '+guidance.name,a.bus?'bus':'car');return
+      Sky.roam.clear(g);Sky.game.cue(g,'bell');Sky.game.note(g,(a.bus?'88번 노선':'체크메이트')+'   /   '+guidance.name,a.bus?'bus':'car');return
    }
    leave(g);
    const a=r.park;
@@ -184,7 +184,7 @@ Sky.drive=(()=>{
       r.pitch=.1
    }else{r.x=5.456;r.z=10;r.yaw=Math.PI+.26;r.pitch=.277}
    r.y=F.ground(g.s,r.x,r.z)+.122;r.at=r.selected=n;r.hint=false;
-   Sky.game.note(g,'Arrived   /   '+guidance.name,'pin')
+   Sky.game.note(g,'도착   /   '+guidance.name,'pin')
  }
  function steer(edge,back,turn){
    // When reversing, traverse a curve facing the original way.
@@ -516,13 +516,13 @@ Sky.drive=(()=>{
       else{
          const center=x+w/2;
          for(let j=-1;j<=1;j++)line(c,[[center+j*7-1,mid-5],[center+j*7+2,mid-19]],active?ink:accent,3.5);
-         text(c,key==='S'?'Brake':'Gas',center,mid+13,16.2,ink,'bold','center',w-6)
+         text(c,key==='S'?'브레이크':'기름',center,mid+13,16.2,ink,'bold','center',w-6)
       }
    }else{
       rect(c,x+12,mid-16,34,32,8,lit?'#07173129':'#f4fcff1e',lit?'#0c243c5e':'#bacbd469',1);
       text(c,key,x+29,mid,19,ink,'number','center');
       if(direction)icon(c,direction>0?'left':'right',x+70,mid,24,ink);
-      else text(c,key==='S'?'Brake':'Gas',x+w*.694,mid,18.4,lit?ink:accent,'bold','center')
+      else text(c,key==='S'?'브레이크':'기름',x+w*.694,mid,18.4,lit?ink:accent,'bold','center')
    }
    L.hit(g,id,x,y,w,h+4,label)
  }
@@ -541,32 +541,32 @@ Sky.drive=(()=>{
    const {W,H,mobile}=l,a=g.trip.car,touch=mobile||g.touchDevice;
    const edge=mobile?13:25,top=mobile?94:103,width=mobile?147:167;
    cockpit(c,g,l);
-   L.button(c,g,'drive',W-width-edge,top,width,48,'Get out','lime','walk',19);
-   L.button(c,g,'travel',W-width-edge,top+57,width,48,'Travel map','navy','map',mobile?17.5:18.9);
-   L.button(c,g,'garage',W-width-edge,top+114,width,48,a.bus?'Other rides':touch?'Garage':'Garage   B','navy',a.bus?'rail':'car',18.4,false,a.bus?'Choose another ride (B)':'Open the garage (B)');
+   L.button(c,g,'drive',W-width-edge,top,width,48,'내리기','lime','walk',19);
+   L.button(c,g,'travel',W-width-edge,top+57,width,48,'여행 지도','navy','map',mobile?17.5:18.9);
+   L.button(c,g,'garage',W-width-edge,top+114,width,48,a.bus?'다른 탈것':touch?'차고':'차고   B','navy',a.bus?'rail':'car',18.4,false,a.bus?'다른 탈것 고르기 (B)':'차고 열기 (B)');
    const gap=mobile?8:12;
    const steerW=mobile?clamp((W-181)/4,61,82):touch?90:99;
    const pedalW=mobile?steerW:touch?95:122;
    const h=mobile?69:touch?80:59,y=H-h-(mobile?21:26),left=mobile?10:31;
-   control(c,g,l,'carLeft','A','Turn left at the next junction',left,y,steerW,h,1);
-   control(c,g,l,'carRight','D','Turn right at the next junction',left+steerW+gap,y,steerW,h,-1);
-   control(c,g,l,'carBrake','S','Brake and hold to reverse',W-left-pedalW*2-gap,y,pedalW,h);
-   control(c,g,l,'carGas','W','Accelerate',W-left-pedalW,y,pedalW,h);
+   control(c,g,l,'carLeft','A','다음 교차로에서 좌회전',left,y,steerW,h,1);
+   control(c,g,l,'carRight','D','다음 교차로에서 우회전',left+steerW+gap,y,steerW,h,-1);
+   control(c,g,l,'carBrake','S','브레이크를 잡고 있으면 후진',W-left-pedalW*2-gap,y,pedalW,h);
+   control(c,g,l,'carGas','W','가속',W-left-pedalW,y,pedalW,h);
    if(!mobile){
       const subY=y-19;
       rect(c,left-2,subY-13,steerW*2+gap+4,26,8,'#091627f7');
       rect(c,W-left-pedalW*2-gap-2,subY-13,pedalW*2+gap+4,26,8,'#091627f7');
-      text(c,'TURN AT NEXT JUNCTION',left+steerW+gap*.5,subY,13.3,P.paper,'number','center',steerW*2+gap,1.05);
-      const sub=touch?'HOLD BRAKE TO REVERSE':'SPACE  Park      SHIFT  Boost';
+      text(c,'다음 교차로에서 회전',left+steerW+gap*.5,subY,13.3,P.paper,'number','center',steerW*2+gap,1.05);
+      const sub=touch?'브레이크를 잡으면 후진':'SPACE  주차      SHIFT  가속';
       text(c,sub,W-left-pedalW-gap*.5,subY,touch?13.1:15.5,P.paper,'number','center',pedalW*2+gap,.5);
       const offset=Math.min(424,W*.229);
       if(!g.settings?.follow)text(c,a.name.toUpperCase(),W*.5-offset,H-53,16.5,'#95b7d0','number','center',110,2.6)
    }
    const reverse=a.speed<-.01;
    const distance=a.signal&&!a.guide&&approaching(a);
-   const hint=a.guide?'Auto drive   /   '+a.guide.name:a.signal?(distance?(a.signal>0?'Left':'Right')+' in '+distance+' m':'Turn queued'):
-      reverse?'Reverse · drag to look around':g.now-g.trip.first<6.5?
-      (touch?'Tap an arrow to queue a turn':'Hold W to drive   ·   Tap A or D to queue a turn'):'';
+   const hint=a.guide?'자동 운전   /   '+a.guide.name:a.signal?(distance?(a.signal>0?'왼쪽':'오른쪽')+' in '+distance+' m':'회전 예약됨'):
+      reverse?'후진 · 끌어서 둘러보기':g.now-g.trip.first<6.5?
+      (touch?'화살표를 눌러 회전을 예약하세요':'W를 눌러 주행   ·   A나 D를 눌러 회전 예약'):'';
    if(hint&&!g.shift?.job&&!Sky.letters?.driving(g)?.auto){
       const y=H-(g.settings?.follow?mobile?182:119:mobile?189:234),w=a.guide?316:a.signal?165:touch?288:420;
       rect(c,(W-w)*.5,y-21,w,42,21,'#06162ce3',a.signal||a.guide?P.lime:'#dfedf75c',1.25);

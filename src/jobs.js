@@ -4,24 +4,24 @@
 Sky.jobs=(()=>{
  const R=Sky.rules,{clamp}=Sky.world,C=Sky.cinema;
  const jobs=[
-   {name:'The last connection',mode:'bus',origin:17,host:4,time:54,pay:4,icon:'bus',tag:'PASSENGERS',
-      line:'Pick up the late shift at two stops. Open the doors at the wheel before the last cabin leaves.'},
-   {name:'The lost cut',mode:'boat',origin:19,host:13,time:35,pay:4,icon:'boat',tag:'SALVAGE',
-      line:'Five film cans fell off the ferry. Follow the orange smoke west to the floating cinema.'},
-   {name:'Air mail',mode:'plane',origin:22,host:8,time:37,pay:4,icon:'fly',tag:'FLIGHT',
-      line:'Carry the day’s post through five sky gates. Hold a steady line for a clean flight bonus.'},
-   {name:'A tale of two trips',mode:'scooter',origin:17,host:10,time:49,pay:5,icon:'radio',tag:'TEAMWORK',
-      line:'Three parcels. Two couriers. Hand one stop to Finch and meet at the last one. Any ride works.'},
-   {name:'The long way home',mode:'car',origin:16,host:12,time:61,pay:5,icon:'car',tag:'SHARED TAXI',
-      line:'Two neighbours, one taxi. Drop either rider first. A direct journey helps both catch their connections.'},
-   {name:'The location scout',mode:'bike',origin:30,host:11,time:80,pay:5,icon:'camera',tag:'FIELD WORK',
-      line:'Read the location clues. Visit three places and take a photo at each. Ask Finch if you need a hint.'}
+   {name:'마지막 연결',mode:'bus',origin:17,host:4,time:54,pay:4,icon:'bus',tag:'승객',
+      line:'두 정류장에서 막 근무조를 태우세요. 마지막 칸이 떠나기 전에 관람차에서 문을 여세요.'},
+   {name:'잃어버린 필름',mode:'boat',origin:19,host:13,time:35,pay:4,icon:'boat',tag:'인양',
+      line:'페리에서 필름 통 다섯 개가 떨어졌어요. 주황 연기를 따라 서쪽 수상 극장으로 가세요.'},
+   {name:'항공 우편',mode:'plane',origin:22,host:8,time:37,pay:4,icon:'fly',tag:'비행',
+      line:'오늘의 우편을 다섯 하늘 관문으로 나르세요. 흔들리지 않게 날면 깔끔한 비행 보너스를 받아요.'},
+   {name:'두 번의 여정',mode:'scooter',origin:17,host:10,time:49,pay:5,icon:'radio',tag:'협동',
+      line:'소포 셋, 배달부 둘. 한 정류장은 핀치에게 맡기고 마지막에서 만나세요. 어떤 탈것이든 좋아요.'},
+   {name:'집으로 가는 먼 길',mode:'car',origin:16,host:12,time:61,pay:5,icon:'car',tag:'함께 타는 택시',
+      line:'이웃 둘, 택시 하나. 누구를 먼저 내려도 좋아요. 곧장 가면 둘 다 환승을 잡아요.'},
+   {name:'장소 탐색',mode:'bike',origin:30,host:11,time:80,pay:5,icon:'camera',tag:'현장 작업',
+      line:'장소 단서를 읽고 세 곳을 찾아가 사진을 찍으세요. 힌트가 필요하면 핀치에게 물어보세요.'}
  ];
  const works=[
-    {name:'Overdrive',cost:4,icon:'bolt',line:'Fit a tuned motor to the scooter, boat and plane. Gain 12% speed.'},
-    {name:'Air express',cost:4,icon:'radio',line:'Fit a second motor to Finch. The courier flies 65% faster.'},
-    {name:'Festival lights',cost:5,icon:'moon',line:'String lanterns over both embankments and light the evening route.'},
-    {name:'City grant',cost:3,icon:'money',line:'Put $3M toward this card run. No time passes. Once per run.'}
+    {name:'오버드라이브',cost:4,icon:'bolt',line:'스쿠터와 배, 비행기에 튜닝 모터를 달아요. 속도가 12% 올라요.'},
+    {name:'항공 특급',cost:4,icon:'radio',line:'핀치에게 모터를 하나 더 달아요. 배달부가 65% 빨라져요.'},
+    {name:'축제의 불빛',cost:5,icon:'moon',line:'양쪽 둑에 등불을 걸고 저녁 노선을 밝혀요.'},
+    {name:'시 보조금',cost:3,icon:'money',line:'이 카드 판에 $3M을 넣어요. 시간은 흐르지 않아요. 판마다 한 번.'}
  ];
  const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
  const int=(v,m=999999)=>Number.isSafeInteger(v)&&v>=0&&v<=m?v:0;
@@ -70,12 +70,12 @@ Sky.jobs=(()=>{
     Sky.game.save(g);g.wire.change?.(g)
  }
  function canBuy(g,id){
-    const w=works[id];if(!w)return 'Unavailable';
+    const w=works[id];if(!w)return '사용 불가';
     if(id===3){
-       if(g.homeBoard||g.trip?.home||R.openCity(g.s)||g.s.phase!=='play')return 'Use on a card run';
-       if(g.s.history.some(t=>t[0]==='fund'))return 'Granted'
-    }else if(g.service.perks&(1<<id))return 'Installed';
-    return g.service.bank<w.cost?'Need '+(w.cost-g.service.bank)+' more':''
+       if(g.homeBoard||g.trip?.home||R.openCity(g.s)||g.s.phase!=='play')return '카드 판에 사용';
+       if(g.s.history.some(t=>t[0]==='fund'))return '승인됨'
+    }else if(g.service.perks&(1<<id))return '설치됨';
+    return g.service.bank<w.cost?'필요 '+(w.cost-g.service.bank)+' more':''
  }
  function buy(g,id){
     if(canBuy(g,id))return false;
@@ -98,14 +98,14 @@ Sky.jobs=(()=>{
  const gates=[[.71,10.9],[.76,3.61],[-4.9,-2.11],[-12.33,-6.67],[-19.31,-12.83]];
  function destinations(g,j){
     const spec=jobs[j.id],s=g.s;
-    if(j.id===1)return havens.map(([x,z],i)=>({x,z,y:-.047,range:i===5?1.78:.936,name:i===5?'Paradise Pier':'Film can '+(i+1),i}));
+    if(j.id===1)return havens.map(([x,z],i)=>({x,z,y:-.047,range:i===5?1.78:.936,name:i===5?'파라다이스 부두':'필름 통 '+(i+1),i}));
     if(j.id===2){
        Sky.helm.bake(s);
        return gates.map(([x,z],i)=>{
           let peak=2.68;
           for(let dx=-1.2;dx<=1.2;dx+=.4)for(let dz=-1.2;dz<=1.2;dz+=.4)peak=Math.max(peak,Sky.helm.floor(x+dx,z+dz));
           const [u,v]=i===0?[x,20]:gates[i-1],[b,d]=i===4?[x,z]:gates[i+1];
-          return {x,z,y:peak+1.34,yaw:Math.atan2(b-u,d-v),air:true,range:2.06,name:'Sky gate '+(i+1),i}
+          return {x,z,y:peak+1.34,yaw:Math.atan2(b-u,d-v),air:true,range:2.06,name:'하늘 관문 '+(i+1),i}
        })
     }
     const lots=j.id===3?[16,12,22]:j.order;
@@ -218,18 +218,18 @@ Sky.jobs=(()=>{
  }
  function action(g){
     const j=job(g);if(!j)return '';
-    if(!correct(g))return 'Get '+Sky.helm.byKind[jobs[j.id].mode].name;
+    if(!correct(g))return '가져오기 '+Sky.helm.byKind[jobs[j.id].mode].name;
     if(j.near){
-       if(j.id===0)return j.done===3?'Let them off':'Open doors';
-       if(j.id===3)return 'Deliver';
-       if(j.id===4)return 'Drop off';
-       if(j.id===5)return 'Take photo'
+       if(j.id===0)return j.done===3?'내려 주기':'문 열기';
+       if(j.id===3)return '배달';
+       if(j.id===4)return '내려 주기';
+       if(j.id===5)return '사진 찍기'
     }
-    if(!next(g))return 'Find Finch';
-    if(j.id===3&&!j.used)return 'Send Finch';
-    if(j.id===5&&!j.hint)return 'Ask Finch';
-    if(g.trip.car?.guide||g.trip.craft?.guide)return 'Take over';
-    return 'Auto route'
+    if(!next(g))return '핀치 찾기';
+    if(j.id===3&&!j.used)return '핀치 보내기';
+    if(j.id===5&&!j.hint)return '핀치에게 묻기';
+    if(g.trip.car?.guide||g.trip.craft?.guide)return '직접 맡기';
+    return '자동 경로'
  }
  function finalPay(g,j){
     const spec=jobs[j.id],s=g.service;
@@ -253,7 +253,7 @@ Sky.jobs=(()=>{
     if(g.overlay?.kind==='photo')g.overlay.jobDone=true;
     else if(g.trip?.car?.dwell)g.shift.arrival=true;
     else if(!g.overlay)Sky.radio.open(g,2,true);
-    else Sky.game.note(g,'Fare earned   /   '+pay+' tickets','ticket')
+    else Sky.game.note(g,'번 요금   /   '+pay+' tickets','ticket')
  }
  function sign(g,p,remote=false){
     const j=job(g),r=g.trip;
@@ -277,8 +277,8 @@ Sky.jobs=(()=>{
        // chain, not just this leg of it. Manual runs keep their own medal.
        r.craft.guide=guided&&q?{...q}:null
     }
-    const line=remote?'Finch delivered the parcel':j.id===0?j.onboard+' passengers aboard':
-       j.id===1?'Reel '+(p.i+1)+' recovered':j.id===2?'Gate '+(p.i+1)+' cleared':j.id===4?'One passenger left':j.id===5?'Location recorded':'Parcel delivered';
+    const line=remote?'핀치가 소포를 배달했어요':j.id===0?j.onboard+' passengers aboard':
+       j.id===1?'필름 '+(p.i+1)+' recovered':j.id===2?'관문 '+(p.i+1)+' cleared':j.id===4?'남은 승객 하나':j.id===5?'장소 기록 완료':'소포 배달 완료';
     if(!g.overlay)Sky.game.note(g,line,remote?'radio':'check');
     if(j.id!==0&&j.id!==4)Sky.game.cue(g,remote?'ack':j.id===2?'gate':j.id===1?'reel':'bell');record(g,j);return true
  }
@@ -327,7 +327,7 @@ Sky.jobs=(()=>{
     if(j.id===3&&!j.used)return send(g);
     if(j.id===5&&!j.hint){
        j.hint=true;j.clean=false;j.assists=Math.min(32,j.assists+1);
-       record(g,j);Sky.game.note(g,'Finch   /   '+p.name,'radio');return true
+       record(g,j);Sky.game.note(g,'핀치   /   '+p.name,'radio');return true
     }
     if(r.car?.guide||r.craft?.guide){
        if(r.car)r.car.guide=null;if(r.craft)r.craft.guide=null;Sky.game.cue(g,'gear');return true

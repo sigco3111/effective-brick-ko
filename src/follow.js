@@ -26,7 +26,7 @@ Sky.follow=(()=>{
     Sky.options.refresh(g);
     if(r.guide){r.guide=false;Sky.roam.clear(g)}
     r.first=g.now;r.hint=true;
-    if(!g.settings.follow||!enabled(g))Sky.game.note(g,g.settings.follow?'Follow on foot and in cars':'First person','camera');
+    if(!g.settings.follow||!enabled(g))Sky.game.note(g,g.settings.follow?'도보와 차에서 따라가기':'1인칭','camera');
     Sky.game.cue(g,'gear');return true
  }
  // A tap or slow stick gives precise footsteps. Sustained movement deploys
@@ -125,7 +125,7 @@ Sky.follow=(()=>{
     const o=c.avatar;if(!o)return false;
     const e=c.eye,a=o.x-e[0],b=o.y+o.scale*1.21-e[1],d=o.z-e[2],p=(a*dir[0]+b*dir[1]+d*dir[2])/Sky.mesh.dot(dir,dir);
     if(p<0||(a-p*dir[0])**2+(b-p*dir[1])**2+(d-p*dir[2])**2>(.862*o.scale)**2)return false;
-    return {title:'Wave as Scout',run:()=>wave(g)}
+    return {title:'스카우트로 손 흔들기',run:()=>wave(g)}
  }
  return {enabled,speed,step,switchView,toggleBike,frame,wave,target}
 })();

@@ -25,7 +25,7 @@ function run(file,args=[],cfg={}){
       console.error('FAILED',file,p.error||'',p.stdout,p.stderr);
       failures.push(file)
    }else{
-      console.log('PASS',file,Math.round((Date.now()-mark)/100)/10+'s');
+      console.log('패스',file,Math.round((Date.now()-mark)/100)/10+'s');
       if(flags.includes('--detail'))process.stdout.write(p.stdout)
    }
 }

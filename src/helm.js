@@ -7,12 +7,12 @@ Sky.helm=(()=>{
  const ease=t=>{const u=clamp(t);return u*u*(3-2*u)};
  const turn=a=>Math.atan2(sin(a),cos(a)),soft=(n,v,k,dt)=>v+(n-v)*Math.exp(-dt*k);
  const fleet=[
-    {kind:'scooter',name:'Roman Spring',label:'Scooter',color:0x35c3ae,icon:'bike',speed:2.35,boost:3.33,blurb:'Lean round corners. Follow the pavement or cut through a square.'},
-    {kind:'boat',name:'Amity Belle',label:'Motorboat',color:0x0c879a,icon:'boat',speed:3.64,boost:5.73,blurb:'Take the helm on the strait. Skim under four bridges and pull up at the piers.'},
-    {kind:'plane',name:'Crimson Tern',label:'Floatplane',color:0xe64232,icon:'fly',speed:5.73,boost:9.04,blurb:'Tilt the rotors, skim the rooftops or set a course across the bay.'},
-    {kind:'bus',name:'Line 88',label:'City bus',color:0x13a291,icon:'rail',speed:2.37,boost:3.36,blurb:'Choose your own turns or pick a stop on the map. You stay aboard between stops.'},
-    {kind:'car',name:'Checkmate',label:'Taxi',color:0xffb32c,icon:'car',speed:3.25,boost:4.56,blurb:'Take the wheel of a city cab. Pick a destination on the map for automatic driving.'},
-    {kind:'bike',name:'Moon Basket',label:'Bicycle',color:0x17a798,icon:'bike',speed:2.84,boost:2.84,blurb:'Change direction in an instant. Ride the quayside or cross the gardens.'}
+    {kind:'scooter',name:'로만 스프링',label:'스쿠터',color:0x35c3ae,icon:'bike',speed:2.35,boost:3.33,blurb:'코너에서 기울이세요. 보도를 따라가거나 광장을 가로질러도 돼요.'},
+    {kind:'boat',name:'어마이티 벨',label:'모터보트',color:0x0c879a,icon:'boat',speed:3.64,boost:5.73,blurb:'해협에서 키를 잡으세요. 다리 네 개를 스치듯 지나 부두에 대세요.'},
+    {kind:'plane',name:'크림슨 턴',label:'수상비행기',color:0xe64232,icon:'fly',speed:5.73,boost:9.04,blurb:'로터를 기울여 지붕을 스치거나 만을 가로질러 항로를 잡으세요.'},
+    {kind:'bus',name:'88번 노선',label:'시내 버스',color:0x13a291,icon:'rail',speed:2.37,boost:3.36,blurb:'직접 방향을 잡거나 지도에서 정류장을 고르세요. 정류장 사이에서는 계속 타고 있어요.'},
+    {kind:'car',name:'체크메이트',label:'택시',color:0xffb32c,icon:'car',speed:3.25,boost:4.56,blurb:'시내 택시의 핸들을 잡으세요. 지도에서 목적지를 고르면 자동으로 달려요.'},
+    {kind:'bike',name:'문 바스켓',label:'자전거',color:0x17a798,icon:'bike',speed:2.84,boost:2.84,blurb:'순식간에 방향을 바꾸세요. 부둣가를 달리거나 정원을 가로질러요.'}
  ];
  const byKind=Object.fromEntries(fleet.map(v=>[v.kind,v]));
  const current=g=>g.trip?.craft?.kind||(g.trip?.car?.bus?'bus':g.trip?.car?'car':g.trip?.ride?'train':g.settings?.bike&&Sky.follow.enabled(g)?'bike':'walk');
@@ -123,7 +123,7 @@ Sky.helm=(()=>{
     }
     if(kind==='bus'||kind==='car'){
        const color=spec.color;
-       Sky.drive.enter(g,{x:r.x,z:r.z,yaw:r.yaw,color,kit:{model:'Sprint',trim:kind==='car'?2:0}});
+       Sky.drive.enter(g,{x:r.x,z:r.z,yaw:r.yaw,color,kit:{model:'스프린트',trim:kind==='car'?2:0}});
        if(kind==='bus'){r.car.name=spec.name;r.car.bus=true;r.car.door=1;r.car.passengers=0}
        else r.car.name=spec.name;
        if(g.shift?.job)r.car.passengers=g.shift.job.onboard;
@@ -158,9 +158,9 @@ Sky.helm=(()=>{
        let x=clamp(p.x,-33,33);
        if(aperture(x)<.6)x+=1.99;
        const z=safeBank(s,x,p.z>10?11.56:8.44);
-       return {x,z,name:n===30?'Meridian Bridge':(p.z>10?'South':'North')+' pier · '+(R.spots[n%5+(p.z>10?20:15)]?.name||'')}
+       return {x,z,name:n===30?'메리디안 다리':(p.z>10?'남쪽':'북쪽')+' pier · '+(R.spots[n%5+(p.z>10?20:15)]?.name||'')}
     }
-    if(n===30)return {x:5.31,z:10,name:'Meridian Bridge'};
+    if(n===30)return {x:5.31,z:10,name:'메리디안 다리'};
     const pt=F.spawn(s,n);
     return {x:pt.x,z:pt.z,name:Sky.roam.mapName(s,n)}
  }
@@ -203,7 +203,7 @@ Sky.helm=(()=>{
        target=Math.min(cap,length*2.44)*clamp((cos(angle)-.118)/.882);
        if(length<.41){
           a.guide=null;steer=target=0;a.speed=a.u=a.v=0;
-          Sky.game.note(g,'Arrived   /   '+q.name,'pin');Sky.game.cue(g,'bell')
+          Sky.game.note(g,'도착   /   '+q.name,'pin');Sky.game.cue(g,'bell')
        }
     }
     const reverse=a.speed<-.263&&!a.guide&&drive<=0;
@@ -426,7 +426,7 @@ Sky.helm=(()=>{
  function message(g){
     const r=g.trip,a=r.craft;
     const where=Sky.roam.mapName(g.s,Sky.roam.locate(r));
-    return (a.ferry?'Night ferry':byKind[a.kind].name)+', '+byKind[a.kind].label+' near '+where+'. '+(a.guide?'Course set for '+a.guide.name+'. ':'')+'L for rides and radio. Enter to get off.'
+    return (a.ferry?'밤 페리':byKind[a.kind].name)+', '+byKind[a.kind].label+' near '+where+'. '+(a.guide?'항로 설정: '+a.guide.name+'. ':'')+'L은 탈것과 라디오, Enter는 내리기예요.'
  }
  function click(g,id){
     const r=g.trip,a=r?.craft;

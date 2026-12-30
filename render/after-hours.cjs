@@ -49,8 +49,8 @@ async function session(print=false){
     if(i===1||i===4){
        key('z');step(.095);assert.equal(T.driving(g).ferry.parcel,id);
        for(let j=0;j<900&&!T.driving(g)?.near;j++)step(1/30);
-       assert.equal(T.driving(g)?.action,'Deliver');key('z')
-    }else key('Enter');
+       assert.equal(T.driving(g)?.action,'배달');key('z')
+    }else key('들어가기');
     step(.48);assert.equal(T.near(g),i);assert.equal(B.parcel(g.post,i),id);
     key('r');step();again()
  }

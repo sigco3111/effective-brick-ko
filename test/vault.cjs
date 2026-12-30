@@ -38,7 +38,7 @@ for(let i=0;i<48;i++){
    assert.equal(V.read(JSON.stringify(a)),null);
    a.state.charter=null;a.state.charterOn=false;a.state.run.history=[['build',16]];
    assert.equal(V.read(JSON.stringify(a)),null);
-   for(const t of [null,{},-1,raw.slice(1),raw.slice(0,-1),raw.replace('Effective Brick','wire'),raw+'x']){
+   for(const t of [null,{},-1,raw.slice(1),raw.slice(0,-1),raw.replace('이펙티브 브릭','wire'),raw+'x']){
       assert.equal(V.read(t),null);trials++
    }
 }

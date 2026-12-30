@@ -38,7 +38,7 @@ Sky.mailbox=(()=>{
     inkbox(c,-w*.47,-h*.41,w*.98,h*.945,'#31163370');
     X.image(c,sheet,-w/2,-h/2,w,h);
     icon(c,k<0?B.stories[i].icon:B.choice(k).icon,0,-w*.078,w*.63,cream);
-    text(c,k<0?'BAY  '+num(i):'MB  '+num(k),0,w*.357,w*.205,cream,'number','center',w*.69);
+    text(c,k<0?'베이  '+num(i):'MB  '+num(k),0,w*.357,w*.205,cream,'number','center',w*.69);
     c.restore()
  }
  function cancel(c,x,y,w){
@@ -49,7 +49,7 @@ Sky.mailbox=(()=>{
        c.bezierCurveTo(36,-5+6*i,42,-18+6*i,61,-11+6*i);c.stroke()
     }
     I.disk(c,0,0,25,null,col,2.2);I.disk(c,0,0,21,null,col,1);
-    text(c,'BAY',0,-6,11,col,'number','center',31,1);
+    text(c,'베이',0,-6,11,col,'number','center',31,1);
     text(c,'88',0,7,13,col,'number','center',26);
     c.restore()
  }
@@ -68,8 +68,8 @@ Sky.mailbox=(()=>{
     P.draw(c,fx,fy+H*.105,Math.min(H*1.14,w*.79),B.host(i),reply?'heart':'wave',g.still?1:reply?t*1.74:t%2.61<.231?0:1,0,true);
     c.restore();
     if(!short){
-       const place=reply?R.spots[Sky.quay.piers[i].n].name+'  /  '+B.person(i)+'’s pier':
-          ['Club 88','Mill House','Glasshouse','Sun Chamber','Tideglass Abbey','Bayfront Wheel'][i];
+       const place=reply?R.spots[Sky.quay.piers[i].n].name+'  /  '+B.person(i)+'의 부두':
+          ['클럽 88','방앗간 집','유리온실','태양의 방','타이드글래스 수도원','베이프런트 관람차'][i];
        text(c,place,x+w/2,h/2-25,23,indigo,'italic','center',w-23);
        c.save();c.translate(w*.08,y+2);c.rotate(.17);inkbox(c,-38,-9,76,18,'#ead290be');
        inkbox(c,-36,-7,72,2,'#fff7ce94');c.restore()
@@ -93,7 +93,7 @@ Sky.mailbox=(()=>{
        if(!reply){stamp(c,x+w-55,y+55,56,i,-1,.14);cancel(c,x+w-110,y+62,72)}
     }
     const span=!m&&!reply?tw-128:tw;
-    text(c,(reply?'REPLY FROM ':'FROM ')+v.lead.toUpperCase()+(reply&&a.fresh?'    +2 TICKETS':''),tx,ty,m?14:16,reply?coral:marine,'number','left',span,.97);
+    text(c,(reply?'답장 보낸 사람 ':'보낸 사람 ')+v.lead.toUpperCase()+(reply&&a.fresh?'    표 +2':''),tx,ty,m?14:16,reply?coral:marine,'number','left',span,.97);
     text(c,reply?B.choice(k).place:v.title,tx,ty+(m?29:37),m?26:32,ink,'italic','left',span);
     const start=ty+(m?60:83),n=m?4:5,step=m?23.7:25.25;
     for(let j=0;j<n;j++)inkbox(c,tx,start+step*j+step*.51,tw,1.25,'#a0654650');
@@ -103,9 +103,9 @@ Sky.mailbox=(()=>{
     const a=g.overlay,id='letters.go.'+k,i=B.owner(k),b=B.choice(k),pin=g.post.active===k;
     const seen=g.post.marks[k],spot=T.existing(g,k),built=spot>=0,can=T.enabled(g);
     const pressed=can&&g.held===id,active=can&&(hot(g,id)||hi),theme=!can?'off':active?'yellow':'navy';
-    const title=built?'Visit '+T.targets[i]:b.title;
+    const title=built?'방문 '+T.targets[i]:b.title;
     const task=built?R.spots[spot].name+'   /   '+b.inside+' inside.':b.task;
-    const extra=(pin?'Pinned. ':'')+(seen?'Already in album. ':'');
+    const extra=(pin?'고정됨. ':'')+(seen?'이미 앨범에 있어요. ':'');
     const fg=Z.button(c,x,y,w,h,theme,5,2.42,pressed);
     hit(g,id,x,y,w,h,(k%2+1)+'. '+title+'. '+extra+task,!can);
     if(pressed)y+=3;
@@ -126,20 +126,20 @@ Sky.mailbox=(()=>{
     const pad=m?13:20,left=m?414:361,bw=m?w-pad*2:(w-pad*2-11)/2;
     const ok=T.enabled(g);
     const both=p.marks[k0]&&p.marks[k0+1];
-    const hint=!ok?'Start a city to answer this letter':active?'Pinned    /    '+(p.active&1?'Tap to retry':T.hint(g,p.active)):
-       both?'Try either route again':picked>=0?'Try the other route for a second stamp':'Pick a route to change the waterfront';
+    const hint=!ok?'도시를 시작하면 이 편지에 답할 수 있어요':active?'고정됨    /    '+(p.active&1?'눌러서 다시 시도':T.hint(g,p.active)):
+       both?'어느 경로든 다시 시도해 보세요':picked>=0?'다른 경로로 하면 스탬프를 하나 더 받아요':'경로를 골라 해안을 바꿔 보세요';
     letter(c,hint,w/2,left+(m?17:18),m?17:19,buff,'bold','center',w-35,1.9);
     const hover=g.hover?.startsWith('letters.go.')||g.focus?.startsWith('letters.go.');
     for(let n=0;n<2;n++)choice(c,g,m,k0+n,pad+(m?0:n*(bw+11)),left+(m?37+n*102:40),bw,m?95:116,!hover&&a.pick===n);
     const y=h-(m?61:66);
     if(picked>=0||active){
        const x=pad,both=active&&picked>=0,buttonW=both?(w-2*pad-9)/2:w-pad*2;
-       if(active)button(c,g,'letters.cancel',x,y,buttonW,46,'Unpin letter','navy','pin',18);
-       if(picked>=0)button(c,g,'letters.stamp.'+picked,both?x+buttonW+9:x,y,buttonW,46,'Read reply','navy','letter',18)
+       if(active)button(c,g,'letters.cancel',x,y,buttonW,46,'편지 고정 해제','navy','pin',18);
+       if(picked>=0)button(c,g,'letters.stamp.'+picked,both?x+buttonW+9:x,y,buttonW,46,'답장 읽기','navy','letter',18)
     }else{
        Z.inset(c,pad,y,w-2*pad,46,'base');
        icon(c,'ticket',pad+30,y+21,27);
-       text(c,'2 tickets and a favor on your first reply',w/2+15,y+22,m?16:19,'#ffd579','bold','center',w-2*pad-72)
+       text(c,'첫 답장에 표 2장과 호의 하나',w/2+15,y+22,m?16:19,'#ffd579','bold','center',w-2*pad-72)
     }
  }
  function receipt(c,g,m,w,h){
@@ -148,22 +148,22 @@ Sky.mailbox=(()=>{
     const top=m?415:364,bw=(w-2*pad-9)/2;
     const ok=T.enabled(g),s=g.s,can=T.canFavor(g,k);
     const where=Sky.quay.piers[i].n,site=R.spots[where].name;
-    const visit=pick!==k?'Restore & visit':B.count(p)===6?'Visit Lantern Night':'Visit '+site+' pier';
+    const visit=pick!==k?'복구하고 방문':B.count(p)===6?'등불의 밤 방문':'방문 '+site+' pier';
     const id=B.parcel(p,i);
-    const info=pick!==k?'Restoring swaps the landmark on '+site+' pier.':id>=0?
-       B.person(i)+' kept '+B.giftLabel(id)+' on the pier.':B.count(p)===6?'All six piers are lit. Take the night ferry!':
-       B.count(p)>=2?'Send a gift by night ferry with Night Post.':'A second pier opens Night Post.';
+    const info=pick!==k?'복구하면 명소가 바뀌어요: '+site+' pier.':id>=0?
+       B.person(i)+' kept '+B.giftLabel(id)+' 부두에 있어요.':B.count(p)===6?'부두 여섯 곳이 다 밝혀졌어요. 밤 페리를 타 보세요!':
+       B.count(p)>=2?'밤의 우편으로 밤 페리 편에 선물을 보내세요.':'부두가 둘이 되면 밤의 우편이 열려요.';
     text(c,info,w/2,top+16,m?16.3:18.25,buff,'bold','center',w-2*pad-5);
     const here=s.opening?.k===k,ready=!here&&p.invite===k&&ok;
     const prior=p.marks[k]?.shop,spot=here?R.spots[s.opening.n].name:'';
-    const title=here?'Meet '+B.person(i)+' at '+spot:ready?'Invited '+B.person(i):can&&s.deck[0]===v.card?'Invite '+B.person(i):'Ask for '+R.cards[v.card].name;
-    const message=here?'Opening day! '+B.person(i)+' brought the '+B.carts[k][0]+'.':
-       ready?'Build '+R.cards[v.card].name+'. '+B.person(i)+' will bring the '+B.carts[k][0]+'.':
-       !R.discovery(s)||R.openCity(s)||!ok?'Use a favor in your next Discovery game.':
-       s.history.some(q=>q[0]==='favor')?'Favor used. A new city gets another.':
-       s.deck[0]===v.card?'Use a favor to bring '+B.person(i)+' to your '+R.cards[v.card].name+'.':
-       prior&&p.tours>prior.city?'Remember '+R.spots[prior.n].name+'? Ask me to bring the '+B.carts[k][0]+' back.':
-       'One favor per run. Build it and '+B.person(i)+' visits.';
+    const title=here?'만나기 '+B.person(i)+' at '+spot:ready?'초대함 '+B.person(i):can&&s.deck[0]===v.card?'초대 '+B.person(i):'부탁: '+R.cards[v.card].name;
+    const message=here?'개장일! '+B.person(i)+' brought the '+B.carts[k][0]+'.':
+       ready?'건설 '+R.cards[v.card].name+'. '+B.person(i)+' 가져올 거예요: '+B.carts[k][0]+'.':
+       !R.discovery(s)||R.openCity(s)||!ok?'다음 탐험 게임에서 호의를 쓰세요.':
+       s.history.some(q=>q[0]==='favor')?'호의를 썼어요. 새 도시에서는 다시 받아요.':
+       s.deck[0]===v.card?'호의를 써서 가져오기: '+B.person(i)+' to your '+R.cards[v.card].name+'.':
+       prior&&p.tours>prior.city?'기억 '+R.spots[prior.n].name+'? 가져오라고 해 주세요: '+B.carts[k][0]+' back.':
+       '판마다 호의 하나. 짓고 나면 '+B.person(i)+' visits.';
     if(m){
        button(c,g,'letters.visit',pad,top+37,w-2*pad,56,visit,'lime','pin',22,!ok,visit+'. '+v.place);
        button(c,g,'letters.favor',pad,top+98,w-2*pad,51,title,here?'yellow':'blue',here?'waveDot':'card',19,!(can||here&&ok),title+'. '+message)
@@ -175,23 +175,23 @@ Sky.mailbox=(()=>{
     text(c,message,w/2,y,m?15.9:18,'#c7eafa','bold','center',w-2*pad-4);
     Z.rule(c,pad,y+17,w-pad*2);
     const line=h-(m?71:72),cw=next>=0&&alt?(w-2*pad-16)/3:bw;
-    button(c,g,'letters.rewrite',pad,line,cw,52,alt?'Replay':'Other route','navy','swap',m?17.5:19);
-    if(alt)button(c,g,'letters.stamp.'+other,pad+cw+8,line,cw,52,'Flip reply','navy','book',m?17.5:19);
-    if(next>=0)button(c,g,'letters.letter.'+next,w-pad-cw,line,cw,52,'Read '+B.person(next),'light','letter',m?18:20,false,'New letter from '+B.person(next));
-    else if(!alt)button(c,g,'letters.list.alt',pad+bw+9,line,bw,52,'All letters','navy','letter',m?18:20)
+    button(c,g,'letters.rewrite',pad,line,cw,52,alt?'다시 하기':'다른 경로','navy','swap',m?17.5:19);
+    if(alt)button(c,g,'letters.stamp.'+other,pad+cw+8,line,cw,52,'답장 넘기기','navy','book',m?17.5:19);
+    if(next>=0)button(c,g,'letters.letter.'+next,w-pad-cw,line,cw,52,'읽기 '+B.person(next),'light','letter',m?18:20,false,'새 편지, 보낸 사람: '+B.person(next));
+    else if(!alt)button(c,g,'letters.list.alt',pad+bw+9,line,bw,52,'모든 편지','navy','letter',m?18:20)
  }
  function list(c,g,m,w,h){
     const a=g.overlay,p=g.post,done=B.count(p),pad=m?13:20;
     const bw=m?w-pad*2:(w-pad*2-12)/2,bh=m?85:116,top=m?100:118;
     const highlight=g.focus?.startsWith('letters.read.')||g.hover?.startsWith('letters.read.');
-    text(c,done===6?'Lantern Night is on at every pier!':'Bring six neighbors to the pier for Lantern Night.',w/2,m?79:88,m?16.4:20,buff,'bold','center',w-30);
+    text(c,done===6?'부두마다 등불의 밤이 열렸어요!':'이웃 여섯을 부두로 데려와 등불의 밤을 열어 보세요.',w/2,m?79:88,m?16.4:20,buff,'bold','center',w-30);
     for(let i=0;i<6;i++){
        const v=B.stories[i],k=B.latest(p,i),open=B.unlocked(p,i),id='letters.read.'+i;
        const x=pad+(m?0:i%2*(bw+12)),y=top+(m?i*(bh+5):Math.floor(i/2)*(bh+11));
        const pin=i===B.owner(p.active),fresh=i===B.owner(p.unread),newMail=B.pending(p)===i,ready=k>=0;
        const active=open&&(!highlight&&a.pick===i||hot(g,id)),press=g.held===id;
        const visit=g.s.opening?.k===k&&k>=0&&T.waiting(g)===k;
-       const title=visit?'Meet at '+R.spots[g.s.opening.n].name:!open?'Help '+B.person(i-1)+' first':pin?'Pinned   /   '+B.choice(p.active).title:fresh?'New reply!':newMail?'New letter!':ready?B.choice(k).place:v.title;
+       const title=visit?'만날 곳 '+R.spots[g.s.opening.n].name:!open?'도움말 '+B.person(i-1)+' first':pin?'고정됨   /   '+B.choice(p.active).title:fresh?'새 답장!':newMail?'새 편지!':ready?B.choice(k).place:v.title;
        const label=v.lead+'. '+title;
        const fg=Z.button(c,x,y,bw,bh,!open?'black':active?'yellow':'paper',4,2.2,press);
        hit(g,id,x,y,bw,bh,label,!open);
@@ -211,8 +211,8 @@ Sky.mailbox=(()=>{
     const y=h-(m?68:76);
     Z.inset(c,pad,y,w-2*pad,m?51:56,'base');
     icon(c,'star',pad+29,y+25,26);
-    text(c,p.order.length+' / 12 stamps',pad+51,y+(m?25:27),m?16.8:20,buff,'bold','left',m?154:225);
-    text(c,done+' / 6 landmarks',w-pad-21,y+(m?25:27),m?16.8:20,mint,'bold','right',m?185:245)
+    text(c,p.order.length+' / 스탬프 12',pad+51,y+(m?25:27),m?16.8:20,buff,'bold','left',m?154:225);
+    text(c,done+' / 명소 6',w-pad-21,y+(m?25:27),m?16.8:20,mint,'bold','right',m?185:245)
  }
  // Photograph the actual object on a little piece of blue card. A stamp
  // stays crisp at phone sizes and never needs another scene render.
@@ -240,7 +240,7 @@ Sky.mailbox=(()=>{
     paper(c,pad,y,wide,m?317:246);
     packagePhoto(c,pad+(m?17:25),y+(m?42:38),m?145:207,m?125:165,id);
     const x=m?193:284,ty=y+(m?51:60),span=m?212:272;
-    text(c,'FROM '+B.person(from).toUpperCase(),x,ty,m?14.5:16,coral,'number','left',span,.88);
+    text(c,'보낸 사람 '+B.person(from).toUpperCase(),x,ty,m?14.5:16,coral,'number','left',span,.88);
     text(c,name[0].toUpperCase()+name.slice(1),x,ty+(m?34:41),m?25:32,ink,'italic','left',span);
     const base=ty+(m?71:88);
     for(let j=0;j<2;j++)inkbox(c,x,base+12+j*(m?23:25),span,1.2,'#a0654650');
@@ -254,33 +254,33 @@ Sky.mailbox=(()=>{
     stamp(c,m?367:795,y+(m?244:67),m?65:71,from,a.k,.126);
     cancel(c,m?315:735,y+(m?259:83),m?79:95);
     const bar=m?413:345,top=m?441:369,gap=m?6:9,bw=(wide-4*gap)/5,bh=m?105:100;
-    text(c,'Choose a pier',pad+5,bar,m?19:21,cream,'bold');
-    text(c,B.count(p)<6?'Replies open more piers':'All piers open',w-pad-5,bar,m?15.8:17.3,'#b6defa','bold','right',wide-176);
+    text(c,'부두 고르기',pad+5,bar,m?19:21,cream,'bold');
+    text(c,B.count(p)<6?'답장을 하면 부두가 더 열려요':'모든 부두 열림',w-pad-5,bar,m?15.8:17.3,'#b6defa','bold','right',wide-176);
     for(let i=0,j=0;i<6;i++){
        if(i===from)continue;
        const key='letters.to.'+i,person=B.person(i),open=B.latest(p,i)>=0,selected=i===to;
        const x=pad+j++*(bw+gap),cx=x+bw*.5,pressed=g.held===key&&open,cy=top+(m?38:36)+(pressed?2:0);
        const fg=Z.button(c,x,top,bw,bh,!open?'black':selected?'yellow':hot(g,key)?'mint':'paper',4,2.1,pressed);
-       hit(g,key,x,top,bw,bh,open?'Send to '+person+(selected?', selected':''):'Earn a reply from '+person,!open);
+       hit(g,key,x,top,bw,bh,open?'보낼 곳 '+person+(selected?', 선택됨':''):'답장을 받을 상대: '+person,!open);
        c.save();if(!open)c.globalAlpha=.46;
        P.head(c,cx,cy,56,B.host(i),selected);c.restore();
        text(c,person,cx,cy+40,m?16.3:20,open?ink:'#bcc8e4','bold','center',bw-8);
        if(!open||selected)icon(c,open?'check':'lock',x+bw-(m?13:21),top+(m?16:22),m?20:25,fg);
        if(open&&!m)Z.keycap(c,x+20,top+15,String(i+1),selected,25)
     }
-    const line=same?target+' already has this one.':prior>=0?'Replaces the '+B.gifts[prior][0]+' on '+target+'’s pier.':
-       target+' will keep it here, even in a new city.';
+    const line=same?target+' 이미 이걸 갖고 있어요.':prior>=0?'대체하는 것 '+B.gifts[prior][0]+' on '+target+'의 부두.':
+       target+' 새 도시에서도 여기 남겨 둘게요.';
     text(c,line,w/2,m?578:495,m?17:19,prior>=0&&!same?buff:mint,'bold','center',wide-8);
-    if(m)text(c,'Go straight there or take the night ferry.',w/2,605,16.3,'#bddffa','regular','center',wide-9);
-    const action=same?'Visit gift':'Deliver now',ww=(wide-9)/2,by=h-(m?86:79);
-    button(c,g,'letters.send',pad,by,ww,59,action,'lime',same?'pin':'letter',m?19.6:22,false,action+' to '+target,m?'':'Enter');
-    button(c,g,'letters.carry',pad+ww+9,by,ww,59,'Ride along','blue','boat',m?19.6:22,false,'Take the ferry to '+target,m?'':'Z')
+    if(m)text(c,'바로 가거나 밤 페리를 타세요.',w/2,605,16.3,'#bddffa','regular','center',wide-9);
+    const action=same?'선물 방문':'지금 배달',ww=(wide-9)/2,by=h-(m?86:79);
+    button(c,g,'letters.send',pad,by,ww,59,action,'lime',same?'pin':'letter',m?19.6:22,false,action+' to '+target,m?'':'들어가기');
+    button(c,g,'letters.carry',pad+ww+9,by,ww,59,'함께 타기','blue','boat',m?19.6:22,false,'페리 타고 이동: '+target,m?'':'Z')
  }
  function draw(c,g,l){
     const a=g.overlay,m=l.mobile,w=m?438:876,h=m?719:601;
     const scale=Math.min((l.W-(m?14:61))/w,(l.H-(m?20:81))/h,m?1.56:1.33);
     const x=(l.W-w*scale)/2,y=(l.H-h*scale)/2;
-    g.hits=[];hit(g,'dismiss',0,0,l.W,l.H,'Return');
+    g.hits=[];hit(g,'dismiss',0,0,l.W,l.H,'돌아가기');
     c.save();
     inkbox(c,0,0,l.W,l.H,'#0b133292');
     c.translate(x,y);c.scale(scale,scale);
@@ -289,27 +289,27 @@ Sky.mailbox=(()=>{
     const all=a.screen==='list',reply=a.screen==='reply',cards=a.screen==='cards',post=a.screen==='post',cy=m?34:38;
     if(all){
        icon(c,'letter',m?40:47,cy,m?39:44);
-       letter(c,'Letters',m?68:84,cy,m?25:32,cream);
-       if(g.post.order.length)button(c,g,'letters.cards',w-(m?242:295),cy-22,m?167:198,44,'Postcards','blue','book',m?17.6:20,false,'See all postcards (P)');
-       else text(c,'MERIDIAN BAY',w-(m?74:93),cy,m?13.8:17,'#bde9ff','number','right',m?153:280,1.3)
+       letter(c,'편지',m?68:84,cy,m?25:32,cream);
+       if(g.post.order.length)button(c,g,'letters.cards',w-(m?242:295),cy-22,m?167:198,44,'엽서','blue','book',m?17.6:20,false,'모든 엽서 보기 (P)');
+       else text(c,'메리디안 베이',w-(m?74:93),cy,m?13.8:17,'#bde9ff','number','right',m?153:280,1.3)
     }else if(post){
-       button(c,g,'letters.reply',m?12:20,cy-22,m?118:155,44,'Reply','navy','left',m?17.8:20,false,'Back to reply');
+       button(c,g,'letters.reply',m?12:20,cy-22,m?118:155,44,'답장','navy','left',m?17.8:20,false,'답장으로 돌아가기');
        icon(c,'boat',m?163:214,cy,m?35:44);
-       letter(c,'Night Post',m?190:250,cy,m?23:30,cream,'italic','left',m?169:301);
-       if(!m)text(c,'MERIDIAN BAY   /   POST',w-99,cy,15.8,'#c5ecff','number','right',279,1.35)
+       letter(c,'밤의 우편',m?190:250,cy,m?23:30,cream,'italic','left',m?169:301);
+       if(!m)text(c,'메리디안 베이   /   우편',w-99,cy,15.8,'#c5ecff','number','right',279,1.35)
     }else if(cards){
-       button(c,g,'letters.list',m?12:20,cy-22,m?128:155,44,'Letters','navy','left',m?17.8:20,false,'All letters');
-       letter(c,'Postcards',m?162:208,cy,m?24.4:30,cream,'italic','left',m?189:335);
-       if(!m)text(c,'MERIDIAN BAY   /   POST',w-99,cy,15.8,'#c5ecff','number','right',279,1.35)
+       button(c,g,'letters.list',m?12:20,cy-22,m?128:155,44,'편지','navy','left',m?17.8:20,false,'모든 편지');
+       letter(c,'엽서',m?162:208,cy,m?24.4:30,cream,'italic','left',m?189:335);
+       if(!m)text(c,'메리디안 베이   /   우편',w-99,cy,15.8,'#c5ecff','number','right',279,1.35)
     }else{
-       button(c,g,'letters.list',m?12:20,cy-22,m?128:155,44,'Letters','navy','left',m?17.8:20,false,'All letters');
+       button(c,g,'letters.list',m?12:20,cy-22,m?128:155,44,'편지','navy','left',m?17.8:20,false,'모든 편지');
        const send=reply&&T.canPost(g,a.i,a.k);
        if(!send||!m)icon(c,reply?'star':'letter',m?170:209,cy,m?30:38);
-       letter(c,reply?'Reply  '+num(a.k):'Letter  '+num(a.i),m?send?151:195:244,cy,m?send?17.8:21.5:26,cream,'italic','left',m?send?81:159:271);
-       if(send)button(c,g,'letters.post',w-(m?199:302),cy-22,m?131:214,44,'Night Post','light',m?'':'boat',m?17.1:20,false,'Send a gift by Night Post (H)',m?'':'H');
-       else if(!m)text(c,'MERIDIAN BAY   /   POST',w-99,cy,15.8,'#c5ecff','number','right',279,1.35)
+       letter(c,reply?'답장  '+num(a.k):'편지  '+num(a.i),m?send?151:195:244,cy,m?send?17.8:21.5:26,cream,'italic','left',m?send?81:159:271);
+       if(send)button(c,g,'letters.post',w-(m?199:302),cy-22,m?131:214,44,'밤의 우편','light',m?'':'boat',m?17.1:20,false,'밤의 우편으로 선물 보내기 (H)',m?'':'H');
+       else if(!m)text(c,'메리디안 베이   /   우편',w-99,cy,15.8,'#c5ecff','number','right',279,1.35)
     }
-    small(c,g,'letters.close','close',w-(m?35:41),cy,m?43:49,'Close letters',true);
+    small(c,g,'letters.close','close',w-(m?35:41),cy,m?43:49,'편지 닫기',true);
     if(all)list(c,g,m,w,h);
     else if(cards)Sky.souvenirs.wall(c,g,m,w,h);
     else if(post)nightPost(c,g,m,w,h);
@@ -353,14 +353,14 @@ Sky.mailbox=(()=>{
     const i=d?d.i:stop<0?B.owner(k):stop;
     const {mobile:m,W}=l;
     const receipt=stop>=0&&r.receipt?.i===stop&&g.now-r.receipt.at<T.receiptTime?B.parcel(g.post,stop):-1;
-    const caption=receipt>=0?'Night Post':d?(d.ferry?(d.near?'Docked':d.auto?'Ferry':'Manual'):d.auto?'Auto':d.near?'Arrived':'Manual')+'   /   '+Math.ceil(d.d*17)+' m':
-       inside?k===9?'Clock   '+r.room.count+' / 3':'Inside':'Pier   '+R.spots[Sky.quay.piers[stop].n].name;
+    const caption=receipt>=0?'밤의 우편':d?(d.ferry?(d.near?'정박':d.auto?'페리':'수동'):d.auto?'자동':d.near?'도착':'수동')+'   /   '+Math.ceil(d.d*17)+' m':
+       inside?k===9?'시계   '+r.room.count+' / 3':'안':'부두   '+R.spots[Sky.quay.piers[stop].n].name;
     const line=receipt>=0?B.giftLabel(receipt):d?d.goal:inside?Sky.places.label(r.room)+(m?'':'   /   E'):B.choice(B.latest(g.post,i)).place;
     const key=d?'storyDrive':inside?'storyOpen':'storyDock';
     // On short screens use the space beside the minimap so neither
     // the gift nor its owner is covered by the letter action.
     const compact=m&&l.H<890&&stop>=0&&B.parcel(g.post,i)>=0;
-    const action=d?d.action:inside||compact?'Letter':'Read letter',bind=d?'Z':inside?'':'E';
+    const action=d?d.action:inside||compact?'편지':'편지 읽기',bind=d?'Z':inside?'':'E';
     const top=compact?148:m?d?.bus?267:211:stop>=0&&g.touchDevice?270:105;
     const w=compact?W-142:m?W-26:d?540:stop>=0?445:488,h=compact?58:m?64:70;
     const x=compact?129:!m&&stop>=0?25:(W-w)/2+(m?0:r.craft?54:0);
@@ -376,12 +376,12 @@ Sky.mailbox=(()=>{
        const tx=x+(compact?6:offset),tw=w-bw-(tx-x)-15;
        const hot=L.hover(g,'storyBox')||g.held==='storyBox';
        Z.button(c,tx,top+6,tw,h-12,hot?'blue':'navy',3,1.8,g.held==='storyBox');
-       const caption=(m?'':B.person(i)+'   /   ')+'Wind up';
+       const caption=(m?'':B.person(i)+'   /   ')+'태엽 감기';
        text(c,caption.toUpperCase(),tx+10,cy-(m?10:11),m?12.9:14.3,mint,'number','left',tw-50,.7);
        text(c,receipt>=0&&!said?B.thanks(g.post,i):name,tx+10,cy+(m?8:9),m?16:19,cream,'bold','left',tw-21);
        if(m)icon(c,'music',tx+tw-18,cy-9,15,cream);
        else Z.keycap(c,tx+tw-32,cy-20,'1',false,20);
-       hit(g,'storyBox',tx,top+6,tw,h-12,'Wind up '+name+' (1)')
+       hit(g,'storyBox',tx,top+6,tw,h-12,'태엽 감기 '+name+' (1)')
     }
     if(!compact)P.head(c,x+offset/2+3,cy,offset-10,B.host(i),!!d?.near||stop>=0);
     if(!box){

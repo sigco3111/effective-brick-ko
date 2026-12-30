@@ -16,5 +16,5 @@ try{
      if(S.journal?.pilotHUD)S.journal.pilotHUD(c,g,{...g.l,W:w,H:h});
      E.png(img,tag+'-'+shot[1]);console.log(shot[1],p.x.toFixed(2),p.z.toFixed(2),p.success)
    }
-   console.log('Finish',p.solved,p.success,p.points)
+   console.log('마치기',p.solved,p.success,p.points)
 }finally{native.dispose()}

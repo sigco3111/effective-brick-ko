@@ -10,7 +10,7 @@ Sky.chimes=(()=>{
  function climb(g){
     const r=g.trip;
     if(r?.room?.id!==11||r.ride||g.overlay||r.map||r.guide)return false;
-    if(!unlocked(g)){Sky.game.note(g,'Wind the clock three times to open the tower','lock');return true}
+    if(!unlocked(g)){Sky.game.note(g,'시계를 세 번 감으면 탑이 열려요','lock');return true}
     const origin={};
     for(const id of ['x','y','z','room','roll','yaw','pitch','tilt','zoom','moved','first'])origin[id]=r[id];
     const b={tower:true,stop:16,baseZoom:g.l.mobile?.804:.865,origin,paused:true,d:0,window:false,swing:null,notes:Array(5).fill(-10),last:-1};
@@ -76,7 +76,7 @@ Sky.chimes=(()=>{
        const dx=a-d*dir[0],dy=(v-d*dir[1])*.841,dz=c-d*dir[2];
        if(dx*dx+dy*dy+dz*dz<(w*1.061)**2){id=i;best=d}
     }
-    return id<0?false:{title:'Ring bell '+(id+1),run:()=>ring(g,id)}
+    return id<0?false:{title:'종 울리기 '+(id+1),run:()=>ring(g,id)}
  }
  function controls(c,g,l,bottom,side,width,x){
     const {text,rect,icon,colors:P}=Sky.ink,{button,hit,hover}=L;
@@ -90,12 +90,12 @@ Sky.chimes=(()=>{
        rect(c,a+2,y-25,cell-4,49,10,bg);
        icon(c,'bell',a+cell*.5,y-4,19.4-i*.93,'#432d26');
        text(c,String(i+1),a+cell*.5,y+14,12.6,'#402e2b','number','center');
-       hit(g,id,a,y-27,cell,54,'Ring bell '+(i+1))
+       hit(g,id,a,y-27,cell,54,'종 울리기 '+(i+1))
     }
-    button(c,g,'ride',x,bottom-109,width,49,'Go downstairs','navy','door',18.3);
-    button(c,g,'pauseRide',x,bottom-169,width,49,b.window?'To the bells':'Bay window','lime',b.window?'bell':'city',18.7);
+    button(c,g,'ride',x,bottom-109,width,49,'아래층으로 내려가기','navy','door',18.3);
+    button(c,g,'pauseRide',x,bottom-169,width,49,b.window?'종으로 가기':'만의 창','lime',b.window?'bell':'city',18.7);
     if(!mobile&&g.now-g.trip.first<6.52&&!g.trip.moved){
-       const label='Click a bell or press 1–5';
+       const label='종을 클릭하거나 1–5를 누르세요';
        rect(c,W/2-147,y-84,294,39,11,'#081a31ed');
        text(c,label,W/2,y-64,17.8,'#fff','bold','center',270)
     }

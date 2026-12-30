@@ -146,14 +146,14 @@ for(const [w,h] of [[320,568],[1366,768]]){
    c.fillText=(t,...a)=>{words.push(t);paint(t,...a)};
    const draw=(g,t)=>{words.length=0;G.draw(c,g,w,h,t)};
    for(const [dx,dy,dt,expect] of [
-      [.118,0,.1,'Swipe right'],[.12,0,.1,'Release to build'],
-      [-.12,0,.1,'Release to pass'],[-.12,0,.24,'Swipe left'],
-      [.235,0,.34,'Swipe right'],[.237,0,.34,'Release to build'],
-      [.31,.64,.37,'Swipe right'],[-.31,.64,.1,'Swipe left'],
+      [.118,0,.1,'오른쪽으로 밀기'],[.12,0,.1,'Release to build'],
+      [-.12,0,.1,'Release to pass'],[-.12,0,.24,'왼쪽으로 밀기'],
+      [.235,0,.34,'오른쪽으로 밀기'],[.237,0,.34,'Release to build'],
+      [.31,.64,.37,'오른쪽으로 밀기'],[-.31,.64,.1,'왼쪽으로 밀기'],
       [-.28,-.1,.34,'Release to pass']
    ]){
       const g=G.make();draw(g,1);
-      assert.equal(words.includes('SWIPE'),g.l.mobile);
+      assert.equal(words.includes('밀기'),g.l.mobile);
       assert(words.includes('+'+q0.points));
       const {cx,cy,cw}=g.l,x=cx+dx*cw,y=cy+dy*cw;
       const then=R.clone(g.s);
@@ -180,11 +180,11 @@ for(const [w,h] of [[320,568],[1366,768]]){
    const [coast,land]=P.bids(s),before=R.clone(s);
    a.site=coast.n;draw(a,1);assert(G.key(a,'p'));draw(a,2);
    const offer=i=>a.hits.find(q=>q.id==='offer'+i);
-   assert(offer(0).label.includes('Deadline missed'));
-   assert(!offer(1).label.includes('Deadline missed'));
-   assert.equal(words.filter(t=>t==='Deadline missed').length,2);
+   assert(offer(0).label.includes('마감을 넘겼어요'));
+   assert(!offer(1).label.includes('마감을 넘겼어요'));
+   assert.equal(words.filter(t=>t==='마감을 넘겼어요').length,2);
    assert(G.key(a,'2'));draw(a,3);assert.equal(a.site,land.n);
-   assert.equal(words.filter(t=>t==='Deadline missed').length,1);
+   assert.equal(words.filter(t=>t==='마감을 넘겼어요').length,1);
    assert.deepEqual(a.s,before);
    c.fillText=paint
 }

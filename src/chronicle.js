@@ -5,16 +5,16 @@ Sky.chronicle=(()=>{
  const C=Sky.charter,B=Sky.chamber,R=Sky.rules,L=Sky.layout,I=Sky.ink;
  const {text,icon,line,disk,rect,para,grad,poly,raise,flat,colors:P}=I;
  const white='#f5faff',aqua='#8ff5e3',navy='#0b2034',mist='#b7cfe3',salmon='#ffad86';
- const goals=['Districts','Budget','Trust','Mandate'];
+ const goals=['구역','예산','신뢰','권한'];
  const nums=[['lots'],['cash'],['trust'],['ochre','violet']];
  const colors=[P.lime,aqua,'#ffd25f',C.cities[0].tint,C.cities[1].tint];
  function describe(x,op,n,id){
     const p=R.spots[n],name=op==='build'?C.plans[id]?.name:Sky.panels.nameOf(x.slots[n]);
     if(op==='build')return [name,p.name+'   /   '+C.resources[x.ground[n]].name,n];
-    if(op==='retro')return [C.facilities[id].name,'Installed in '+name+'   /   '+p.name,n];
-    if(op==='annex')return [name+' joins the city','Outpost acquired   /   '+p.name,n];
-    if(op==='grant')return ['Municipal grant','+$6M   /   +1 idea   /   +1 trust',-1];
-    return ['City charter','The first four districts',-1]
+    if(op==='retro')return [C.facilities[id].name,'설치 위치 '+name+'   /   '+p.name,n];
+    if(op==='annex')return [name+' 도시에 합류해요','전초기지 확보   /   '+p.name,n];
+    if(op==='grant')return ['시 보조금','+$6M   /   아이디어 +1   /   신뢰 +1',-1];
+    return ['도시 헌장','처음 네 구역',-1]
  }
  function trace(c){
     const x=C.fresh(c.seed,c.hard),frames=[];
@@ -26,7 +26,7 @@ Sky.chronicle=(()=>{
           goal:q.goal,ochre:q.rivals[0].power,violet:q.rivals[1].power,techs:q.tech.length,pop:Sky.dots.population(s)};
        frames.push(record)
     };
-    snapshot(x,0,['The founding','Four districts share a bay.',-1],'start');
+    snapshot(x,0,['창설','네 구역이 하나의 만을 나눠 쓴다.',-1],'start');
     let pending=0,prior=null;
     for(const [op,n,id] of c.history){
        if(!C.act(x,op,n,id))break;
@@ -37,8 +37,8 @@ Sky.chronicle=(()=>{
        }
        if(x.phase!=='play')break
     }
-    const label=C.free(c)?C.goals[c.goal].name:C.terminal(c)?'Mandate over':'Council in session';
-    const subtitle=C.free(c)?'Post-singularity utopia':C.terminal(c)?'A new council takes office.':pending+' decision'+(pending===1?'':'s')+' since the last round';
+    const label=C.free(c)?C.goals[c.goal].name:C.terminal(c)?'권한 종료':'의회 회의 중';
+    const subtitle=C.free(c)?'포스트 특이점 유토피아':C.terminal(c)?'새 의회가 출범했다.':pending+' decision'+(pending===1?'':'s')+' 지난 라운드 이후';
     if(pending>0||c.phase!=='play'){
        snapshot(c,c.turn,[label,subtitle,-1],C.free(c)?'win':C.terminal(c)?'lost':'present');
     }
@@ -129,7 +129,7 @@ Sky.chronicle=(()=>{
        if(i!==0)line(c,[[xx,y+1],[xx,cy]],'#efffff12',1);
        const f=frames[i],label=i===0?'0':f.tag==='win'?'★':f.tag==='lost'?'×':f.tag==='present'?'•':String(i);
        text(c,label,xx+W/2,cy+22,Math.min(16.6,W*.58),a.i===i?white:mist,'number','center',W-1);
-       L.hit(g,key,xx,y-5,W,h+29,'Round '+f.no+' · '+f.title)
+       L.hit(g,key,xx,y-5,W,h+29,'라운드 '+f.no+' · '+f.title)
     }
     for(let j=0;j<=2;j++){
        const cy0=cy-(h-21)*j*.5;
@@ -152,7 +152,7 @@ Sky.chronicle=(()=>{
     const a=g.council.watch,{frames,i}=a,f=frames[i],t=frames.length-1,b=box(l);
     const {m,x,W,y,base,card}=b,tab=a.metric,hot=colors[tab];
     const btn=(id,x,y,w,h,s,theme='navy',ic='',sz=17.8,off=false,aria=null)=>L.button(c,g,'cc.'+id,x,y,w,h,s,theme,ic,sz,off,aria);
-    const label=f.tag==='start'?'FOUNDING':f.tag==='win'?'UTOPIA':f.tag==='present'?'TODAY':'ROUND '+f.no;
+    const label=f.tag==='start'?'창설':f.tag==='win'?'유토피아':f.tag==='present'?'오늘':'라운드 '+f.no;
     const pad=m?12:24;
     // A locality outline moves with the real camera and district footprint.
     if(f.n>=0){
@@ -164,17 +164,17 @@ Sky.chronicle=(()=>{
     }
     rect(c,0,0,l.W,b.top,0,'#081b30fa');line(c,[[0,b.top],[l.W,b.top]],'#c2e7fc4a',1.2);
     const my=b.top*.5;
-    if(!m){I.mark(c,x+3,my-23,46);text(c,'City history',x+63,my,34,white,'italic','left',275,-1.03)}
-    else text(c,'City history',x,my,25.5,white,'italic','left',143,-.87);
+    if(!m){I.mark(c,x+3,my-23,46);text(c,'도시 기록',x+63,my,34,white,'italic','left',275,-1.03)}
+    else text(c,'도시 기록',x,my,25.5,white,'italic','left',143,-.87);
     const hh=m?41:48,rr=x+W-hh;
-    L.small(c,g,'cc.close','close',rr+hh/2,my,hh,'Exit history');
+    L.small(c,g,'cc.close','close',rr+hh/2,my,hh,'기록 나가기');
     const ww=m?103:171;
-    btn('edition',rr-ww-10,my-hh/2,ww,hh,a.saving?'Saving…':m?'PNG':'Save front page','navy','book',m?16:18,!!a.saving,'Save this round’s newspaper as PNG');
+    btn('edition',rr-ww-10,my-hh/2,ww,hh,a.saving?'저장 중…':m?'PNG':'1면 저장','navy','book',m?16:18,!!a.saving,'이번 라운드 신문을 PNG로 저장');
     const sw=m?119:175;
-    btn('scope',rr-ww-sw-19,my-hh/2,sw,hh,a.follow?m?'Wide':'Overview':m?'Follow':'Follow builds',a.follow?'light':'navy',a.follow?'map':'locate',m?16.1:18);
+    btn('scope',rr-ww-sw-19,my-hh/2,sw,hh,a.follow?m?'넓게':'개요':m?'따라가기':'건설 따라가기',a.follow?'light':'navy',a.follow?'map':'locate',m?16.1:18);
     if(!m){
        const mid=x+W*.45;
-       text(c,(g.charter.hard?'EXPERT':'CHARTER')+'     /     SEED '+g.charter.seed,mid,my,16.7,mist,'number','center',W-768,1.42)
+       text(c,(g.charter.hard?'전문가':'헌장')+'     /     시드 '+g.charter.seed,mid,my,16.7,mist,'number','center',W-768,1.42)
     }
     const r=m?x:x+W-card,by=m?base:Math.max(b.top+15,b.ay-188),cw=m?W:card;
     if(!m){
@@ -184,7 +184,7 @@ Sky.chronicle=(()=>{
        text(c,f.title,r+21,by+80,30.3,white,'italic','left',cw-42,-.82);
        text(c,f.deck,r+21,by+116,17.5,mist,'bold','left',cw-42);
        line(c,[[r+21,by+144],[r+cw-21,by+144]],'#90bad055',1.3);
-       const fields=[['Districts',f.lots,'city'],['Budget',R.money(f.cash),'wallet'],['Trust',f.trust,'heart'],['Ideas',f.ideas,'idea']];
+       const fields=[['구역',f.lots,'city'],['예산',R.money(f.cash),'wallet'],['신뢰',f.trust,'heart'],['아이디어',f.ideas,'idea']];
        fields.forEach(([name,val,ic],j)=>{
           const x0=r+21+(cw-32)*.5*(j%2),y0=by+172+Math.floor(j/2)*69;
           icon(c,ic,x0+10,y0,18.2,mist);text(c,name,x0+26,y0,16.7,mist,'bold','left',cw*.5-51);
@@ -193,7 +193,7 @@ Sky.chronicle=(()=>{
        f.marker.forEach((data,j)=>{
           const y0=by+310+j*31,hue=C.cities[j].tint;
           icon(c,'flag',r+31,y0,18,hue);text(c,C.cities[j].name,r+50,y0,16,hue,'bold','left',cw-170);
-          text(c,data.treaty?'Allied':data.score+' / '+g.charter.threat,r+cw-21,y0,17,hue,'number','right',100)
+          text(c,data.treaty?'동맹':data.score+' / '+g.charter.threat,r+cw-21,y0,17,hue,'number','right',100)
        })
     }
     const x1=x+W;
@@ -215,13 +215,13 @@ Sky.chronicle=(()=>{
     const ty=m?base+226:start,bw=m?116:145,bh=m?48:44,step=m?42:46;
     const anchor=x1-bw-step*3-27;
     const value=tab===3?f.ochre+'  /  '+f.violet:tab===1?R.money(f.cash):f[nums[tab][0]];
-    const scratch=tab===3?'OCHRE / VIOLET':goals[tab].toUpperCase();
+    const scratch=tab===3?'오커 / 바이올렛':goals[tab].toUpperCase();
     const max=m?anchor-x-11:anchor-x-optionsWidth-18,legendX=m?x+2:x+optionsWidth+18;
     text(c,scratch,legendX,ty+bh*.24,m?11.6:13.1,mist,'number','left',max,.8);
     text(c,String(value),legendX,ty+bh*.747,m?20.7:22.7,hot,'number','left',max);
-    btn('earlier',anchor,ty,step,bh,'','navy','left',16,i===0,'Previous round');
-    btn('watch',anchor+step+9,ty,bw,bh,a.play?'Pause':i===t?'Replay':'Play','lime',a.play?'':i===t?'loop':'right',m?17:19,!t);
-    btn('later',anchor+bw+step+18,ty,step,bh,'','navy','right',16,i===t,'Next round');
+    btn('earlier',anchor,ty,step,bh,'','navy','left',16,i===0,'이전 라운드');
+    btn('watch',anchor+step+9,ty,bw,bh,a.play?'일시정지':i===t?'다시 하기':'연주','lime',a.play?'':i===t?'loop':'right',m?17:19,!t);
+    btn('later',anchor+bw+step+18,ty,step,bh,'','navy','right',16,i===t,'다음 라운드');
     btn('pace',x1-step,ty,step,bh,a.pace===1.92?'1×':'2×','navy','',17.4);
     plot(c,g,x+2,base+(m?122:85),W-4,m?76:91)
  }
@@ -232,9 +232,9 @@ Sky.chronicle=(()=>{
     try{
        const v=g.charter,frame=a.frames[a.i],edition=await Sky.gazette.print(v,a.frames,a.i,g.wire.captureMap,g.now);
        await g.wire.download(edition,'Meridian-Gazette-'+v.seed+'-'+frame.no+'.png');
-       if(g.council?.watch===a)Sky.game.note(g,'Front page saved','check')
+       if(g.council?.watch===a)Sky.game.note(g,'1면 저장됨','check')
     }catch{
-       if(g.council?.watch===a)Sky.game.note(g,'Could not save this front page.','info')
+       if(g.council?.watch===a)Sky.game.note(g,'이 1면을 저장하지 못했어요.','info')
     }finally{a.saving=false;g.wire.change?.(g)}
  }
  return {trace,view,open,close,tick,click,key,draw}

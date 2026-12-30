@@ -75,7 +75,7 @@ for(const [w,h] of viewports){
    assert(G.key(g,'w'));assert(!g.trip.meet);draw(g,w,h);
    assert.equal(A.locate(g.trip),g.s.lastSite);
    assert(S.footpaths.canStand(g.s,g.trip.x,g.trip.z));
-   assert(G.key(g,'Enter'));assert.equal(g.trip.room.id,6);draw(g,w,h);
+   assert(G.key(g,'들어가기'));assert.equal(g.trip.room.id,6);draw(g,w,h);
    const stay=[g.trip.x,g.trip.z,g.trip.yaw,g.trip.room.key];
    assert(G.key(g,'g'));draw(g,w,h);assert(G.key(g,'Escape'));
    assert.deepEqual([g.trip.x,g.trip.z,g.trip.yaw,g.trip.room.key],stay);
@@ -90,7 +90,7 @@ function confirmHost(n,room=false){
    const [x,y,d]=cam.proj([o.x,o.y+1.39*o.scale,o.z]);
    assert(d>0&&x>0&&x<g.l.W&&y>0&&y<g.l.H,'Outside host '+o.name+' '+room);
    const hit=P.target(g,x,y);
-   assert.equal(hit?.title,'Wave to '+o.name,'Tap '+o.name+' in '+(room?'room':'street')+' returns '+hit?.title);
+   assert.equal(hit?.title,'손 흔들 대상 '+o.name,'Tap '+o.name+' in '+(room?'room':'street')+' returns '+hit?.title);
    const count=g.trip.room?.count;hit.run();assert.equal(g.trip.room?.count,count);
    G.frame(g,w,h,g.now+.53);
    const frame=D.visible(g.s,A.camera(g,w,h),g.now),actor=frame.near.find(a=>a.host);
@@ -119,7 +119,7 @@ for(const {id} of rig.cast){
           const [x,y]=cp.proj([a.x,a.y+1.39*a.scale,a.z]);
           if(x<30||y<40||x>g.l.W-30||y>g.l.H-66)continue;
           const pick=P.target(g,x,y);
-          if(!pick||pick.title!=='Wave to '+a.name)continue;
+          if(!pick||pick.title!=='손 흔들 대상 '+a.name)continue;
           pick.run();const next=A.camera(g,g.l.W,g.l.H);
           const later=D.visible(city,next,g.now+.67).near.find(o=>o.seed===a.seed);
           if(later){
@@ -157,5 +157,5 @@ for(let j=0;j<14;j++){
 }
 assert(G.key(tour,'Escape'));close(tour.trip.ride.d,cabin);
 assert(G.key(tour,'y'));assert(!tour.trip);assert.equal(JSON.stringify(G.encode(tour)),original);
-console.log('Residents',D.population(fresh),D.population(city),counters);
+console.log('주민',D.population(fresh),D.population(city),counters);
 

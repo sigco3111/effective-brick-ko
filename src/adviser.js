@@ -48,38 +48,38 @@ Sky.adviser=(()=>{
     return plan
  }
  function explain(s,focus=''){
-    if(s.phase==='lost')return {line:'This run has ended. Try a fresh city or keep its streets open for a walk. Discovery has no countdown.',why:'A phase ends if the last day passes before the target is met.'};
+    if(s.phase==='lost')return {line:'이번 판은 끝났어요. 새 도시를 시작하거나, 이 거리를 열어 두고 걸어보세요. 탐험 모드에는 제한 시간이 없어요.',why:'목표를 채우기 전에 마지막 날이 지나면 단계가 끝나요.'};
     if(s.phase==='choose'){
        const perks=s.choices.map(id=>R.perks[id]);
        const p=perks.find(p=>[0,2,6].includes(p.id))||perks[0];
-       return {line:'My vote is '+p.title+'. '+p.description,why:'A longer phase or cheaper districts let you make more use of a good draw.'}
+       return {line:'내 표는 '+p.title+'. '+p.description,why:'단계가 길거나 구역이 싸면 좋은 패를 더 잘 쓸 수 있어요.'}
     }
-    if(R.openCity(s))return {line:'Utopia is open. Use the catalogue to fill any empty block or replace an old one. I’d leave one garden for late-night walks.',why:'The city has cleared 100 progress. There’s no cost or countdown here.'};
-    const a=choose(s,focus);if(!a)return {line:'No plan available. Try a fresh draw.'};
+    if(R.openCity(s))return {line:'유토피아가 열렸어요. 목록을 써서 빈 블록을 채우거나 오래된 구역을 바꾸세요. 밤 산책을 위해 정원 하나는 남겨 두겠어요.',why:'도시가 진행도 100을 넘었어요. 여기엔 비용도 제한 시간도 없어요.'};
+    const a=choose(s,focus);if(!a)return {line:'쓸 수 있는 계획이 없어요. 새로 뽑아 보세요.'};
     const {q,swap,n,id,end,reply,nodes}=a;
-    const headline=(swap?'Swap first. ':'')+(a.pass?'Pass on '+R.cards[id].name+' for '+R.money(R.passGain(s))+'.':
-       'Build '+q.c.name+' at '+code(n)+' for '+R.money(q.cost)+'. That adds '+q.points+' progress and leaves '+R.money(q.balance)+'.');
-    const follow=R.openCity(end)?' That reaches utopia.':end.phase==='choose'?' That earns a perk.':
-       end.phase==='lost'?' The target is out of reach this phase.':reply?.end.phase==='lost'?' Both visible cards fall short of this deadline.':
-       reply?.q?' Then try '+reply.q.c.name+' at '+code(reply.n)+'.':reply?.pass?' Pass the next card for income.':'';
+    const headline=(swap?'먼저 교체. ':'')+(a.pass?'패스하면 '+R.cards[id].name+' for '+R.money(R.passGain(s))+'.':
+       '건설 '+q.c.name+' at '+code(n)+' for '+R.money(q.cost)+'. 더해지는 것: '+q.points+' 진행도, 남는 금액 '+R.money(q.balance)+'.');
+    const follow=R.openCity(end)?' 유토피아에 닿아요.':end.phase==='choose'?' 특전을 얻어요.':
+       end.phase==='lost'?' 이번 단계에서는 목표에 닿을 수 없어요.':reply?.end.phase==='lost'?' 보이는 카드 둘 다 이번 마감에는 모자라요.':
+       reply?.q?' 그다음 시도: '+reply.q.c.name+' at '+code(reply.n)+'.':reply?.pass?' 다음 카드를 패스하면 수입이 들어와요.':'';
     const facts=[];
-    if(q?.water)facts.push('The waterfront returns $2M.');
-    if(q?.bonus)facts.push('Neighbours add '+q.bonus+' progress.');
-    if(q?.speedBonus)facts.push('Time saved adds '+q.speedBonus+' progress.');
-    if(q?.gift)facts.push('The market brings in '+R.money(q.gift)+'.');
-    if(R.income(end)>R.income(s))facts.push('Income rises to '+R.money(R.income(end))+' per day.');
-    if(!facts.length)facts.push('The pair leaves '+R.money((reply?.end||end).budget)+' with '+(reply?.end||end).progress+' progress.');
-    return {line:headline+follow,site:n,offer:!a.pass&&!swap?'pinPlan':null,plan:a,why:'I compared '+nodes+' lines using the two visible cards. '+facts.slice(0,2).join(' ')}
+    if(q?.water)facts.push('해안은 $2M을 돌려줘요.');
+    if(q?.bonus)facts.push('이웃이 더하는 진행도 '+q.bonus+' progress.');
+    if(q?.speedBonus)facts.push('아낀 시간이 더하는 진행도 '+q.speedBonus+' progress.');
+    if(q?.gift)facts.push('시장이 벌어오는 금액 '+R.money(q.gift)+'.');
+    if(R.income(end)>R.income(s))facts.push('수입이 오르는 금액: '+R.money(R.income(end))+' per day.');
+    if(!facts.length)facts.push('두 장이 남기는 것 '+R.money((reply?.end||end).budget)+' with '+(reply?.end||end).progress+' progress.');
+    return {line:headline+follow,site:n,offer:!a.pass&&!swap?'pinPlan':null,plan:a,why:'비교했어요: '+nodes+' 보이는 카드 둘로 만드는 노선. '+facts.slice(0,2).join(' ')}
  }
  function charter(c,focus,pin){
-    if(C.terminal(c))return {line:'This Charter is closed. Open the city paper to replay the decisions that shaped it.'};
+    if(C.terminal(c))return {line:'이 헌장은 끝났어요. 도시 신문을 열면 도시를 만든 결정들을 다시 볼 수 있어요.'};
     const a=C.audit(c),projects=C.projects(c,a);
-    if(C.free(c))return {line:'Your project is complete. Finish the transit network at leisure. The Charter won’t advance.'};
+    if(C.free(c))return {line:'사업이 완성됐어요. 남은 교통망은 천천히 마무리하세요. 헌장은 더 진행되지 않아요.'};
     const t=projects.find(p=>p.id===pin)||projects.slice().sort((u,v)=>v.done/v.rows.length-u.done/u.rows.length)[0];
     if(focus==='project'){
        const needs=t.rows.filter(r=>!r.ok);
-       return {line:t.name+(needs.length?' still needs '+needs.slice(0,2).map(k=>k.label+' ('+k.val+'/'+k.need+')').join(' and ')+'.':' is ready. Open Projects to sign it.'),
-          why:'You have met '+t.done+' of '+t.rows.length+' requirements with '+Math.max(0,c.limit+1-c.turn)+' rounds left.'}
+       return {line:t.name+(needs.length?' still needs '+needs.slice(0,2).map(k=>k.label+' ('+k.val+'/'+k.need+')').join(' and ')+'.':' 준비됐어요. 사업을 열어 서명하세요.'),
+          why:'만난 상대: '+t.done+' of '+t.rows.length+' requirements with '+Math.max(0,c.limit+1-c.turn)+' rounds left.'}
     }
     const metric=focus||(['grid','jams','trust','cash','ideas'].find(k=>({grid:a.grid<2,jams:a.jams>0,trust:c.trust<61,cash:c.cash<18,ideas:true})[k]));
     let best=null,score=-Infinity,nodes=0;
@@ -100,21 +100,21 @@ Sky.adviser=(()=>{
     }
     if(!best){
        const n=C.suggestion(c);
-       return {line:c.scans&&C.canScan(c,n)?'Survey '+code(n)+' before you spend a permit. It could open another building site.':'Save cash this round. Check the ledger and settle a contract before building again.',
-          why:'There’s no legal, affordable build on the sites currently visible.'}
+       return {line:c.scans&&C.canScan(c,n)?'조사 '+code(n)+' 허가를 쓰기 전에요. 다른 건설 부지가 열릴 수 있어요.':'이번 라운드는 현금을 아끼세요. 장부를 확인하고 계약을 정리한 뒤 다시 지으세요.',
+          why:'지금 보이는 부지에는 합법적이고 값이 맞는 건설이 없어요.'}
     }
     const {id,n,d}=best;
     const metricName=T.measures.find(q=>q[0]===metric)?.[1].toLowerCase()||'power';
     const price=R.money(d.price);
     const delta=metric==='cash'?R.money(d.a[metric]):d.a[metric];
-    return {line:'Try '+R.cards[id].name+' at '+code(n)+' for '+price+'. That puts '+metricName+' at '+delta+' with '+d.a.grid+' power in reserve.',
-       why:'I checked '+nodes+' legal plans against '+t.name+'. This one forecasts '+C.sign(d.a.trust)+' trust per round and '+d.a.jams+' excess trips.',
+    return {line:'시도 '+R.cards[id].name+' at '+code(n)+' for '+price+'. 결과: '+metricName+' at '+delta+' with '+d.a.grid+' 예비 전력.',
+       why:'확인했어요: '+nodes+' 다음에 맞설 합법 계획: '+t.name+'. 이건 예상: '+C.sign(d.a.trust)+' 라운드당 신뢰, 그리고 '+d.a.jams+' excess trips.',
        site:n,id,offer:'charterPlan'}
  }
  function suggest(g,focus=''){
     const ref=g.trip?.home||g.s;
     const p=g.homeBoard?charter(g.charter,focus,g.projectPin):explain(ref,focus);
-    if(g.trip?.home)p.line='Back home, '+p.line[0].toLowerCase()+p.line.slice(1);
+    if(g.trip?.home)p.line='집으로 돌아와, '+p.line[0].toLowerCase()+p.line.slice(1);
     if(g.trip||g.page&&!g.homeBoard||g.council?.page||g.council?.routes)p.offer=null;
     return p
  }

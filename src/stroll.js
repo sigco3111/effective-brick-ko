@@ -140,7 +140,7 @@ Sky.stroll=(()=>{
     if(m.bird?.task==='wait'||m.bird?.task==='scout')Sky.finch.askBack(g);
     m.pin=null;
     if(arrived){
-       Sky.game.note(g,'Arrived at '+v.pin.name,'pin');
+       Sky.game.note(g,'도착: '+v.pin.name,'pin');
        Sky.game.cue(g,'bell')
     }
  }
@@ -152,11 +152,11 @@ Sky.stroll=(()=>{
     const p={...Sky.finch.address(g,n),x:end.x,z:end.z,y:F.ground(g.s,end.x,end.z)+.241,byFoot:true};
     if(dist(r,p)<.116){
        finish(g,false);Sky.roam.toggle(g,'back');
-       Sky.game.note(g,'Already at '+p.name,'pin');return true
+       Sky.game.note(g,'이미 도착: '+p.name,'pin');return true
     }
     const v=find(g,p,true);
     if(!v){
-       Sky.game.note(g,'No clear footpath. Try fast travel.','walk');return true
+       Sky.game.note(g,'뚜렷한 길이 없어요. 빠른 이동을 써 보세요.','walk');return true
     }
     if(!Sky.finch.dispatch(g,p))return false;
     v.pin=g.shift.pin;g.shift.walk=v;
@@ -168,7 +168,7 @@ Sky.stroll=(()=>{
     if(v.auto)v.auto=false;
     else{
        const next=find(g,v.pin,true);
-       if(!next){Sky.game.note(g,'Take a few steps toward the street.','walk');return true}
+       if(!next){Sky.game.note(g,'거리 쪽으로 몇 걸음 걸어가세요.','walk');return true}
        g.shift.walk=next
     }
     Sky.game.cue(g,'gear');return true

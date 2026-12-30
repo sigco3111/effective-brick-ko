@@ -278,14 +278,14 @@ Sky.pencil=(()=>{
        const x=51+random()*78,y=121+random()*66;
        curve([[x-5,y-3],[x-2,y-2],[x,y+1],[x+3,y-2],[x+8,y-3]],.94,graphite)
     }
-    note('TIDEGLASS',32,33,15,-.04,blue);
-    note('West front',35,60,10.9,-.024,graphite);
+    note('타이드글래스',32,33,15,-.04,blue);
+    note('서쪽 정면',35,60,10.9,-.024,graphite);
     arrow([[146,76],[174,98],[172,127],[158,148]]);
-    note('12 LIGHTS',33,236,10.6,-.055,red);
+    note('불빛 열둘',33,236,10.6,-.055,red);
     arrow([[100,251],[135,260],[211,265]]);
-    note('Crossing',470,33,11,.048,graphite);
+    note('건널목',470,33,11,.048,graphite);
     arrow([[465,48],[411,58],[356,74]],blue);
-    note('BAY  04  /  B',412,406,10,-.06,blue);
+    note('베이  04  /  B',412,406,10,-.06,blue);
     pen(410,424,529,415,.72,red);
  }
  function grid(k){
@@ -369,10 +369,10 @@ Sky.pencil=(()=>{
     // Concourse, commuters and a tiled metro diagram in the margin.
     for(let i=0;i<12;i++)human(...point(jitter(7.76),.011,3.802+random()*1.271),6+random()*6);
     for(let j=0;j<4;j++)tree(...point(3.06-j*1.75,0,5.15),13+random()*19);
-    note('CITY HALL',34,37,14,-.04,blue);
-    note('STEEL FRAME',32,63,9.6,-.032);
-    note('AERIAL',408,35,11,.021,red);arrow([[399,44],[378,42],[304,20]]);
-    note('STATION',503,171,11,.033,red);arrow([[500,187],[412,232],[353,331]]);
+    note('시청',34,37,14,-.04,blue);
+    note('철골',32,63,9.6,-.032);
+    note('항공',408,35,11,.021,red);arrow([[399,44],[378,42],[304,20]]);
+    note('역',503,171,11,.033,red);arrow([[500,187],[412,232],[353,331]]);
     const x=58,y=232;
     guides(x,y,89,63);
     stroke([[x,y],[x+35,y],[x+58,y+22],[x+88,y+22]],2.62,red);
@@ -380,8 +380,8 @@ Sky.pencil=(()=>{
     for(let [a,b] of [[0,0],[35,0],[15,62],[15,38],[32,22],[58,22],[58,62],[88,22]]){
        shape(k.circle(x+a,y+b,3.45),paper);loop(x+a,y+b,3.45,3.451,1.21,graphite)
     }
-    note('LINE  03',51,311,8.4,-.034);
-    note('CAPACITY   3 / 3',385,411,9.1,-.035,blue)
+    note('노선  03',51,311,8.4,-.034);
+    note('수용   3 / 3',385,411,9.1,-.035,blue)
  }
  function quay(k){
     const {pen,curve,face,shape,stroke,loop,note,arrow,cloud,tree,human,guides,jitter,random}=k;
@@ -452,13 +452,13 @@ Sky.pencil=(()=>{
        for(let j=0;j<15;j++)l(jitter(76)-49,1+j*.89,20+jitter(67),3+j*.81,.83,blue)
     }
     boat(315,391,1.514);boat(526,319,.462);
-    note('THE STRAIT',33,30,12,-.043,blue);
-    note('Pylon  01',274,63,10.5,-.061);
+    note('해협',33,30,12,-.043,blue);
+    note('교각  01',274,63,10.5,-.061);
     arrow([[265,73],[242,74],[198,80]],red);
-    note('EASTBOUND',461,34,11.6,.048,red);
+    note('동행',461,34,11.6,.048,red);
     arrow([[462,57],[537,61],[589,61]],red);
-    note('PILOT',78,348,10.8,-.05,red);arrow([[122,364],[163,359],[241,382]],blue);
-    note('MK  03',473,389,10.2,.015);
+    note('조종사',78,348,10.8,-.05,red);arrow([[122,364],[163,359],[241,382]],blue);
+    note('표지  03',473,389,10.2,.015);
     for(let j=0;j<8;j++){
        const x=321+random()*80,y=93+random()*49;
        curve([[x-5,y-2],[x,y],[x+6,y-4]],.741,graphite)
@@ -527,11 +527,11 @@ Sky.pencil=(()=>{
        pen(x+sin(u)*f,y+cos(u)*f,x+sin(u)*39,y+cos(u)*39,i%5?.584:1.16)
     }
     pen(x,y,x+1.11,y+24,1.92);pen(x,y,x-16,y-28.1,1.264);loop(x,y,3,3,1.18,red);
-    note('TICK',47,46,19,-.079,blue);note('CLOCKMAKER',42,79,9.8,-.046);
-    note('BRASS RIM',32,191,10.42,-.057,red);arrow([[42,213],[106,216],[191,183]],red);
-    note('HAT  02',450,63,11,.056,graphite);arrow([[464,88],[438,99],[376,94]],blue);
-    note('FIVE TO SIX',446,397,9.54,.022,red);
-    note('No  080',53,337,10.3,-.031,blue)
+    note('틱',47,46,19,-.079,blue);note('시계공',42,79,9.8,-.046);
+    note('놋쇠 테',32,191,10.42,-.057,red);arrow([[42,213],[106,216],[191,183]],red);
+    note('모자  02',450,63,11,.056,graphite);arrow([[464,88],[438,99],[376,94]],blue);
+    note('다섯 시에서 여섯 시',446,397,9.54,.022,red);
+    note('번호  080',53,337,10.3,-.031,blue)
  }
  function lantern(k){
     const {c,stroke,pen,shape,face,curve,hatch,loop,circle,note,arrow,jitter,random:r,human}=k;
@@ -635,13 +635,13 @@ Sky.pencil=(()=>{
        const x=28+i*8;
        pen(x,54,x+124+i*11,50,.614,red,.378)
     }
-    note('LANTERN NIGHT',34,31,13.61,-.048,blue);
+    note('등불의 밤',34,31,13.61,-.048,blue);
     note('B4 / C3 / C4 / C5',38,69,8.2,-.011,graphite);
-    note('PAPER RIBS',39,134,9.7,-.081,red);arrow([[65,151],[63,169],[79,189]]);
-    note('ECHO',376,45,11.93,.094,red);
+    note('종이 살',39,134,9.7,-.081,red);arrow([[65,151],[63,169],[79,189]]);
+    note('에코',376,45,11.93,.094,red);
     note('2 6 4 3',372,68,12,.087,graphite);
     note('C5',576,304,13,-.17,red);arrow([[591,284],[580,279],[557,271]],red);
-    note('LOOK UP',414,412,13.14,-.026,blue);
+    note('위를 보세요',414,412,13.14,-.026,blue);
     human(219,410,32);human(245,413,25,blue);
     pen(78,413,383,412,1.834,graphite);pen(97,417,402,416,.881,graphite)
  }

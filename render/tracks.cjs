@@ -17,7 +17,7 @@ function print(dir=path.join(root,'dist')){
    const scratch=dir===path.join(root,'dist')?path.join(root,'film-trailer'):dir;
    mix(scratch,exe,({output,raw,record,from,filter})=>{
       const wav=fs.readFileSync(output);
-      assert.equal(wav.toString('ascii',0,4),'RIFF');assert.equal(wav.readUInt16LE(22),2);
+      assert.equal(wav.toString('ascii',0,4),'리프');assert.equal(wav.readUInt16LE(22),2);
       assert.equal(wav.readUInt32LE(24),48000);assert.equal(wav.readUInt16LE(34),24);
       const data=wav.indexOf('data')+8;
       assert.equal(wav.length-data,samples*6);
@@ -61,7 +61,7 @@ function print(dir=path.join(root,'dist')){
       console.log('24-bit rounding correction',limit,'peaks',peakA/8388608,peakB/8388608);
       assert(limit<=4);assert(peakA<8388607&&peakB<8388607);
       fs.writeFileSync(file('Mix'),wav);
-      for(const [tag,buf] of [['Music',score],['Effects',fx]]){
+      for(const [tag,buf] of [['음악',score],['효과',fx]]){
          fs.writeFileSync(file(tag),Buffer.concat([wav.subarray(0,data),buf]))
       }
       console.log('Reconstructed',samples,'stereo samples with zero difference.')
@@ -70,7 +70,7 @@ function print(dir=path.join(root,'dist')){
 }
 function list(dir){
    // Two conform lists refer to their finished MP4, with outpoints exclusive.
-   const names=['At the piano','Midnight','Swipe Metro Hub','E4 - Metro Hub','E3 - Quantum Labs','D2 - Helio District','Across the bridge','Skyrail','Exchange Avenue','A seat for Echo','Effective Brick'];
+   const names=['At the piano','Midnight','Swipe Metro Hub','E4 - Metro Hub','E3 - Quantum Labs','D2 - Helio District','Across the bridge','스카이레일','Exchange Avenue','A seat for Echo','이펙티브 브릭'];
    const num=(x,w=2)=>String(x).padStart(w,'0');
    const tc=f=>'00:00:'+num(Math.floor(f/30))+':'+num(f%30);
    assert.equal(names.length,beats.length-1);assert.equal(beats[0],0);assert.equal(beats.at(-1),frames);

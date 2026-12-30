@@ -6,11 +6,11 @@ Sky.atlas=(()=>{
  const {button,hit,hover,small}=L,{text,rect,icon,grad,line,para,disk,colors:P,raise,flat}=I;
  const bright='#8cf7e4',weak='#adc7e0',pale='#eff6ff',navy='#08192c',warn='#ffb08a';
  const measures=[
-    ['cash','Income','wallet','per round'],
-    ['grid','Power','bolt','net supply'],
-    ['trust','Trust','heart','per round'],
-    ['ideas','Ideas','idea','per round'],
-    ['jams','Traffic','car','excess trips']
+    ['cash','수입','wallet','라운드당'],
+    ['grid','전력','bolt','순 공급'],
+    ['trust','신뢰','heart','라운드당'],
+    ['ideas','아이디어','idea','라운드당'],
+    ['jams','교통','car','초과 통행']
  ];
  const money=n=>(n<0?'−':n>0?'+':'')+R.money(Math.abs(n));
  const value=(k,n)=>k===0?money(n):C.sign(n);
@@ -102,28 +102,28 @@ Sky.atlas=(()=>{
     if(S[n]&&(Math.abs(offset)===5||Math.floor(n/5)===Math.floor(x.n/5)))return click(g,'cc.at.lot.'+n);
     return true
  }
- const name=(X,n)=>!X.seen[n]?'Uncharted':X.slots[n]>=0?Sky.panels.nameOf(X.slots[n]):C.resources[X.ground[n]].name;
+ const name=(X,n)=>!X.seen[n]?'미개척':X.slots[n]>=0?Sky.panels.nameOf(X.slots[n]):C.resources[X.ground[n]].name;
  function report(g){
-    const x=g.council.atlas,n=x.n,r=x.data[n],s=x.test?'Test '+C.plans[x.id].name:'This city';
-    return 'City atlas. '+s+'. '+S[n].name+' '+name(g.charter,n)+'. '+(r?measures.map(([,title],j)=>title+' '+value(j,r.v[j])).join(', '):'Select to inspect.')
+    const x=g.council.atlas,n=x.n,r=x.data[n],s=x.test?'시험 '+C.plans[x.id].name:'이 도시';
+    return '도시 도감. '+s+'. '+S[n].name+' '+name(g.charter,n)+'. '+(r?measures.map(([,title],j)=>title+' '+value(j,r.v[j])).join(', '):'골라서 살펴보세요.')
  }
  function heading(c,g,l,b,x){
     const {mobile:m,W,pad}=l,yy=m?26:40,end=m?W-14:W-pad-27;
     rect(c,0,0,W,b.top,0,'#07182afa');
     const left=m?15:pad+28;
     if(!m)icon(c,'map',left+16,yy,29,P.lime);
-    text(c,'City atlas',left+(m?0:44),yy,m?24:31,'#fff','italic','left',m?120:175,-.6);
+    text(c,'도시 도감',left+(m?0:44),yy,m?24:31,'#fff','italic','left',m?120:175,-.6);
     const size=m?99:149,start=end-56-size*2;
     for(let i=0;i<2;i++){
        const id='cc.at.mode.'+i,on=x.test===!!i,a=start+size*i;
        rect(c,a,yy-20,size-6,40,10,on?P.lime:hover(g,id)?'#375778':'#213951');
-       text(c,i?'Test plan':'Today',a+size/2-3,yy,m?15.8:18,on?navy:'#fff','bold','center',size-14);
-       hit(g,id,a,yy-21,size-6,42,i?'Compare a plan across sites':'Current local output').pressed=on
+       text(c,i?'계획 시험':'오늘',a+size/2-3,yy,m?15.8:18,on?navy:'#fff','bold','center',size-14);
+       hit(g,id,a,yy-21,size-6,42,i?'부지별로 계획을 비교하세요':'현재 지역 산출').pressed=on
     }
-    small(c,g,'cc.at.close','close',end-20,yy,42,'Close the atlas',true);
-    const q=measures[x.k],legend=x.test?'Change per round':'Output before shared costs';
+    small(c,g,'cc.at.close','close',end-20,yy,42,'도감 닫기',true);
+    const q=measures[x.k],legend=x.test?'라운드당 변화':'공유 비용 전 산출';
     const y=m?76:yy,leftX=m?15:left+231;
-    const s=x.k===4?x.test?'Fewer excess trips is better':'Trips produced by each district':legend;
+    const s=x.k===4?x.test?'초과 통행은 적을수록 좋아요':'구역마다 만들어 내는 통행':legend;
     const total=g.council.a[q[0]],note=q[1]+'   '+(x.k===4?total+' excess':value(x.k,total));
     text(c,s,leftX,y,m?15.7:18,weak,'bold','left',m?W-184:Math.min(335,start-leftX-239));
     text(c,note,m?end:start-36,y,m?16:20,bright,'number','right',m?153:196);
@@ -148,7 +148,7 @@ Sky.atlas=(()=>{
           c.save();c.globalAlpha=.12+.56*fill;
           rect(c,left,top,w,H,rad,col<0?'#b54924':col>0?'#13856d':'#405770');
           c.restore();
-          const cost=x.test?C.free(X)?X.slots[n]<0?'Open':Sky.panels.nameOf(X.slots[n]):R.money(v.price):Sky.panels.nameOf(X.slots[n]);
+          const cost=x.test?C.free(X)?X.slots[n]<0?'열기':Sky.panels.nameOf(X.slots[n]):R.money(v.price):Sky.panels.nameOf(X.slots[n]);
           const free=!v.msg;
           const big=H>49&&w>47;
           text(c,str,cx,cy-(big?4:0),Math.min(m?21.5:27,H*.47),pale,'number','center',w-6);
@@ -174,8 +174,8 @@ Sky.atlas=(()=>{
     }
     if(!m){
        const y=b.top+29;
-       const marker=best&&x.test&&!best.msg?(C.free(X)?'Top site':'Best affordable site')+'   /   '+S[base].name:'Select a parcel';
-       const s=x.test?marker+(C.free(X)?'     ·     Free build and replacement':'     ·     Prices include any reserve fee'):'Tap a district to see its contribution to city services';
+       const marker=best&&x.test&&!best.msg?(C.free(X)?'최적 부지':'가장 좋은 값의 부지')+'   /   '+S[base].name:'구획 고르기';
+       const s=x.test?marker+(C.free(X)?'     ·     자유 건설과 교체':'     ·     가격에 예비 수수료 포함'):'구역을 눌러 도시 서비스에 얼마나 보태는지 보세요';
        const w=Math.min(624,b.mw-40),at=b.mx+b.mw*.5;
        rect(c,at-w/2,y-18,w,36,12,'#0b233bf5','#abc5de66',1.21);
        text(c,s,at,y,17,bright,'bold','center',w-29)
@@ -191,17 +191,17 @@ Sky.atlas=(()=>{
     const y1=y+(m?25:38);
     text(c,label,left,y1,m?20.9:26,'#fff','italic','left',width-111,-.43);
     const zone=C.zones[X.zones[n]].name;
-    const tag=x.test?v?C.free(X)?'Free':R.money(v.price):'—':X.zones[n]?zone:'Today';
+    const tag=x.test?v?C.free(X)?'무료':R.money(v.price):'—':X.zones[n]?zone:'오늘';
     text(c,tag,end,y1,m?18:21,v?.msg?warn:P.lime,'number','right',104);
     const y2=y+(m?68:105);
     if(x.test){
-       small(c,g,'cc.at.card.0','left',left+20,y2,m?39:45,'Previous district plan',true);
-       small(c,g,'cc.at.card.1','right',end-20,y2,m?39:45,'Next district plan',true);
+       small(c,g,'cc.at.card.0','left',left+20,y2,m?39:45,'이전 구역 계획',true);
+       small(c,g,'cc.at.card.1','right',end-20,y2,m?39:45,'다음 구역 계획',true);
        text(c,plan.name,center,y2,m?21.7:25,pale,'bold','center',width-101);
     }else{
        const site=X.seen[n]?C.resources[X.ground[n]]:null,iconName=site?site.icon:'lock';
        icon(c,iconName,left+13,y2,22,site?.tint||weak);
-       text(c,site?site.detail:'Explore this parcel to see its resource.',left+33,y2,m?16.2:17.7,site?.tint||weak,'bold','left',width-36)
+       text(c,site?site.detail:'이 구획을 살펴보면 자원이 보여요.',left+33,y2,m?16.2:17.7,site?.tint||weak,'bold','left',width-36)
     }
     const gap=m?0:Math.min(h-514,179);
     if(!m&&gap>28){
@@ -214,31 +214,31 @@ Sky.atlas=(()=>{
        const u=width/5,at=left+u*(j+.5),f=j===x.k;
        const numb=v?v.v[j]:null;
        rect(c,at-u/2+1,yy-(m?18:24),u-2,m?47:61,7,f?'#2c4b63':'#091d32',f?'#c1fd7e':null,1.36);
-       text(c,j===4?x.test?'Excess':'Trips':measures[j][1],at,yy-5,m?12.5:13.7,weak,'bold','center',u-7);
+       text(c,j===4?x.test?'초과':'통행':measures[j][1],at,yy-5,m?12.5:13.7,weak,'bold','center',u-7);
        text(c,numb==null?'—':!x.test&&j===4?String(numb):value(j,numb),at,yy+(m?15:19),m?17:19,numb==null?weak:tint(j,numb),'number','center',u-6);
        hit(g,'cc.at.detail.'+j,at-u/2,yy-(m?18:24),u,m?47:61,measures[j][1]+' layer').aliasOf='cc.at.meter.'+j
     }
     let note;
-    if(!X.seen[n])note='Survey this site to compare its yield.';
-    else if(!v)note=S[n].core>=0?'The founding districts are permanent.':X.owner[n]>0?'A neighboring city controls this land.':x.test?'Select an open site on the frontier.':'Select one of your new districts.';
+    if(!X.seen[n])note='이 부지를 조사하면 산출을 비교할 수 있어요.';
+    else if(!v)note=S[n].core>=0?'창설 구역은 영구적이에요.':X.owner[n]>0?'이웃 도시가 이 땅을 차지하고 있어요.':x.test?'변경의 빈 부지를 고르세요.':'새 구역 중 하나를 고르세요.';
     else if(v.msg)note=v.msg;
-    else if(!x.test)note='Shared costs and bonuses appear in city totals.';
+    else if(!x.test)note='공유 비용과 보너스는 도시 합계에 나타나요.';
     else{
        const key=measures[x.k][0];
        const count=a=>x.k===4?String(a.jams):value(x.k,a[key]);
-       note=(x.k===4?'Excess trips':measures[x.k][1])+' citywide    '+count(before)+'   →   '+count(v.a)
+       note=(x.k===4?'초과 통행':measures[x.k][1])+' citywide    '+count(before)+'   →   '+count(v.a)
     }
     text(c,note,center,m?yy+48:yy+73,m?16.5:18.1,v?.msg?warn:bright,'bold','center',width-4);
     if(!m){
-       const detail=x.test?C.free(X)&&x.id===3?'Castle Ward gains ideas beside other medieval districts.':plan.detail:'Includes local services and jobs. The city also pays for transit, upkeep and any overloaded roads.';
+       const detail=x.test?C.free(X)&&x.id===3?'캐슬 워드는 다른 중세 구역 옆에서 아이디어를 얻어요.':plan.detail:'지역 서비스와 일자리를 포함해요. 도시는 교통과 유지비, 과부하된 도로에도 돈을 써요.';
        para(c,detail,center,yy+119,width-10,17.5,weak,'regular',22.4,3,'center');
-       const info=x.test?(C.free(X)?'Free build':X.hand.includes(x.id)?'In hand':'Reserve fee included'):'The atlas does not advance a round.';
+       const info=x.test?(C.free(X)?'자유 건설':X.hand.includes(x.id)?'손에 든 카드':'예비 수수료 포함'):'도감을 봐도 라운드는 넘어가지 않아요.';
        text(c,info,center,y+h-109,15.21,weak,'number','center',width-10)
     }
     const base=y+h-(m?55:77),p=width*.407;
-    const best=x.test?x.data[x.order[0]]?.msg?'Top site':'Best site':x.k===4?'Busiest':'Top site';
+    const best=x.test?x.data[x.order[0]]?.msg?'최적 부지':'최적 부지':x.k===4?'가장 붐빔':'최적 부지';
     button(c,g,'cc.at.rank',left,base,p,m?44:53,best,'navy','pin',m?16.5:18.7,!x.order.length);
-    button(c,g,'cc.at.select',left+p+9,base,width-p-9,m?44:53,x.test&&v?'Review plan':'Inspect site','lime','map',m?17:18.7)
+    button(c,g,'cc.at.select',left+p+9,base,width-p-9,m?44:53,x.test&&v?'계획 검토':'부지 살펴보기','lime','map',m?17:18.7)
  }
  function draw(c,g,l){
     const u=g.council,x=u.atlas,b=Sky.chamber.bounds(l),m=l.mobile;

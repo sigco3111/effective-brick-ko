@@ -8,9 +8,9 @@ Sky.shores=(()=>{
  const {text,para,line,disk,icon,rect,poly,raise,flat,grad,colors:P}=Sky.ink;
  const {choice,end}=Sky.picture.timing;
  const name=n=>Sky.cinema.name(n);
- const label=n=>n===31?'Watch film':'Light watch';
+ const label=n=>n===31?'영화 보기':'불빛 지켜보기';
  const turn=x=>Math.atan2(sin(x),cos(x));
- const lightNames=['Honey','Patina','Aster'];
+ const lightNames=['허니','패티나','애스터'];
  const lights=['#ffd160','#8cfbe6','#ff9484'];
  const angle=(eye,p)=>{
     const x=p.x-eye[0],z=p.z-eye[2],y=p.y-eye[1];
@@ -18,8 +18,8 @@ Sky.shores=(()=>{
  };
  function message(g){
     const a=g.trip.ride;
-    return a.stop===31?'Last Light. '+caption(a)+' '+(a.ask?'Press 1 for the lighthouse or 2 for the moon.':'Space pauses. X leaves the cinema.'):
-       'Wick Light. '+(a.done?'Look across the harbour. Space replays the watch.':'Find balloon '+(a.index+1)+' of 3. Drag or use the arrows. Hold it in the circle, or press Space for tracking.')+' X returns to the pier.'
+    return a.stop===31?'마지막 불빛. '+caption(a)+' '+(a.ask?'1은 등대, 2는 달이에요.':'Space는 멈춤, X는 극장 나가기예요.'):
+       '윅 라이트. '+(a.done?'항구 건너편을 보세요. Space를 누르면 다시 봐요.':'기구 찾기 '+(a.index+1)+' / 3. 끌거나 방향키를 쓰세요. 원 안에 붙잡아 두거나 Space로 추적하세요.')+' X는 부두로 돌아가요.'
  }
  function enter(g,n){
     const r=g.trip;
@@ -172,13 +172,13 @@ Sky.shores=(()=>{
  }
  function caption(a){
     const t=a.at;
-    return a.done?(a.reel===2?'The moon kept the path lit.':'The last ferry made it home.')+(a.reward?'   +1 ticket':''):
-       a.ask?'One brick. Where should Finch put it?':
-       t<2.82?'The last ferry had lost its way.':t<5.85?'The tower was one brick short of a light.':
-       t<choice?'Finch had exactly one brick.':
-       t<13.86?(a.reel===2?'It was a long flight to the moon.':'Finch flew low over the water.'):
-       t<17.76?(a.reel===2?'The moon sent its light to every window.':'The tower woke just in time.'):
-       a.reel===2?'A thousand windows showed the way.':'By morning, everyone was home.'
+    return a.done?(a.reel===2?'달이 길을 계속 비춰 줬다.':'막배가 무사히 집에 닿았다.')+(a.reward?'   +1 ticket':''):
+       a.ask?'벽돌 하나. 핀치는 어디에 놓아야 할까?':
+       t<2.82?'막배가 길을 잃었다.':t<5.85?'탑은 벽돌 하나가 모자라 불을 밝히지 못했다.':
+       t<choice?'핀치에게는 벽돌이 꼭 하나 있었다.':
+       t<13.86?(a.reel===2?'달까지는 먼 비행이었다.':'핀치는 물 위로 낮게 날았다.'):
+       t<17.76?(a.reel===2?'달이 모든 창에 빛을 보냈다.':'탑이 때맞춰 깨어났다.'):
+       a.reel===2?'천 개의 창이 길을 알려 줬다.':'아침이 되자 모두 집에 돌아와 있었다.'
  }
  function balloonHud(c,g,l,a){
     const {W,H,mobile:m}=l,cam=g.cam;
@@ -194,7 +194,7 @@ Sky.shores=(()=>{
           line(c,path,'#01132897',4.74);line(c,path,col,2.48);
           c.restore()
        }
-       if(!a.auto)hit(g,'quay.aim',sx-radius,sy-radius,radius*2,radius*2,'Track balloon')
+       if(!a.auto)hit(g,'quay.aim',sx-radius,sy-radius,radius*2,radius*2,'기구 추적')
     }else{
        const [yaw,pitch]=angle(cam.eye,p);
        const dx=-turn(yaw-g.trip.yaw),dy=g.trip.pitch-pitch;
@@ -226,27 +226,27 @@ Sky.shores=(()=>{
     c.fillStyle=grad(c,0,0,0,H,[[0,'#041224b3'],[.193,'#04122400'],[.761,'#04122400'],[1,'#041224c7']]);c.fillRect(0,0,W,H);
     rect(c,x,y,tw,ph,15,'#0a1b30ea','#b6edff67',1.45);
     icon(c,stage?'camera':'sun',x+(m?24:29),y+ph*.5,m?23:26,P.lime);
-    text(c,stage?'Last Light':'Signal watch',x+(m?47:54),y+ph*.5,m?22:26,chalk(),'italic','left',tw-62,-.64);
-    const bw=m?100:149;button(c,g,'quay.leave',W-bw-x,y,bw,ph,m?'Leave':'To pier','navy','left',m?17:19.5,false,'Return to the pier (X)');
-    if(!m||H>830)small(c,g,'studio','camera',W-x-(m?23:bw+38),y+(m?89:ph*.5),m?46:53,'Photograph this view (U)',true);
+    text(c,stage?'마지막 불빛':'신호 지켜보기',x+(m?47:54),y+ph*.5,m?22:26,chalk(),'italic','left',tw-62,-.64);
+    const bw=m?100:149;button(c,g,'quay.leave',W-bw-x,y,bw,ph,m?'나가기':'부두로','navy','left',m?17:19.5,false,'부두로 돌아가기 (X)');
+    if(!m||H>830)small(c,g,'studio','camera',W-x-(m?23:bw+38),y+(m?89:ph*.5),m?46:53,'이 풍경 사진 찍기 (U)',true);
     const cy=H-(m?127:121),fy=H-(m?79:83),fh=m?54:57;
     if(!stage)balloonHud(c,g,l,a);
     if(!stage&&a.done){
        const t=a.reward+' '+(a.reward===1?'ticket':'tickets');
-       const label=(a.record?'Record':'Signals found')+'    /    '+(a.at).toFixed(1)+' s    /    +'+t;
+       const label=(a.record?'레코드':'신호 발견')+'    /    '+(a.at).toFixed(1)+' s    /    +'+t;
        const w=Math.min(483,W-32);
        rect(c,(W-w)/2,104,w,54,14,'#091e31ef',P.lime,1.46);
        text(c,label,W/2,131,20.1,P.lime,'number','center',w-28)
     }
-    const msg=stage?caption(a):a.done?'All three balloons are safe. Look around the bay.':a.auto?'Tracking the signal.':'Keep the balloon in the circle. '+(m?'Drag to aim.':'Drag or use the arrows.');
+    const msg=stage?caption(a):a.done?'기구 셋이 모두 무사해요. 만 둘레를 둘러보세요.':a.auto?'신호를 추적하는 중.':'기구를 원 안에 두세요. '+(m?'끌어서 겨냥하세요.':'끌거나 방향키를 쓰세요.');
     const w=Math.min(m?W-26:706,msg.length*(m?8.98:11.68)+41);
     rect(c,(W-w)/2,cy-23,w,47,15,'#071b2fed','#edfaff45',1.31);
     text(c,msg,W/2,cy,m?18.73:21.1,P.paper,'bold','center',w-22);
     const commands=stage&&!a.done?
-       a.ask?[['lamp','Light the tower','sun'],['moon','Light the moon','moon']]:
-          [['pause',a.paused?'Play':'Pause',a.paused?'right':'pause'],['quiz','Film quiz','camera']]:
-       a.done?[['restart','Replay','loop'],['next',stage?'Boat to Wick Light':'Boat to Paradise','boat']]:
-       [['aim',a.auto?'Manual aim':'Track signal','locate'],['daylight','Change light','sun']];
+       a.ask?[['lamp','탑에 불 밝히기','sun'],['moon','달을 밝히기','moon']]:
+          [['pause',a.paused?'연주':'일시정지',a.paused?'right':'pause'],['quiz','영화 퀴즈','camera']]:
+       a.done?[['restart','다시 하기','loop'],['next',stage?'윅 라이트로 배':'파라다이스로 배','boat']]:
+       [['aim',a.auto?'수동 조준':'신호 추적','locate'],['daylight','조명 바꾸기','sun']];
     const wide=Math.min(W-x*2,m?483:554),left=(W-wide)*.5,half=(wide-11)*(a.done?.394:.5);
     commands.forEach(([k,txt,ic],j)=>{
        const id=k==='daylight'?k:'quay.'+k,tx=j?left+half+11:left;

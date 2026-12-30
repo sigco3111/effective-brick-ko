@@ -6,13 +6,13 @@ Sky.coach=(()=>{
  const rim=0xdce9e9,shadow=0x203244,tire=0x152431,glass=0x385974;
  const ice=shine(0x9dfffc),amber=shine(0xffce6b);
  const models=[
-    {name:'Sprint',alias:'Lone Pine',tag:'Fastback',gas:5.9,brake:9.6,corner:1.17,boost:4.56},
-    {name:'Coupe',alias:'Turin Gold',tag:'Sport tourer',gas:5.3,brake:9.2,corner:1.43,boost:4.35},
-    {name:'Estate',alias:'Walley Wagon',tag:'Cross-country',gas:4.9,brake:10.3,corner:1.27,boost:4.16},
-    {name:'Comet',alias:'Neon Grid',tag:'Electric GT',gas:6.4,brake:8.9,corner:1.13,boost:4.72}
+    {name:'스프린트',alias:'론 파인',tag:'패스트백',gas:5.9,brake:9.6,corner:1.17,boost:4.56},
+    {name:'쿠페',alias:'투린 골드',tag:'스포츠 투어러',gas:5.3,brake:9.2,corner:1.43,boost:4.35},
+    {name:'에스테이트',alias:'월리 왜건',tag:'크로스컨트리',gas:4.9,brake:10.3,corner:1.27,boost:4.16},
+    {name:'코멧',alias:'네온 그리드',tag:'일렉트릭 GT',gas:6.4,brake:8.9,corner:1.13,boost:4.72}
  ];
  function trim(m,x,y,z,type,belt,h,w,d,paint,kit){
-    const estate=type==='Estate',ev=type==='Comet',fast=type==='Sprint',sport=fast||ev;
+    const estate=type==='에스테이트',ev=type==='코멧',fast=type==='스프린트',sport=fast||ev;
     const race=kit?.trim===1,taxi=kit?.trim===2,metal=ev?ice:rim;
     const band=(paint>>16&255)*.28+(paint>>8&255)*.59+(paint&255)*.13>152?0x162739:0xfff6e2;
     const a=estate?.099:.086,b=estate?.076:sport?.039:.049;

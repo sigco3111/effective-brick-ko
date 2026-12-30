@@ -9,7 +9,7 @@ function test(frame,white,i){
    const [x,y,z]=frame;
    const [u,v]=project(x,y,z);
    const before=sounds.length,previous=g.trip.room.note;
-   ok.equal(P.target(g,u,v).title,'Play '+('CDEFGAB'[i%7])+(white?'':'♯')+(2+Math.floor(i/7)));
+   ok.equal(P.target(g,u,v).title,'연주 '+('CDEFGAB'[i%7])+(white?'':'♯')+(2+Math.floor(i/7)));
    ok.equal(sounds.length,before);ok.equal(g.trip.room.note,previous);
    ok(P.pick(g,u,v),'did not hit key '+i);
    ok.equal(g.trip.room.note,i*2+Number(!white));

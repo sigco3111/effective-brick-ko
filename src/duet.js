@@ -132,11 +132,11 @@ Sky.duet=(()=>{
  }
  function label(g){
     const a=g.trip.duet;
-    if(a.saved!=null&&g.now-a.saved<3.25)return g.wire.saved?.()===false?'Kept for this visit.':'Kept! Make a record?';
-    if(playing(a,g.now)||a.start>g.now)return 'Echo’s turn';
-    if(a.input)return 'Your turn';
-    if(a.phrase)return g.tune===a.phrase?'I remember this one.':'Keep it for the train?';
-    return 'Play four notes for Echo'
+    if(a.saved!=null&&g.now-a.saved<3.25)return g.wire.saved?.()===false?'이번 방문에 저장했어요.':'저장했어요! 레코드를 만들까요?';
+    if(playing(a,g.now)||a.start>g.now)return '에코 차례';
+    if(a.input)return '네 차례';
+    if(a.phrase)return g.tune===a.phrase?'이 곡 기억나.':'열차를 위해 저장할까?';
+    return '에코에게 네 음을 들려주세요'
  }
  function camera(g,w,h,lens=null){
     const d=g.trip.duet,u=pose(d,g.now),playing=u.age>-.32&&u.age<end,still=g.still;
@@ -170,8 +170,8 @@ Sky.duet=(()=>{
     Z.button(c,x,top,w,68,'navy',3,2);
     icon(c,'music',x+30,top+34,28,'#ffd153');
     text(c,label(g),x+52,top+34,f,'white','bold','left',w-181);
-    Sky.layout.small(c,g,'audio',g.mute?'mute':'sound',x+w-91,top+34,45,g.mute?'Unmute (M)':'Mute (M)',true);
-    Sky.layout.small(c,g,'duet.close','close',x+w-34,top+34,45,'Leave the duet (Escape)',true);
+    Sky.layout.small(c,g,'audio',g.mute?'mute':'sound',x+w-91,top+34,45,g.mute?'음소거 해제 (M)':'음소거 (M)',true);
+    Sky.layout.small(c,g,'duet.close','close',x+w-34,top+34,45,'듀엣 나가기 (Escape)',true);
     // A mahogany tabletop with the four pencilled notes pinned to it.
     Z.window(c,x,y,w,h,'deep');
     const stripW=Math.min(242,w*.52),start=W/2-stripW/2;
@@ -195,7 +195,7 @@ Sky.duet=(()=>{
        rect(c,xx+1,ky+(on?3:0),kw-2,kh-5,4,answer?'#74efca':trig?'#ffde7e':hot?'#ffe1a7':'#fff7df');
        text(c,name(k),xx+kw/2,ky+kh*.535+(on?2:0),m?17.3:22,ink,'bold','center');
        text(c,''+k,xx+kw/2,ky+kh*.788+(on?2:0),m?15.6:18.5,ink,'number','center');
-       hit(g,id,xx,ky,kw,kh+5,'Play '+name(k)+(j===7?' high':'')+' ('+k+')',play)
+       hit(g,id,xx,ky,kw,kh+5,'연주 '+name(k)+(j===7?' high':'')+' ('+k+')',play)
     }
     for(let j of [1,2,4,5,6]){
        const a=x+16+kw*j;
@@ -204,10 +204,10 @@ Sky.duet=(()=>{
     }
     const gap=9,bw=(w-32-2*gap)/3,bh=m?43:51,by=y+h-bh-13;
     const replay=!valid(a.phrase)&&!!g.tune;
-    button(c,g,'duet.clear',x+16,by,bw,bh,'Clear','navy','',m?17:19,play||!theme,'Clear these notes (Backspace)');
-    button(c,g,'duet.again',x+16+bw+gap,by,bw,bh,replay?'Recall':'Replay','blue','',m?17:19,play||!a.phrase&&!g.tune,replay?'Recall the saved tune (R)':'Replay (R)');
+    button(c,g,'duet.clear',x+16,by,bw,bh,'지우기','navy','',m?17:19,play||!theme,'이 음 지우기 (Backspace)');
+    button(c,g,'duet.again',x+16+bw+gap,by,bw,bh,replay?'불러오기':'다시 하기','blue','',m?17:19,play||!a.phrase&&!g.tune,replay?'저장한 곡 불러오기 (R)':'다시 재생 (R)');
     const same=g.tune&&g.tune===a.phrase;
-    button(c,g,same?'duet.record':'duet.keep',x+w-16-bw,by,bw,bh,same?'Cut record':g.tune?'Replace':'Keep tune',same?'yellow':'lime',same?'music':'',m?17:19,!a.phrase,same?'Cut a record with Echo (B)':'Keep this tune for Echo on the train (S)')
+    button(c,g,same?'duet.record':'duet.keep',x+w-16-bw,by,bw,bh,same?'레코드 녹음':g.tune?'교체':'곡 저장',same?'yellow':'lime',same?'music':'',m?17:19,!a.phrase,same?'에코와 레코드 녹음 (B)':'열차에서 에코를 위해 이 곡 저장 (S)')
  }
  return {open,close,valid,score,key,command,camera,hud,label,pose,input}
 })();

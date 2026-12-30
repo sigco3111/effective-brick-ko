@@ -1,5 +1,5 @@
 'use strict';
-// "Last Light", a cut-paper film projected into the actual
+// "마지막 불빛", a cut-paper film projected into the actual
 // cinema mesh. Low frame cadence, offset plates and a serrated horizon give
 // the paper its own character as the player moves past the theatre.
 Sky.picture=(()=>{

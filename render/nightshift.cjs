@@ -40,7 +40,7 @@ function nightshift({w,h,c,source,bg,write}){
    snap('Night-Post');
    key('z');wait(48);assert(T.driving(g)?.ferry?.parcel===0);snap('Gift-Ferry');
    let i=0;while(!T.driving(g)?.near&&++i<800)wait(1);
-   assert.equal(T.driving(g).action,'Deliver');key('z');wait(22);
+   assert.equal(T.driving(g).action,'배달');key('z');wait(22);
    assert.equal(B.parcel(g.post,1),0);snap('Parcel');
    const next=G.encode(g);
    restore(next);

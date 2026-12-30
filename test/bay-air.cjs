@@ -32,8 +32,8 @@ for(const [w,h] of set){
  try{
     tick(2);shot('play');
     G.key(g,'l');G.key(g,'3');shot('rides');B.tab(g,1);shot('finch');
-    B.submit(g,'Can you deliver a parcel?');shot('parcel');
-    B.submit(g,'What should I build next?');shot('ask');B.tab(g,2);shot('jobs');
+    B.submit(g,'소포 하나 배달해 줄 수 있어?');shot('parcel');
+    B.submit(g,'다음엔 뭘 지어야 해?');shot('ask');B.tab(g,2);shot('jobs');
     B.click(g,'air.job.3');shot('team');
     B.click(g,'air.medals');shot('bonus');
     B.tab(g,3);shot('works');
@@ -48,7 +48,7 @@ for(const [w,h] of set){
     }
     H.take(g,'walk',16);F.join(g);tick(81);shot('street');
     B.open(g,1);shot('pod');
-    B.submit(g,'Scout B4');shot('scout');
+    B.submit(g,'B4 정찰');shot('scout');
     B.click(g,'air.close');tick(53);shot('watch');
     g.service.perks=7;H.take(g,'boat',18);g.trip.light=2;
     tick(60);shot('lights');B.open(g,3);shot('full');

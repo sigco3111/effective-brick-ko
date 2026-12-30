@@ -5,10 +5,10 @@ Sky.visitors=(()=>{
  const L=Sky.layout,I=Sky.ink,{text,poly,rect,icon,line,disk,colors:P}=I;
  const {sin,cos,tau}=Sky.mesh;
  const passes=[
-   ['Bayliner flight','SUNSET   /   AEROPORT','Circle the skyline in 44 seconds.','#b44228','#ffb594','fly'],
-   ['Skyrail','DAYLIGHT   /   CITY LOOP','Watch the river from the front car.','#12636b','#84ebe0','rail'],
-   ['Night drive','BLUE HOUR   /   FINANCE ROW','Ride to the Exchange or take over.','#485595','#b5c6ff','car'],
-   ['Tideglass Abbey','MORNING   /   OLD PORT','Turn the clock and find the rose.','#805726','#ffd271','door']
+   ['베이라이너 비행','노을   /   에어로포트','44초 동안 스카이라인을 한 바퀴 돌아보세요.','#b44228','#ffb594','fly'],
+   ['스카이레일','낮   /   도시 순환','앞 칸에서 강을 바라보세요.','#12636b','#84ebe0','rail'],
+   ['밤 드라이브','푸른 시간   /   파이낸스 로','거래소까지 가거나 직접 몰아 보세요.','#485595','#b5c6ff','car'],
+   ['타이드글래스 수도원','아침   /   올드 포트','시계를 감아 장미를 찾아보세요.','#805726','#ffd271','door']
  ];
  const scraps=[];
  function sketch(i){
@@ -111,9 +111,9 @@ Sky.visitors=(()=>{
    scraps[i]=paper;return paper
  }
  function draw(c,g,l){
-   Sky.panels.dialog(c,g,l,543,806,'Free roam','Meridian Bay    /    Day passes',true,(w,h)=>{
-      L.button(c,g,'walkTown',24,124,w-48,58,'Walk in my city','lime','walk',23,false,'Walk in your city (R)');
-      text(c,'Or visit a finished utopia',w/2,207,18.7,'#ffe99a','bold','center',w-48);
+   Sky.panels.dialog(c,g,l,543,806,'자유 탐험','메리디안 베이    /    일일권',true,(w,h)=>{
+      L.button(c,g,'walkTown',24,124,w-48,58,'내 도시를 걷기','lime','walk',23,false,'내 도시 걷기 (R)');
+      text(c,'아니면 완성된 유토피아를 방문해 보세요',w/2,207,18.7,'#ffe99a','bold','center',w-48);
       for(let i=0;i<4;i++){
          const [name,kicker,desc,ink,glow,ic]=passes[i];
          const id='daypass'+i,x=24,y=231+i*130,b=w-48,height=116;
@@ -133,9 +133,9 @@ Sky.visitors=(()=>{
          text(c,desc,left,y+87,16.55,'#203750','regular','left',b-182);
          disk(c,x+b-33,y+47,17.5,ink);icon(c,hot?'right':ic,x+b-33,y+47,19.8,'#fff7e4');
          c.restore();
-         L.hit(g,id,x,y,b,height,'Take the '+name+' tour. '+desc)
+         L.hit(g,id,x,y,b,height,'타기 '+name+' tour. '+desc)
       }
-      text(c,'Leave the tour at any time to return to your city.',w/2,766,16.9,'#9adbd8','bold','center',w-49)
+      text(c,'언제든 투어를 나가면 내 도시로 돌아가요.',w/2,766,16.9,'#9adbd8','bold','center',w-49)
    })
  }
  function start(g,i){

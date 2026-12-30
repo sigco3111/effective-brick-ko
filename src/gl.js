@@ -737,7 +737,7 @@ Sky.gpu=(()=>{
     gl.bindFramebuffer(gl.FRAMEBUFFER,frame);
     gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,tex,0);
     gl.drawBuffers([gl.NONE]);gl.readBuffer(gl.NONE);
-    if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('Depth map unavailable');
+    if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('깊이 맵을 쓸 수 없어요');
     gl.activeTexture(gl.TEXTURE1);
     const size=768,atlas=gl.createTexture(),capture=gl.createFramebuffer(),zBuffer=gl.createRenderbuffer();
     gl.bindTexture(gl.TEXTURE_2D,atlas);
@@ -749,7 +749,7 @@ Sky.gpu=(()=>{
     gl.bindFramebuffer(gl.FRAMEBUFFER,capture);
     gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,atlas,0);
     gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,zBuffer);
-    if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('Reflection map unavailable');
+    if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('반사 맵을 쓸 수 없어요');
     gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LESS);
     const stats={drawCalls:0,triangles:0,msCpu:0,staticBytes:0,shadowDraws:0,traceDraws:0,quality:2,traceSteps:15};
     const bank=new Map();

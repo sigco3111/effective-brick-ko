@@ -85,7 +85,7 @@ Sky.print=(()=>{
     X.fill(c,x-3*k,y0-18*k,w+6*k,38*k,'#fff8d6',10);
     if(free){
        icon(c,'infinite',x+20*k,y0,25*k,good);
-       text(c,'Free construction',x+45*k,y0,21*k,good,'bold','left',w-47*k)
+       text(c,'무료 건설',x+45*k,y0,21*k,good,'bold','left',w-47*k)
     }else{
        icon(c,'time',x+19*k,y0,25*k,P.navy);
        text(c,R.count(o.days,'day'),x+41*k,y0+.5*k,20.7*k,o.days<o.c.days?good:P.navy,'number','left',w*.38-44*k);
@@ -98,7 +98,7 @@ Sky.print=(()=>{
  function face(c,g,o,w,h,mini=false){
     c.save();
     const Z=Sky.enamel,X=Sky.pixel,e=o.c.era,cols=frameColors[e],free=R.openCity(g.s);
-    const val=free?'FREE':R.money(o.cost),offer=free||o.cost<o.c.cost;
+    const val=free?'무료':R.money(o.cost),offer=free||o.cost<o.c.cost;
     if(mini){
        foil(c,w,h,e,true);
        const media=Math.min(w*.426,h*1.043),txt=media+14,space=w-txt-17;
@@ -114,7 +114,7 @@ Sky.print=(()=>{
        X.fill(c,txt-2,v-14,space+4,29,'#fff9de',7);
        if(free){
           icon(c,'infinite',txt+14,v,24,'#056e59');
-          text(c,'Free build',txt+33,v,18,'#066d5f','number')
+          text(c,'자유 건설',txt+33,v,18,'#066d5f','number')
        }else{
           icon(c,'time',txt+12,v,21,'#355372');
           text(c,o.days+'d',txt+28,v,18.5,o.days<o.c.days?'#037968':P.navy,'number','left',space*.31-29);

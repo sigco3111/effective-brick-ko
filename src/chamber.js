@@ -4,7 +4,7 @@
 Sky.chamber=(()=>{
  const C=Sky.charter,R=Sky.rules,L=Sky.layout;
  const G=()=>Sky.game;
- const names={zones:'Zoning',zoningGuide:'How zoning works',shipping:'Port orders',history:'City history',works:'Public works',intro:'The Meridian Charter',goals:'Utopia projects',tech:'Research',neighbors:'Other cities',policy:'City services',cards:'District plans',menu:'Council menu',help:'How to govern',log:'Council record',vote:'Council vote'};
+ const names={zones:'용도 지정',zoningGuide:'용도 지정 방법',shipping:'항구 주문',history:'도시 기록',works:'공공 사업',intro:'메리디안 헌장',goals:'유토피아 사업',tech:'연구',neighbors:'다른 도시',policy:'도시 서비스',cards:'구역 계획',menu:'의회 메뉴',help:'운영 방법',log:'의회 기록',vote:'의회 표결'};
  function bounds(l){
     const {W,H,mobile,pad}=l;
     const dock=mobile?66:88,top=mobile?102:81;
@@ -161,7 +161,7 @@ Sky.chamber=(()=>{
        const quote=C.shipping(c,i);
        if(quote.slot<0||quote.live||c.rivals[i].allied)return false;
        u.plan=quote.id;select(g,quote.slot);pane(g);G().cue(g,'tap');
-       G().note(g,'Plan for '+C.cities[i].short+' · '+C.plans[u.plan].name+' on the waterfront','water');return true
+       G().note(g,'계획 대상 '+C.cities[i].short+' · '+C.plans[u.plan].name+' 해안에','water');return true
     }
     if(p==='do')return operation(g,b,+d||0);
     if(p==='build')return operation(g,'build',u.n,u.plan);
@@ -252,11 +252,11 @@ Sky.chamber=(()=>{
     if(u.page==='atlas')return Sky.atlas.report(g);
     if(u.page==='zones'){
        const q=Sky.zoning.preview(g),w=q.a.workers;
-       return 'Zoning. '+(R.spots[u.zn]?.name||'Build a district')+'. '+C.zones[u.tab].name+'. '+w.filled+' of '+w.homes+' residents at work. '+(q.block||'Issue a permit.')
+       return '용도 지정. '+(R.spots[u.zn]?.name||'구역 짓기')+'. '+C.zones[u.tab].name+'. '+w.filled+' of '+w.homes+' 일하는 주민. '+(q.block||'허가를 내주세요.')
     }
-    if(u.watch){const f=u.watch.frames[u.watch.i];return 'City history. Round '+f.no+'. '+f.title+'. '+f.deck+'. '+f.lots+' districts, '+f.pop+' Dots.'}
+    if(u.watch){const f=u.watch.frames[u.watch.i];return '도시 기록. 라운드 '+f.no+'. '+f.title+'. '+f.deck+'. '+f.lots+' districts, '+f.pop+' 점.'}
     if(u.routes&&!u.page)return Sky.gondola.label(u.routes.i)+'. '+u.routes.stops+'. '+u.routes.advice;
-    return (names[u.page]||'Meridian Charter')+'. Round '+c.turn+' of '+c.limit+'. '+R.money(c.cash)+', '+a.grid+' reserve power, '+a.jams+' excess trips, '+c.trust+' trust, '+c.ideas+' ideas. '+R.spots[u.n].name+' selected. '+c.log[0].line
+    return (names[u.page]||'메리디안 헌장')+'. 라운드 '+c.turn+' of '+c.limit+'. '+R.money(c.cash)+', '+a.grid+' reserve power, '+a.jams+' excess trips, '+c.trust+' trust, '+c.ideas+' ideas. '+R.spots[u.n].name+' selected. '+c.log[0].line
  }
  return {bounds,view,boot,snapshot,open,resync,exit,pane,select,forecast,operation,click,key,describe}
 })();

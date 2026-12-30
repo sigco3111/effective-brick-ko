@@ -40,7 +40,7 @@ for(const [w,h] of [[320,480],[320,568],[390,844],[430,932],[744,966],[900,900],
    assert.equal(g.page,'victory');assert.equal(JSON.stringify(R.save(g.s)),state);
    tap('new');assert.equal(g.page,'confirm');G.key(g,'Escape');draw();
    assert.equal(g.page,'victory');assert.equal(JSON.stringify(R.save(g.s)),state);
-   assert(G.key(g,'Enter'));draw(1.13);assert(!g.page&&g.s.win);
+   assert(G.key(g,'들어가기'));draw(1.13);assert(!g.page&&g.s.win);
    assert.equal(JSON.stringify(R.save(g.s)),state)
 }
 assert.equal(stats.prints,stats.wins*2);
@@ -51,7 +51,7 @@ assert.equal(stats.prints,stats.wins*2);
    K.poster(c,s,1920,1080);
    assert.equal(K.stops(s).length,5);
    for(const {name} of K.stops(s))assert(text.includes(name),name);
-   assert(text.includes('Post-singularity utopia'))
+   assert(text.includes('포스트 특이점 유토피아'))
 }
 // The travel map is paused. Keyboard and delayed ink changes must still
 // invalidate the cached HUD, even with reduced motion enabled.

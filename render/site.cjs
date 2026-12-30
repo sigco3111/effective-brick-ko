@@ -13,7 +13,7 @@ if(!game.includes('<title>')||cover.length<1000||cover.readUInt16BE(0)!==0xffd8)
 const meta=[
   '<link rel="canonical" href="'+origin+'">',
   ...Object.entries({
-   'og:type':'website','og:site_name':'Effective Brick','og:title':title,'og:description':copy,'og:url':origin,
+   'og:type':'website','og:site_name':'이펙티브 브릭','og:title':title,'og:description':copy,'og:url':origin,
    'og:image':origin+'meridian-bay.jpg','og:image:width':'1600','og:image:height':'900','og:image:type':'image/jpeg','og:image:alt':alt,
    'twitter:card':'summary_large_image','twitter:title':title,'twitter:description':copy,
    'twitter:image':origin+'meridian-bay.jpg','twitter:image:alt':alt

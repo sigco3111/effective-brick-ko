@@ -132,7 +132,7 @@ function bayfront(){
    }
    console.log('Bayfront Wheel to Beacon clear on 1,008 rays.')
 }
-interactive();mobile();bayfront();routes(R.fresh(),'Fresh city');routes(R.showcase(),'Utopia');
+interactive();mobile();bayfront();routes(R.fresh(),'Fresh city');routes(R.showcase(),'유토피아');
 const full=R.showcase();
 for(let i=0;i<full.slots.length;i++)if(full.slots[i]<0)full.slots[i]=i%10;
 routes(full,'Fully built city');

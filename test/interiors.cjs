@@ -74,12 +74,12 @@ function test(w,h){
     assert.deepEqual([r.x,r.y,r.z,r.yaw,r.pitch,r.zoom],old,'return pose in '+id);
     assert.equal(JSON.stringify(g.s),t)
  }
- A.visit(g,17);G.key(g,'Enter');draw();G.key(g,'v');draw();G.key(g,'Escape');draw();assert.equal(g.trip.room.id,10);
+ A.visit(g,17);G.key(g,'들어가기');draw();G.key(g,'v');draw();G.key(g,'Escape');draw();assert.equal(g.trip.room.id,10);
  G.key(g,'f');assert.ok(g.trip.fly&&!g.trip.room);
  G.key(g,'c');draw();assert.ok(g.trip.car&&!g.trip.fly);
  tap('drive');draw();assert.ok(g.trip.park&&!g.trip.car);
- A.visit(g,22);G.key(g,'Enter');G.key(g,'f');draw();assert.ok(g.trip.fly&&!g.trip.wheel);
- A.visit(g,1);G.key(g,'Enter');draw();tap('closeWalk');assert.equal(g.trip,null);
+ A.visit(g,22);G.key(g,'들어가기');G.key(g,'f');draw();assert.ok(g.trip.fly&&!g.trip.wheel);
+ A.visit(g,1);G.key(g,'들어가기');draw();tap('closeWalk');assert.equal(g.trip,null);
  before.notebook.visits=16383;
  assert.deepEqual(before,G.encode(g),'all fourteen stamps, no change to the run');
 }
@@ -96,7 +96,7 @@ for(let size of [[1320,769],[390,844],[768,1024],[812,375]])test(...size);
  G.frame(g,1280,720,g.now+.392);G.key(g,'r');A.visit(g,18);G.frame(g,1280,720,g.now+.662);
  assert.equal(P.target(g,g.l.W*.262,g.l.H*.399).title,'Enter The Exchange');assert.ok(!g.trip.room);
  assert.ok(P.pick(g,g.l.W*.262,g.l.H*.399));assert.equal(g.trip.room.id,6);
- assert.equal(P.target(g,g.l.W*.5,g.l.H*.5).title,'Ring bell');assert.ok(!g.trip.room.active);
+ assert.equal(P.target(g,g.l.W*.5,g.l.H*.5).title,'종 울리기');assert.ok(!g.trip.room.active);
  assert.ok(P.pick(g,g.l.W*.5,g.l.H*.5));assert.ok(g.trip.room.active);
  A.toggle(g,'drive');G.key(g,'Escape');A.visit(g,22);A.toggle(g,'venue');G.key(g,'r');assert.equal(g.page,'victory');
  assert.deepEqual(G.make(G.encode(g)).s,g.s)

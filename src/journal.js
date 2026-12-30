@@ -4,25 +4,25 @@
 Sky.journal=(()=>{
  const C=Sky.charter,A=Sky.activities,B=Sky.regatta,R=Sky.rules;
  const plates=[
-   {n:16,id:11,place:'Tideglass Abbey',tag:'B4   /   Old Port',title:'Rose Light',icon:'sun',
-     line:'Tick keeps the abbey clocks five minutes slow. He insists this gives everybody more time.',
-     task:'Turn the three rings until their gold stars line up at the top.',reward:'+4 ideas'},
-   {n:17,id:10,place:'The Map Room',tag:'C4   /   Civic Center',title:'Switchboard',icon:'network',
-     line:'Atlas drew the first power grid on a napkin. The café still sends a bill for the paper.',
-     task:'Rotate the cables to bring electricity to every city block.',reward:'+$6M'},
-   {n:22,id:13,place:'Meridian Strait',tag:'C5   /   Bayfront',title:'Harbor Pilot',icon:'water',
-     line:'Sundae takes the launch out at first light. He swears it handles better with a full box of pastries.',
-     task:'Steer through six of nine buoy gates and bring the launch home.',reward:'+7 trust'},
-   {n:16,id:11,place:'Tick’s workshop',tag:'Portrait   /   No. 080',title:'A collection',icon:'book',
-     line:'I asked Tick why he carries two watches. “One tells me the time. The other tells me how much of it I can give away.”',
-     task:'Find fourteen local stamps and three notes tucked in the margins.',reward:''},
-   {n:22,id:-99,place:'Lantern Night',tag:'An invitation   /   The old city',title:'The night route',icon:'moon',
-     line:'The city has one evening to spare. Tick has addressed it to everyone. Carry the invitation to four neighbors before the lanterns go up.',task:'',reward:''}
+   {n:16,id:11,place:'타이드글래스 수도원',tag:'B4   /   올드 포트',title:'장미빛 연주',icon:'sun',
+     line:'틱은 수도원 시계를 5분 늦게 맞춰 둔다. 그렇게 해야 모두에게 시간이 더 생긴다고 믿는다.',
+     task:'세 고리를 돌려 금빛 별을 모두 위쪽에 맞추세요.',reward:'아이디어 +4'},
+   {n:17,id:10,place:'지도실',tag:'C4   /   시빅 센터',title:'교환대',icon:'network',
+     line:'아틀라스가 냅킨에 첫 전력망을 그렸다. 카페는 아직도 그 종이 값을 청구한다.',
+     task:'케이블을 돌려 모든 도시 블록에 전기를 보내세요.',reward:'+$6M'},
+   {n:22,id:13,place:'메리디안 해협',tag:'C5   /   베이프런트',title:'항구 조종사',icon:'water',
+     line:'선데이는 새벽에 모터보트를 몰고 나간다. 과자 상자를 가득 채우면 더 잘 나간다고 장담한다.',
+     task:'부표 관문 아홉 중 여섯을 통과해 모터보트를 집으로 데려오세요.',reward:'신뢰 +7'},
+   {n:16,id:11,place:'틱의 작업실',tag:'초상   /   080번',title:'수집품',icon:'book',
+     line:'틱에게 왜 시계를 둘이나 차고 다니냐고 물었다. "하나는 시간을 알려 주고, 다른 하나는 그중 얼마를 나눠 줄 수 있는지 알려 주지."',
+     task:'지역 스탬프 열넷과 여백에 끼워 둔 기록 셋을 찾으세요.',reward:''},
+   {n:22,id:-99,place:'등불의 밤',tag:'초대장   /   옛 도시',title:'밤 노선',icon:'moon',
+     line:'도시에는 저녁 하나가 남아 있다. 틱은 그 초대장을 모두에게 썼다. 등불이 오르기 전에 이웃 넷에게 초대를 전하세요.',task:'',reward:''}
  ];
  const secrets=[
-    ['An extra minute','The brass watch runs one minute short in every ten. Tick puts the spare minutes into a jar marked “for strangers.”','Examine Tick’s pocket watch.'],
-    ['A small correction','The committee counted the same bell three times. The clerk crossed out two chimes and wrote “additionality” in pencil.','Wind the abbey clock three times in one visit.'],
-    ['An ordinary crossing','On the bridge a Dot is counting every pedestrian who would have taken the long way home. The clipboard is nearly full.','Stand on Meridian Bridge at blue hour.']
+    ['여분의 1분','놋쇠 시계는 10분마다 1분씩 모자라게 간다. 틱은 그 여분의 분을 \'낯선 이들을 위해\'라고 적힌 단지에 모은다.','틱의 회중시계를 살펴보세요.'],
+    ['작은 정정','위원회가 같은 종소리를 세 번 셌다. 서기는 종소리 두 개를 지우고 연필로 \'추가성\'이라고 적었다.','한 번 방문에 수도원 시계를 세 번 감으세요.'],
+    ['평범한 건널목','다리 위에서 한 점이 먼 길로 집에 갔을 보행자를 하나하나 세고 있다. 클립보드가 거의 다 찼다.','푸른 시간에 메리디안 다리 위에 서 보세요.']
  ];
  const G=()=>Sky.game;
  const sane=(n,b)=>Number.isInteger(n)?Math.min(b,Math.max(0,n)):0;
@@ -36,7 +36,7 @@ Sky.journal=(()=>{
     if(!g.notebook||g.notebook.secrets&1<<i)return false;
     g.notebook.secrets|=1<<i;
     G().save(g);G().cue(g,'pencil');
-    if(!g.overlay)G().note(g,'A hidden note  /  '+secrets[i][0],'quill');
+    if(!g.overlay)G().note(g,'숨은 기록  /  '+secrets[i][0],'quill');
     return true
  }
  function visit(g,id){

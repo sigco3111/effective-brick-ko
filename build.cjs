@@ -2,12 +2,12 @@
 const fs=require('node:fs'),path=require('node:path');
 const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8');
 const code=files=>files.map(id=>'\n// '+id+'\n'+read('src/'+id+'.js')).join('\n');
-const faces={BrickLocal:'BrickLocal',BrickExpress:'BrickExpress',BrickTerminal:'BrickTerminal'};
+const faces={BrickLocal:'BrickLocal',BrickExpress:'BrickExpress',BrickTerminal:'BrickTerminal',Galmuri9:'Galmuri9',Galmuri11:'Galmuri11'};
 const fonts=Object.entries(faces).map(([family,name])=>{
    const b=fs.readFileSync(path.join(__dirname,'fonts',name+'.ttf')).toString('base64');
    return '@font-face{font-family:'+family+';src:url(data:font/ttf;base64,'+b+') format("truetype");font-weight:400;font-display:swap}'
 }).join('\n');
-const license=['InstrumentSans','Outfit'].map(f=>read('fonts/'+f+'-OFL.txt')).join('\n');
+const license=['InstrumentSans','Outfit','Galmuri'].map(f=>read('fonts/'+f+'-OFL.txt')).join('\n');
 // Let the game's own pixel grid paint the loading mark and favicon.
 // This step needs only Node, even for an offline source build.
 function makeBadge(){

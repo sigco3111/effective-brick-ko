@@ -16,7 +16,7 @@ Sky.airways=(()=>{
     const a=t/ramp;
     return ramp*a*a*a*(1-.5*a)/(1-ramp)
  }
- function stage(t){return t<1.12?'AT THE GATE':t<7.2?'LIFTING OFF':t<36.8?'BAY CIRCUIT':t<43?'APPROACH':'AT THE GATE'}
+ function stage(t){return t<1.12?'관문 앞':t<7.2?'이륙 중':t<36.8?'만 순환':t<43?'접근 중':'관문 앞'}
  function path(n,t,ut=false,wonder=false){
     const p=R.spots[n],x0=p.x-2.339,z0=p.z-2.184;
     const a0=Math.atan2(x0,z0);

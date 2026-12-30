@@ -105,7 +105,7 @@ Sky.sleeve=(()=>{
     b(16,94,72,4,cream);b(11,98,84,4,honey);
     p([[10,104],[16,99],[89,99],[97,105],[97,179],[91,183],[13,183],[9,175]],coral);
     b(10,156,88,23,red);b(8,158,91,5,sun);b(10,158,84,2,milk);
-    b(24,94,57,14,ink);b(27,96,51,10,plum);type(g,'CLUB 88',30,97,sun,1,1,2);
+    b(24,94,57,14,ink);b(27,96,51,10,plum);type(g,'클럽 88',30,97,sun,1,1,2);
     b(13,108,81,46,ink);b(15,110,77,41,blue);b(17,112,73,35,teal);
     for(let x=21;x<=82;x+=13){b(x,114,8,26,ice);b(x,115,7,4,milk);b(x,135,7,3,sea)}
     b(16,133,75,17,blue);b(15,145,77,4,violet);
@@ -139,13 +139,13 @@ Sky.sleeve=(()=>{
     for(let y=0;y<45;y++)for(let x=43;x<220;x++){
        if(g.field[(16+y)*240+x]===g.index(cream))d(x,16+y,y<20?milk:y>34?sun:cream)
     }
-    type(g,'THE',9,31,berry,2,2,2);type(g,'THE',9,29,milk,2,2,2);
+    type(g,'더',9,31,berry,2,2,2);type(g,'더',9,29,milk,2,2,2);
     for(let i=0;i<3;i++)b(16-i*4,48+i*4,26+i*3,2,[sun,coral,red][i]);
     for(let i=0;i<3;i++)b(218-i*2,21+i*4,22+i*2,2,[coral,sun,cream][i]);
     spark(92,16,2,milk);spark(173,47,2,foam);
     // Catalogue strip, printed along the jacket's bottom seam.
     b(0,205,240,35,ink);b(0,207,240,30,sun);b(0,207,240,2,milk);b(0,235,240,2,honey);
-    type(g,'ECHO LAMPLIGHT',10,216,ink,2,2,4);
+    type(g,'에코 램프라이트',10,216,ink,2,2,4);
     o(220,222,11,11,ink);o(220,222,7,7,plum);o(220,222,5,5,ink);o(220,222,3,3,coral);d(220,222,sun);
     l(213,220,217,215,cream);l(223,229,227,224,cream)
  }
@@ -224,9 +224,9 @@ Sky.sleeve=(()=>{
           if(j===1)p([[9,7],[17,7],[18,8],[18,23],[16,24],[9,24],[8,22],[8,8]].map(([x,y])=>xy(x,y)),dx===1?ink:berry)
        }
     }
-    type(g,'MARGINAL',16,12,ink,2,2,3);type(g,'MARGINAL',16,10,mint,2,2,3);
+    type(g,'여백',16,12,ink,2,2,3);type(g,'여백',16,10,mint,2,2,3);
     for(let i=0;i<3;i++)b(120-i,12+i*4,39-i*6,2,[paper,day,coral][i]);
-    b(176,8,55,15,dark);type(g,'SIDE B',185,12,cream,1,1,2);
+    b(176,8,55,15,dark);type(g,'B면',185,12,cream,1,1,2);
     // A stand of microphones between the two players.
     p([[111,174],[113,127],[124,127],[126,174]],ink);
     o(118,126,10,12,dark);b(111,119,15,12,mint);b(113,115,11,20,mint);
@@ -253,7 +253,7 @@ Sky.sleeve=(()=>{
        if(![2,6].includes((k+7)%7))Q([N(14,0),N(26,0),N(26,13),N(14,13)],ink)
     }
     F(0,204,240,36,forest);F(0,206,240,34,aqua);F(0,207,240,30,mint);
-    type(tray,'YOU',10,218,ink,2,2,2);type(tray,'ECHO',62,218,ink,2,2,2);
+    type(tray,'너',10,218,ink,2,2,2);type(tray,'에코',62,218,ink,2,2,2);
     L(47,224,57,224,scarlet,3);L(52,219,52,229,scarlet,3);
     F(120,213,111,18,dark);
     for(let i=0;i<4;i++){

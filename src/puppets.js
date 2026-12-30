@@ -5,7 +5,7 @@ Sky.puppets=(()=>{
  const X=Sky.pixel,cast=Sky.dotModel.cast;
  const {D,K,N,B,ice,sky,river,navy,snow,cream,gold,honey,copper,rust,clay,coral,plum,mauve,pink,jade,mint,teal,forest,leaf,lemon}=X.palette;
  const hats=[14,8,5,3,0,12,10,7];
- const closet=['Bay watch','Cloud nine','Green thumb','Royal flush','Hot buns','High fidelity','Blueprint','Solar flare'];
+ const closet=['만의 파수꾼','구름 위의 기분','정원의 손','로열 플러시','따끈한 빵','하이 파이델리티','설계도','태양 폭풍'];
  const colors=[
    [0xffbf38,0xef4834,0x1f7891,0x773943],[0xffbf38,0xe9f6ee,0xee4945,0x5e4543],
    [0xffbf38,0x49be80,0xfd7050,0x295368],[0xffbf38,0xa33877,0xffcf48,0x562753],

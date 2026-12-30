@@ -9,7 +9,7 @@ for(let i=-1;i<3000;i++){
     const q=R.quote(s);
     if(i<0){
        assert.ok(!q.blocked);
-       console.log('Build',turns+1,q.c.name,R.spots[q.n].name,'to',q.total,'for $'+q.cost+'M')
+       console.log('건설',turns+1,q.c.name,R.spots[q.n].name,'to',q.total,'for $'+q.cost+'M')
     }
     if(q.blocked)assert.ok(R.act(s,'pass'));
     else{assert.ok(R.act(s,'build',q.n));assert.equal(s.progress,q.total);builds++}

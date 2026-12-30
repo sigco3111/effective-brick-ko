@@ -5,11 +5,11 @@ Sky.night=(()=>{
  const L=Sky.layout,I=Sky.ink,{text,rect,icon,line,disk}=I;
  const stops=[16,12,17,22],tune=[2,6,4,3];
  const tasks=[
-    ['Tick at the abbey','Wind the tide clock once to call the musicians.'],
-    ['Echo at the piano','Play the four numbers in the drawing, in order.'],
-    ['Atlas in the Map Room','Find the little wheel. Tap Bayfront on the model.'],
-    ['Sundae at the wheel','Board a cabin at C5. Watch the river.'],
-    ['A light on the bay','The four neighbors have your invitation. You can ride again in any city.']
+    ['수도원의 틱','조수 시계를 한 번 감아 연주자들을 불러 보세요.'],
+    ['피아노 앞의 에코','그림에 있는 네 숫자를 순서대로 연주하세요.'],
+    ['지도실의 아틀라스','작은 관람차를 찾아 모형에서 베이프런트를 누르세요.'],
+    ['관람차의 선데이','C5에서 칸에 타고 강을 바라보세요.'],
+    ['만 위의 불빛','이웃 넷이 초대장을 받았어요. 어느 도시에서든 다시 탈 수 있어요.']
  ];
  const active=g=>!!g.trip?.invitation&&g.notebook.lantern<4;
  const progress=g=>g.notebook.lantern;
@@ -77,7 +77,7 @@ Sky.night=(()=>{
     if(!g.trip?.invitation)return false;
     g.trip.invitation=null;
     if(g.overlay)Sky.options.close(g);
-    Sky.game.note(g,'Continue in Field notes    /    Plate 05','book');
+    Sky.game.note(g,'현장 기록에서 계속    /    5번 도판','book');
     return true
  }
  function clock(g){
@@ -131,15 +131,15 @@ Sky.night=(()=>{
     rect(c,x,y,w,h,14,'#0a1c32eb','#edd497ba',1.25);
     const badge=step===3?'04 / 04':'0'+(step+1)+' / 04';
     icon(c,'book',x+25,y+28,23,hue);
-    const title=here?step===0?'Ring the abbey bell':step===1?'Play    2   6   4   3':step===2?'Find C5 on the model':'Step into a cabin':tasks[step][0];
-    text(c,'LANTERN NIGHT     '+badge,x+46,y+17,12.72,hue,'number','left',w-59-edge,.76);
+    const title=here?step===0?'수도원 종 울리기':step===1?'연주    2   6   4   3':step===2?'모형에서 C5 찾기':'칸에 올라타기':tasks[step][0];
+    text(c,'등불의 밤     '+badge,x+46,y+17,12.72,hue,'number','left',w-59-edge,.76);
     text(c,title,x+46,y+37,18.61,'#fff','bold','left',w-60-edge);
-    L.hit(g,'night.book',x,y,w-edge-(edge?14:0),57,'Lantern Night. '+tasks[step][0]+'. Open route notes.');
+    L.hit(g,'night.book',x,y,w-edge-(edge?14:0),57,'등불의 밤. '+tasks[step][0]+'. 노선 기록 열기.');
     if(!here){
        const street=Sky.rules.spots[where(g)].name;
-       L.button(c,g,'night.visit',b-edge,y+8,edge,41,'Go to '+street,'light','right',16.9,false,'Visit '+tasks[step][0])
+       L.button(c,g,'night.visit',b-edge,y+8,edge,41,'Go to '+street,'light','right',16.9,false,'방문 '+tasks[step][0])
     }else if(step===0||step===3){
-       L.button(c,g,'night.play',b-edge,y+8,edge,41,step===0?'Wind':'Ride','lime',step===0?'time':'wheel',17.3)
+       L.button(c,g,'night.play',b-edge,y+8,edge,41,step===0?'감기':'타기','lime',step===0?'time':'wheel',17.3)
     }else if(step===1){
        const k=(w-25)/8,visible=g.now-f.at<.263;
        for(let i=1;i<=8;i++){
@@ -148,11 +148,11 @@ Sky.night=(()=>{
           const yy=y+56+(pressed?3:0);
           rect(c,a,yy,k-4,47,6,col);
           text(c,i+'',a+k/2-2,yy+25,20,navy,'number','center');
-          L.hit(g,key,a,y+54,k-3,53,'Play piano key '+i)
+          L.hit(g,key,a,y+54,k-3,53,'피아노 건반 연주: '+i)
        }
        for(let j=0;j<tune.length;j++)disk(c,b-24-18*(3-j),y+27,5.4,j<f.index?I.colors.lime:'#43566b',j===f.index?hue:null,1.54)
     }else{
-       L.button(c,g,'night.choose',b-edge,y+8,edge,41,'C5','light','pin',17,false,'Select Bayfront on the miniature');
+       L.button(c,g,'night.choose',b-edge,y+8,edge,41,'C5','light','pin',17,false,'축소 모형에서 베이프런트 선택');
        const p=Sky.rules.spots[22],cam=Sky.roam.camera(g,W,H),[ax,ay,d]=cam.proj([p.x*.094,1.025,p.z*.094-.637]);
        if(d>.5&&ax>60&&ax<W-61&&ay>y+h+57&&ay<H-26&&!(ax>W-265&&ay>H-284)&&!(ax<236&&ay>H-269)){
           const cy=ay-45;
@@ -160,7 +160,7 @@ Sky.night=(()=>{
           disk(c,ax,ay,5.51,hue,navy,1.82);
           rect(c,ax-23,cy-16,46,31,10,hue,navy,1.26);
           text(c,'C5',ax,cy,16,navy,'number','center');
-          L.hit(g,'night.pin',ax-28,cy-18,56,47,'Visit Bayfront from the model')
+          L.hit(g,'night.pin',ax-28,cy-18,56,47,'모형에서 베이프런트 방문')
        }
     }
     c.restore()

@@ -143,8 +143,8 @@ Sky.finch=(()=>{
  }
  function describe(g){
     const b=g.shift?.bird;
-    if(!b||b.task==='off'||!g.trip)return 'On call';
-    const who=b.task==='parcel'?'Delivering':b.task==='scout'?'Scouting':b.task==='wait'?'At':b.task==='return'?'On the way back':'Flying with you';
+    if(!b||b.task==='off'||!g.trip)return '대기 중';
+    const who=b.task==='parcel'?'배달 중':b.task==='scout'?'정찰 중':b.task==='wait'?'At':b.task==='return'?'돌아오는 중':'함께 나는 중';
     return who+(b.goal&&b.task!=='return'?' '+(R.spots[b.goal.n]?.name||b.goal.name):'')
  }
  function move(b,target,top,dt){
@@ -182,7 +182,7 @@ Sky.finch=(()=>{
           headHome(g,b);J.remote(g);return
        }
        b.task='wait';
-       if(!a.pin?.byFoot)Sky.game.note(g,'Finch   /   Arrived at '+b.goal.name,'radio');
+       if(!a.pin?.byFoot)Sky.game.note(g,'핀치   /   도착: '+b.goal.name,'radio');
        Sky.game.cue(g,'ack')
     }
     if(b.task==='wait'){
@@ -214,7 +214,7 @@ Sky.finch=(()=>{
     const a=cam.eye,u=p.x-a[0],v=p.y-a[1],w=p.z-a[2];
     const t=(u*dir[0]+v*dir[1]+w*dir[2])/Sky.mesh.dot(dir,dir);
     return t>0&&t<4.61&&(u-dir[0]*t)**2+(v-dir[1]*t)**2+(w-dir[2]*t)**2<(.079*p.scale)**2?
-       {title:'Talk to Finch',run:()=>Sky.radio.open(g,1)}:false
+       {title:'핀치와 이야기하기',run:()=>Sky.radio.open(g,1)}:false
  }
  return {memory,join,path,choose,address,bearing,dispatch,askBack,describe,move,tick,paint,target,speed,length}
 })();

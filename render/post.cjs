@@ -9,7 +9,7 @@ function page(print=true){
  const {pen,note,loop,arrow}=P.pencil(c,64226);
  function line(s,x,y,sz,f='Body',w=1090,col=ink,align='left',space=-.18){
     type.push([s,x,y,sz,f,align,w,space]);
-    if(print)text(c,s,x,y,sz,col,({Body:'Instrument',Head:'Sprint',Label:'InstrumentB',Plate:'OutfitB'})[f],align,w,space)
+    if(print)text(c,s,x,y,sz,col,({Body:'Instrument',Head:'스프린트',Label:'InstrumentB',Plate:'OutfitB'})[f],align,w,space)
  }
  const tag=(s,x,y,w=1090,col=bay,align='left',sz=17.45)=>line(s,x,y,sz,'Plate',w,col,align,1.26);
  const title=(s,x,y,sz=40,w=520)=>line(s,x,y,sz,'Head',w,ink,'left',-sz*.031);
@@ -47,7 +47,7 @@ function page(print=true){
     S.mailbox.stamp(c,189,-105,105,0,-1,.087);
     c.save();c.translate(105,-56);c.rotate(-.18);
     loop(0,0,45,45,2.3,ink,.8);loop(0,0,39,39,1.4,ink,.77);
-    note('BAY',-20,-19,13,.01,ink,.92);note('88',-12,3,14,.01,ink,.92);
+    note('베이',-20,-19,13,.01,ink,.92);note('88',-12,3,14,.01,ink,.92);
     for(let j=-2;j<=2;j++)for(let i=0;i<17;i++)pen(46+i*5,j*9+4*Math.sin(i*.5),51+i*5,j*9+4*Math.sin((i+1)*.5),1.7,ink,.75);
     c.restore();c.restore();
     arrow([[286,482],[443,487],[517,474],[614,427]],brick)

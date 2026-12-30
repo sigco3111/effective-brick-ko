@@ -34,7 +34,7 @@ try{
  console.log('result',g.service);assert.equal(g.service.bank,5);
  key('x');assert(!g.trip.ride);
  key('e');next(49);shot('watch');
- key('l');key('1');key('Enter');next(30);shot('scoot');
+ key('l');key('1');key('들어가기');next(30);shot('scoot');
  assert.equal(g.trip.craft.kind,'scooter');
  for(let s of [-1,1]){
    let p=[s*24.99,10-s*5.084];

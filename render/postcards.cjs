@@ -25,8 +25,8 @@ function gallery(where,nightOnly=false){
  }
  const timeline=run(w,h,c);
  const frames=new Map([
-    [2.685,'Gameplay',true],[11.387,'Finance-Row'],[20.11,'Letters',true],
-    [32.72,'Reply',true],[35.97,'Moonlight-Station'],[53.15,'Boat'],
+    [2.685,'Gameplay',true],[11.387,'Finance-Row'],[20.11,'편지',true],
+    [32.72,'답장',true],[35.97,'Moonlight-Station'],[53.15,'Boat'],
     [61.48,'Bakery'],[65.12,'Night-Ferry']
  ].map(([t,s,hud])=>[at(t),[s,hud]]));
  function frame(cut,i,shot){
@@ -35,7 +35,7 @@ function gallery(where,nightOnly=false){
        cut.draw(i);
        if(shot){
           if(!cut.g.trip)throw Error(shot[0]+' has no street camera');
-          if(shot[0]==='Scooter'&&cut.g.trip.craft?.kind!=='scooter')throw Error('Expected the courier scooter');
+          if(shot[0]==='스쿠터'&&cut.g.trip.craft?.kind!=='scooter')throw Error('Expected the courier scooter');
           bg(cut.g,A.camera(cut.g,w,h),{})
        }
     }
@@ -64,18 +64,18 @@ function gallery(where,nightOnly=false){
  const guest=G.make();
  G.frame(guest,w,h,1);G.perform(guest,'build');
  G.frame(guest,w,h,19.39);G.perform(guest,'meetDots');
- G.draw(c,guest,w,h,20.006,bg);write('Dots');
+ G.draw(c,guest,w,h,20.006,bg);write('점들');
  const g=G.make();g.s=R.showcase();
  G.frame(g,w,h,9.2);
  g.v={x:.644,y:2.976,z:-2.683,ax:.495,ay:.538,pitch:.525,yaw:.603,span:55.4};
- bg(g,S.scene.camera(g.v,w,h),{});write('Utopia');
+ bg(g,S.scene.camera(g.v,w,h),{});write('유토피아');
  // The full walkthrough also gives the gallery a reproducible live
  // history, including an operating export terminal and a working tram.
  const journey=require('./walkthrough.cjs').run(w,h,c);
  const second=new Map([
-    [21.254,'Great-Hall',true],[48.4,'Rides',true],[53.62,'Crimson-Tern'],
+    [21.254,'Great-Hall',true],[48.4,'탈것',true],[53.62,'Crimson-Tern'],
     [62.11,'Tideglass-Abbey'],[67.74,'Tidewater-Clock'],[71.13,'Club-88',true],
-    [74.87,'Finch',true],[78.16,'Scooter'],[90.74,'Charter',true],
+    [74.87,'핀치',true],[78.16,'스쿠터'],[90.74,'헌장',true],
     [98.92,'Pier'],[106.64,'Jade-Line'],[161.82,'City-History',true],[169.45,'Solar-Crown']
  ].map(([t,s,hud])=>[at(t),[s,hud]]));
  for(let i=0;i<=Math.max(...second.keys());i++){
@@ -85,7 +85,7 @@ function gallery(where,nightOnly=false){
        G.frame(atlas,w,h,1);
        if(!G.key(atlas,'a'))throw Error('Atlas did not open');
        G.key(atlas,'2');
-       G.draw(c,atlas,w,h,1.61,bg);write('Atlas');global.gc?.()
+       G.draw(c,atlas,w,h,1.61,bg);write('아틀라스');global.gc?.()
     }
  }
  // A visitor album made with the same stops, cameras and scenes as Roam.
@@ -135,29 +135,29 @@ function gallery(where,nightOnly=false){
  const car=visit(17);car.settings.follow=0;S.drive.enter(car);car.trip.hint=false;
  if(!S.garage.open(car))throw Error('No car at the garage');
  for(const part of ['model.0','paint.2','trim.1'])S.garage.click(car,'shop.'+part);
- snap(car,2.2,'Garage',true);S.garage.click(car,'shop.drive');
- G.key(car,'w');snap(car,waitFrames(car,29,true),'Drive',true);
- G.key(car,'p');snap(car,waitFrames(car,35,true),'Sprint');
+ snap(car,2.2,'차고',true);S.garage.click(car,'shop.drive');
+ G.key(car,'w');snap(car,waitFrames(car,29,true),'운전',true);
+ G.key(car,'p');snap(car,waitFrames(car,35,true),'스프린트');
  const wheel=visit(22);A.toggle(wheel,'venue');wheel.trip.light=2;
  if(!wheel.trip.wheel)throw Error('No Bayfront cabin');
- snap(wheel,waitFrames(wheel,176),'Bayfront');
+ snap(wheel,waitFrames(wheel,176),'베이프런트');
  const train=visit(17);A.toggle(train,'ride');train.trip.light=1;
  waitFrames(train,57);const r=train.trip;
  bg(train,S.street.camera(w,h,[r.x,r.y+r.roll,r.z],r.yaw,r.pitch+.069,r.light,.895,r.ride.d),{});
- write('Skyrail');
+ write('스카이레일');
  const n=g.s.slots.indexOf(8),air=visit(n);
  if(!S.airways.board(air,n))throw Error('Bayliner boarding failed');
- air.trip.light=1;snap(air,waitFrames(air,406),'Bayliner');
+ air.trip.light=1;snap(air,waitFrames(air,406),'베이라이너');
  const scout=visit(30);scout.settings.follow=1;
  G.frame(scout,w,h,1.41);S.follow.wave(scout);
  scout.trip.yaw+=Math.PI;scout.trip.pitch=.02;
- snap(scout,1.94,'Scout');
+ snap(scout,1.94,'스카우트');
  G.key(scout,'9');scout.trip.yaw-=Math.PI;
  scout.trip.pitch=.082;
  let clock=scout.now;
  const settle=n=>{for(let k=0;k<n;k++){G.frame(scout,w,h,clock+=1/30);A.camera(scout,w,h)}};
  settle(21);G.key(scout,'w');settle(9);A.keyUp(scout,'w');settle(17);
- scout.trip.yaw+=2.12;settle(14);snap(scout,clock+.003,'Bike');
+ scout.trip.yaw+=2.12;settle(14);snap(scout,clock+.003,'자전거');
  const desk=visit(17);S.places.enter(desk,17);
  Object.assign(desk.trip,{x:3.23,y:2.631,z:2.27,yaw:Math.PI+.796,pitch:-.447,zoom:1.102});
  desk.trip.room.active=true;snap(desk,3.16,'Map-Room');
@@ -165,7 +165,7 @@ function gallery(where,nightOnly=false){
  for(let i=0;i<3;i++){G.frame(church,w,h,2+i);A.toggle(church,'interact')}
  G.frame(church,w,h,6);G.key(church,'z');G.frame(church,w,h,6.59);
  if(!church.trip.ride?.tower)throw Error('Tower did not open');
- G.key(church,'2');snap(church,6.807,'Bells',true);
+ G.key(church,'2');snap(church,6.807,'종',true);
  const eve=visit(22);eve.notebook.lantern=4;S.night.start(eve);
  for(let j=1;j<827;j++)G.frame(eve,w,h,1+j/30);
  snap(eve,1+827/30,'Lantern-Night');

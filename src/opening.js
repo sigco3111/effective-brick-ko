@@ -10,7 +10,7 @@ Sky.opening=(()=>{
  const light=shine(0xffeb9a),neon=shine(0x9feeff),red=shine(0xff6177);
  const colors=[0x863171,0x7140a6,0xb33a33,0xd7552d,0x288664,0x248795,0xbb6422,0x304889,0x7b342d,0x29527d,0xcc414a,0x3d3986];
  const owners=[12,0,5,7,11,13];
- const signs=['ENCORE','NIGHT BUS','THE MILL','HOT ROLLS','MOON SEED','GLASS','SUN SHOP','WICK','BELLS','TIDE','AIR SHOW','MATINEE'];
+ const signs=['앙코르','밤 버스','방앗간','갓 구운 빵','달의 씨앗','유리','태양 상점','윅','종','조수','에어쇼','낮 공연'];
  const seed=98320;
  function spot(o){
     const p=Sky.rules.spots[o.n];
@@ -67,7 +67,7 @@ Sky.opening=(()=>{
     }
     for(const s of both)m.box(.927*s,3.211,-.533,.058,.48,.071,brass);
     m.at(0,3.511,-.638,0,4.41,()=>Q.sign(m,signs[k],0,0,0,.591,brass,ink,k%2?neon:light));
-    m.at(0,.735,-.552,0,2.37,()=>Q.sign(m,'BAY 88',0,0,0,.643,rim,dark,light))
+    m.at(0,.735,-.552,0,2.37,()=>Q.sign(m,'베이 88',0,0,0,.643,rim,dark,light))
  }
  function music(m,k){
     m.box(0,1.588,.185,2.47,.887,.366,black);
@@ -105,7 +105,7 @@ Sky.opening=(()=>{
        for(let j=-1;j<=1;j++)m.box(x+j*.083,y+.123,z-(b?.129:.214),.038,.052,.094,rim)
     }
     m.box(0,1.156,-.563,2.746,.051,.125,wood);
-    m.at(0,2.431,.266,0,2.64,()=>Q.sign(m,k===2?'FLOUR':'OAT',0,0,0,.67,brass,wood))
+    m.at(0,2.431,.266,0,2.64,()=>Q.sign(m,k===2?'밀가루':'오트',0,0,0,.67,brass,wood))
  }
  function garden(m,k){
     for(let j=-2;j<=2;j++){
@@ -188,7 +188,7 @@ Sky.opening=(()=>{
  // Only the player at the counter pays for the little moving props. Each
  // cue is a local response to one press. During a walk the static geometry
  // stays in the city cache, including its shadow and pickable triangles.
- const verbs=['Play','Play','Mill','Bake','Bloom','Bloom','Glow','Signal','Ring','Wind','Fly','Show film'];
+ const verbs=['연주','연주','방앗간','굽기','개화','개화','빛남','신호','울리기','감기','비행','영화 보기'];
  const sounds=['key65','key62','gear','board','ack','ack','gate','gate','chime1','gear','gate','reel'];
  function animate(o,out,cam,t){
     const a=cam.social;

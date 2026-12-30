@@ -113,8 +113,8 @@ Sky.wayfinder=(()=>{
     const width=m?Math.min(W-side-183,302):384;
     const x=W-side-width,h=m?77:84,y=bottom-h,cell=(width-12)*.25;
     const near=Sky.drive.nearby(g);
-    const items=[['bike',showBike?'walk':'bike',showBike?'Walk':'Bike','9'],['drive','car','Drive','C'],
-       ['fly','fly','Fly','F'],['travel','map','Map','V']];
+    const items=[['bike',showBike?'walk':'bike',showBike?'걷기':'자전거','9'],['drive','car','운전','C'],
+       ['fly','fly','비행','F'],['travel','map','지도','V']];
     Z.button(c,x,y,width,h,'black',4,2.65);
     for(const [i,[key,ic,label,k]]of items.entries()){
        const tx=x+6+i*cell,mx=tx+cell/2,dy=g.held===key?3:0,hot=hover(g,key);
@@ -124,7 +124,7 @@ Sky.wayfinder=(()=>{
        icon(c,ic,mx,yy+h*.33,m?30.5:34,milk);
        Z.letter(c,label,mx,yy+h*.74,m?16.7:18.7,hot?yellow:milk,'bold','center',cell-4,1.9,ink);
        if(!touch)Z.keycap(c,tx+cell-24,yy+8,k,false,17.2);
-       hit(g,key,tx,y,cell,h,(key==='drive'&&near?'Drive '+near.name:key==='travel'?'Travel map':label)+' ('+k+')')
+       hit(g,key,tx,y,cell,h,(key==='drive'&&near?'운전 '+near.name:key==='travel'?'여행 지도':label)+' ('+k+')')
     }
     const by=y-(m?62:72),bh=m?53:61;
     let action;
@@ -138,33 +138,33 @@ Sky.wayfinder=(()=>{
        const head=m?40:52,ty=by+bh*.47+(g.held==='meetDots'?3:0);
        Sky.puppets.head(c,x+head*.5+5,ty-1,head,host,true);
        const tx=x+head+7;
-       text(c,touch?'MEET':'MEET   G',tx,ty-(m?10:11),m?12.5:13.5,mint,'number','left',a-head-12,1.3);
+       text(c,touch?'만나기':'만나기   G',tx,ty-(m?10:11),m?12.5:13.5,mint,'number','left',a-head-12,1.3);
        Z.letter(c,title,tx,ty+(m?9:10),m?17.2:20.5,milk,'bold','left',a-head-13,1.8);
-       hit(g,'meetDots',x,by,a,bh,'Meet '+title+' (G)');
-       const ww=width-a-8,lab=wheel?'Ride wheel':m?'Go in':'Go inside';
-       button(c,g,'venue',x+a+8,by,ww,bh,lab,'lime',wheel?'wheel':'door',m?18.9:19.6,false,(wheel?'Ride ':'Enter ')+Sky.places.name(zone)+' (Enter)',touch?'':'Enter')
+       hit(g,'meetDots',x,by,a,bh,'만나기 '+title+' (G)');
+       const ww=width-a-8,lab=wheel?'관람차 타기':m?'들어가기':'안으로 들어가기';
+       button(c,g,'venue',x+a+8,by,ww,bh,lab,'lime',wheel?'wheel':'door',m?18.9:19.6,false,(wheel?'타기 ':'Enter ')+Sky.places.name(zone)+' (Enter)',touch?'':'들어가기')
     }else if(maze){
        const site=A.survey(g),ww=site>=0?(width-8)*.5:width;
-       button(c,g,'maze',x,by,ww,bh,'Maze run','lime','network',m?17.6:20);
-       if(site>=0)button(c,g,'survey',x+ww+8,by,ww,bh,'Plan '+R.spots[site].name,'navy','pin',m?17.6:20)
-    }else if(A.survey(g)>=0)action=['survey','Plan at '+R.spots[n].name,'pin','B'];
+       button(c,g,'maze',x,by,ww,bh,'미로 달리기','lime','network',m?17.6:20);
+       if(site>=0)button(c,g,'survey',x+ww+8,by,ww,bh,'계획 '+R.spots[site].name,'navy','pin',m?17.6:20)
+    }else if(A.survey(g)>=0)action=['survey','계획 위치 '+R.spots[n].name,'pin','B'];
     if(action){
        const [id,label,ic,letter]=action;
        button(c,g,id,x,by,width,bh,label,'lime',ic,m?19.2:21.4,false,label+' ('+letter+')')
     }
     const to=g.post?Sky.letters.nextPier(g):-1;
-    if(to>=0)button(c,g,'storyFerry',x,by-bh-8,width,bh,'Ferry to '+Sky.postbag.person(to),'light','boat',m?18:20,false,'Night ferry to '+Sky.postbag.person(to)+' (Z)')
+    if(to>=0)button(c,g,'storyFerry',x,by-bh-8,width,bh,'페리 목적지 '+Sky.postbag.person(to),'light','boat',m?18:20,false,'밤 페리 목적지 '+Sky.postbag.person(to)+' (Z)')
  }
  function tools(c,g,l,room,wheel,train,car,craft,side,top,w,back){
     const {mobile:m,W}=l,compact=m&&W<743,rx=W-side;
     const eyes=!room&&!wheel&&!train&&!craft&&!g.trip.fly;
-    const view=g.settings.follow?'First person':'Follow Scout';
-    const row=[['studio','camera','Photo walk (U)'],['daylight',g.trip.light===2?'moon':'sun',A.lights[g.trip.light]+'. Change light (T)'],['walkHelp','help','Roaming controls (H)']];
-    if(compact)row.push(['closeWalk','close','Exit roam (R)']);
+    const view=g.settings.follow?'1인칭':'스카우트 따라가기';
+    const row=[['studio','camera','사진 산책 (U)'],['daylight',g.trip.light===2?'moon':'sun',A.lights[g.trip.light]+'. 조명 바꾸기 (T)'],['walkHelp','help','탐험 조작 (H)']];
+    if(compact)row.push(['closeWalk','close','탐험 종료 (R)']);
     else button(c,g,'closeWalk',rx-136,top+7,136,54,back,'navy','left',19.9);
     let available=(rx-(compact?0:148))-(side+w+12);
     if(!m&&!wheel&&!train?.tower)available-=206;
-    if(!compact&&Sky.journal&&!car&&available>322)row.unshift(['notes','book','Field notes and games (N)']);
+    if(!compact&&Sky.journal&&!car&&available>322)row.unshift(['notes','book','현장 기록과 게임 (N)']);
     if(eyes&&((compact&&available>224)||!compact&&available>300))row.unshift(['follow',g.settings.follow?'locate':'walk',view+' (P)']);
     const cell=compact?Math.min(46.2,(available-10)/row.length):55.5;
     const width=cell*row.length+10;
@@ -183,7 +183,7 @@ Sky.wayfinder=(()=>{
     }
     if(compact&&eyes&&!row.some(a=>a[0]==='follow')&&!car){
        const x=side+106+10+156+10;
-       button(c,g,'follow',x,top+80,Math.min(172,rx-x),46,g.settings.follow?'First person':'Follow','navy',g.settings.follow?'locate':'walk',16.2,false,view+' (P)')
+       button(c,g,'follow',x,top+80,Math.min(172,rx-x),46,g.settings.follow?'1인칭':'따라가기','navy',g.settings.follow?'locate':'walk',16.2,false,view+' (P)')
     }
  }
  // A continuous street grid, with river, tiny squares and the footpaths in
@@ -263,7 +263,7 @@ Sky.wayfinder=(()=>{
        const {box:b,line:l,oval:o,poly}=p;
        const base='#183b53',shadow='#276354',sky='#9fe7ff',jade='#2f9874',coral='#e95946';
        o(13,17,11,2,shadow);
-       if(estate==='The Orangery'){
+       if(estate==='오렌지 온실'){
           for(let i=-1;i<=1;i++){
              const a=13+i*7,k=i?10:5;
              b(a-3,k,7,17-k,base);b(a-2,k,5,16-k,'#64caf0');
@@ -272,14 +272,14 @@ Sky.wayfinder=(()=>{
              o(a-1,13,1,1,'#ff7f2a');b(a,12,1,1,yellow)
           }
           b(2,16,23,2,base);b(2,16,23,1,milk)
-       }else if(estate==='Solstice Court'){
+       }else if(estate==='지점의 정원'){
           for(let i=0;i<8;i++){
              const s=Math.sin(i*Math.PI/4),a=Math.cos(i*Math.PI/4);
              l(13+s*7,9+a*7,13+s*9,9+a*9,yellow,2)
           }
           o(13,9,6,6,'#e7762f');o(13,8,5,5,yellow);o(11,6,2,1,milk);
           b(8,15,11,2,milk);b(6,17,15,1,'#c5573d')
-       }else if(estate==='Rain Garden'){
+       }else if(estate==='비의 정원'){
           o(13,15,11,4,base);o(13,14,10,3,'#419cd5');o(13,14,7,2,sky);o(13,14,5,1,'#3085b7');
           b(11,9,5,6,base);b(12,9,2,5,'#ffe1a4');o(13,9,6,2,base);b(8,8,11,1,milk);
           for(let a of [-1,1]){
@@ -287,20 +287,20 @@ Sky.wayfinder=(()=>{
              b(13+a*7,7,1,5,milk);b(12+a*9,13,3,1,milk)
           }
           b(13,2,1,6,milk)
-       }else if(estate==='Sky Terrace'){
+       }else if(estate==='하늘 테라스'){
           for(const i of [0,-1,1]){
              const a=13+i*7,h=i?11:4;
              b(a-3,h,7,18-h,base);b(a-2,h+1,4,16-h,'#4194c5');
              for(let j=h+2;j<=16;j+=3)b(a-3,j,6,1,sky);
              b(a-4,h,9,1,milk);b(a-3,h-2,7,2,'#489644');o(a-1,h-2,2,1,'#c7e263')
           }
-       }else if(estate==='Hedge Maze'){
+       }else if(estate==='산울타리 미로'){
           b(2,3,23,15,base);b(3,4,21,13,'#daec93');
           for(const [u,v,w,h] of [[3,4,18,2],[3,5,2,12],[7,8,2,6],[8,8,10,2],[11,11,2,6],[22,4,2,13],[16,9,2,5],[5,16,7,1],[18,16,6,1]]){
              b(u,v,w,h,shadow);b(u,v,w,1,jade)
           }
           b(13,1,1,6,milk);b(14,1,5,3,coral)
-       }else if(estate==='The Lyre'){
+       }else if(estate==='리라'){
           for(let i=9;i<=17;i+=2)b(i,7,1,8,milk);
           for(const d of [-1,1]){
              l(13+d*9,5,13+d*6,14,'#e59730',3);l(13+d*6,14,13,17,yellow,3);
@@ -347,9 +347,9 @@ Sky.wayfinder=(()=>{
           disk(c,cx,cy,v*5.54,ink,milk,1);
           position(c,cx,cy,3.74*v,r.yaw)
        }
-       hit(g,k,a-scale,b-deep,w+2*scale,h+2*deep,p.name+' · '+A.mapName(s,p.n)+(open?' · Open site':'')+(active?' · Selected':''))
+       hit(g,k,a-scale,b-deep,w+2*scale,h+2*deep,p.name+' · '+A.mapName(s,p.n)+(open?' · 부지 열기':'')+(active?' · 선택됨':''))
     }
-    for(const [i,a,w,label,image] of [[31,3,81,'Paradise Pier','camera'],[30,89,102,'Meridian Bridge','water'],[32,196,81,'Wick Light','sun']]){
+    for(const [i,a,w,label,image] of [[31,3,81,'파라다이스 부두','camera'],[30,89,102,'메리디안 다리','water'],[32,196,81,'윅 라이트','sun']]){
        const k='goLot'+i,active=r.selected===i,hot=hover(g,k),ax=x+a*scale,ay=y+160.3*deep;
        const h=Math.min(scale*22,21*deep);
        X.fill(c,ax,ay-h*.5+deep,w*scale,h,ink,3*v);
@@ -357,7 +357,7 @@ Sky.wayfinder=(()=>{
        icon(c,image,ax+v*9,ay-v*.5,13*v,active?ink:milk);
        text(c,label,ax+(w*scale+v*13)*.5,ay-v*.4,9.61*scale,active||hot?ink:milk,'bold','center',w*scale-19*v);
        if(n===i)position(c,ax+7*v,ay-8*v,3.71*v,r.yaw);
-       hit(g,k,ax,ay-deep*14,w*scale,deep*28,label+(active?' · Selected':''))
+       hit(g,k,ax,ay-deep*14,w*scale,deep*28,label+(active?' · 선택됨':''))
     }
     c.restore()
  }

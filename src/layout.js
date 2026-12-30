@@ -97,7 +97,7 @@ Sky.layout=(()=>{
    const logoScale=mobile?Math.min(.779,(width-234-Sky.meet.badgeWidth(l))/224):Math.min(1,width/1421);
    const jump=!g.still&&g.motion?.kind==='build'?Sky.brand.launch(g.now-g.motion.at):0;
    I.logo(c,padX,ty,mobile?Math.min(.658,logoScale):logoScale,mobile?'short':'wide',jump);
-   const ids=['book','help','audio','menu'],labels=['All districts','How to play',g.mute?'Enable sound':'Mute sound','Run menu'];
+   const ids=['book','help','audio','menu'],labels=['모든 구역','게임 방법',g.mute?'소리 켜기':'소리 끄기','메뉴'];
    for(let k=0;k<4;k++){
      const gap=mobile?46:54;
      small(c,g,ids[k],['deck','help',g.mute?'mute':'sound','menu'][k],W-pad-(mobile?34:50)-(3-k)*gap,ty,mobile?41:47,labels[k],true)
@@ -123,18 +123,18 @@ Sky.layout=(()=>{
         text(c,tail,x0,yy+11,mobile?14.5:17,P.mint,'number','left',bound-x0)
       }
    }
-   item(0,a,'money',ut?'ECONOMY':after?pass?'AFTER PASS':'AFTER BUILD':'BUDGET',
-      ut?'Free build':R.money(after?.budget??s.budget),ut?'':'+'+R.money(after?.income??R.income(s))+'/day');
+   item(0,a,'money',ut?'경제':after?pass?'패스 후':'건설 후':'예산',
+      ut?'자유 건설':R.money(after?.budget??s.budget),ut?'':'+'+R.money(after?.income??R.income(s))+'/일');
    const speedy=R.discovery(s),left=after?.left??s.days;
-   item(a,b-a,'calendar',ut?'TIME':speedy?'CITY DAY':left===1?'DAY LEFT':'DAYS LEFT',ut?'Unlimited':speedy?(after?.time??s.time)+1:left,'',!ut&&!speedy&&left<3);
+   item(a,b-a,'calendar',ut?'시간':speedy?'도시 일차':left===1?'남은 일':'남은 일',ut?'무제한':speedy?(after?.time??s.time)+1:left,'',!ut&&!speedy&&left<3);
    const xx=x+span*b+(mobile?14:28),end=x+span-(mobile?1:12);
    if(ut){
      if(!mobile)icon(c,'trophy',xx+13,yy,31,P.lime);
      const offset=mobile?0:42;
-     text(c,'POST-SINGULARITY',xx+offset,yy-nm,head,P.mint,'number','left',end-xx-offset,1.36);
-     text(c,'Utopia',xx+offset,yy+10,mobile?23:26,'#fff','italic','left',end-xx-offset)
+     text(c,'포스트 특이점',xx+offset,yy-nm,head,P.mint,'number','left',end-xx-offset,1.36);
+     text(c,'유토피아',xx+offset,yy+10,mobile?23:26,'#fff','italic','left',end-xx-offset)
    }else{
-     const label=after?.lost?'DEADLINE MISSED':after?.win?'UTOPIA':after?.phase?'PHASE COMPLETE':speedy?(mobile?'TO UTOPIA':'TO UTOPIA   /   '+R.stages[s.stage].toUpperCase()):(mobile?'P'+(s.stage+1):'PHASE 0'+(s.stage+1)+' / 03')+'   '+R.stages[s.stage].toUpperCase();
+     const label=after?.lost?'마감 초과':after?.win?'유토피아':after?.phase?'단계 완료':speedy?(mobile?'유토피아까지':'유토피아까지   /   '+R.stages[s.stage].toUpperCase()):(mobile?'P'+(s.stage+1):'단계 '+(s.stage+1)+' / 03')+'   '+R.stages[s.stage].toUpperCase();
      text(c,label,xx,yy-nm,head,after?.lost?'#ffaf83':'#c8eaff','number','left',end-xx-(after?0:mobile?43:58),mobile?.9:1.21);
      const tx=xx+(mobile?20:32);
      icon(c,'evolve',xx+(mobile?6:9),yy+11,mobile?19:24,P.lime);
@@ -168,12 +168,12 @@ Sky.layout=(()=>{
         c.fillStyle='#141337';c.fillRect(bx+1+(bw-4)*u,yy+2,2.3,14)
      }
    }
-   hit(g,'ledger',x,yy-30,span,60,'Budget, days, progress and bonuses')
+   hit(g,'ledger',x,yy-30,span,60,'예산, 일수, 진행도, 보너스')
  }
  function cameraBar(c,g,l){
    const {W,H,mobile}=l;
    const x=mobile?12:27,y=H-42,size=mobile?39:48,step=mobile?42:51;
-   const controls=[['turnL','turnL','Rotate left'],['turnR','turnR','Rotate right'],['less','minus','Zoom out'],['more','plus','Zoom in'],['focus','locate','Center the camera']];
+   const controls=[['turnL','turnL','왼쪽 회전'],['turnR','turnR','오른쪽 회전'],['less','minus','축소'],['more','plus','확대'],['focus','locate','카메라 중앙']];
 
    const w=controls.length*step+10;
    const left=x;
@@ -185,9 +185,9 @@ Sky.layout=(()=>{
      small(c,g,id,ico,tx,y,size,title)
    }
    Sky.meet.board(c,g,l,left,y,true);
-   button(c,g,'save',W-(mobile?170:223),y-25,mobile?157:196,50,'Save view','lime','camera',mobile?17:19);
-   button(c,g,'roam',W-(mobile?205:257),15,mobile?118:169,46,'Roam','navy','walk',mobile?17:19);
-   small(c,g,'back','close',W-37,37,48,'Return',true);
+   button(c,g,'save',W-(mobile?170:223),y-25,mobile?157:196,50,'시점 저장','lime','camera',mobile?17:19);
+   button(c,g,'roam',W-(mobile?205:257),15,mobile?118:169,46,'탐험','navy','walk',mobile?17:19);
+   small(c,g,'back','close',W-37,37,48,'돌아가기',true);
    I.logo(c,23,38,mobile?.677:1,mobile?'short':'wide');
  }
  function aim(c,g,l,cam,o){
@@ -237,7 +237,7 @@ Sky.layout=(()=>{
     }
     const shelf=Sky.planner.shelf(l,g);
     const h=mobile?37:43;
-    const lab=ut?(fill?'Replace '+R.cards[s.slots[o.n]].name:'Open site'):o.water?'Waterfront  +$2M':o.bonus?(o.bonus>2?'Era links  +':'Era link  +')+o.bonus:'Inland site';
+    const lab=ut?(fill?'교체 '+R.cards[s.slots[o.n]].name:'부지 열기'):o.water?'해안  +$2M':o.bonus?(o.bonus>2?'시대 연결  +':'시대 연결  +')+o.bonus:'내륙 부지';
     const w=(mobile?58:68)+lab.length*(mobile?7.51:9.02);
     const nearEdge=Math.max(...v.map(p=>p[1]));
     let yy=(projected?y+(nearEdge-y)*.828:y-3)+(g.still?0:1.74*sin(t*2.747));
@@ -263,7 +263,7 @@ Sky.layout=(()=>{
        if(value)text(c,value,u,j,15.7,hot?P.dark:a.water?P.mint:P.lime,'number','center',r*1.83);
        else icon(c,a.fill?'swap':'plus',u,j,r*1.32,hot?P.dark:'#fff');
        const rr=Math.min(25,r+7,u,W-u,j,H-j);
-       hit(g,id,u-rr,j-rr,rr*2,rr*2,'Select '+(p.water?'waterfront':'inland')+' site '+p.name+(value?' · '+(a.water?'$2M rebate':value+' progress'):''),false,'round')
+       hit(g,id,u-rr,j-rr,rr*2,rr*2,'선택 '+(p.water?'waterfront':'inland')+' site '+p.name+(value?' · '+(a.water?'$2M 환급':value+' progress'):''),false,'round')
     }
     if(!labelVisible)return;
     X.fill(c,xx-w/2-2,yy-h/2-2,w+4,h+4,edge,12);
@@ -272,7 +272,7 @@ Sky.layout=(()=>{
     X.fill(c,tx,yy-h/2+5,tag,h-11,edge,6);
     text(c,site.name,tx+tag/2,yy-1,mobile?17.2:19.3,'#201940','number','center',tag-4);
     text(c,lab,xx+tag/2+1,yy,mobile?15.7:17.5,'#ffffff','bold','center',w-tag-22);
-    hit(g,'selected',xx-w/2,yy-h/2,w,h,site.name+'. '+lab+'. Choose another site');
+    hit(g,'selected',xx-w/2,yy-h/2,w,h,site.name+'. '+lab+'. 다른 부지 고르기');
  }
  function effects(c,g,l,cam){
    const t=time(g);
@@ -312,7 +312,7 @@ Sky.layout=(()=>{
       const [u,v]=cam.proj([p.x+r*Math.cos(a),f*(2.86+1.75*Math.cos(a*3)),p.z+r*Math.sin(a)]);
       line(c,[[u,v],[u,v+6*(1-f)]],k%2?'#c0fc45':'#fff',2.3)
    }
-   const label=s.stage===3?'Built':'+'+m.o.points;
+   const label=s.stage===3?'건설됨':'+'+m.o.points;
    const yy=Math.max(l.top+32,y-65-f*63);
    rect(c,x-41,yy-19,82,38,12,P.lime);text(c,label,x,yy,21,P.navy,'number','center');c.restore()
  }
@@ -323,7 +323,7 @@ Sky.layout=(()=>{
        const id=i?'build':'pass',x=cx-bw/2+(gap+w)*i;
        const off=i&&o.blocked,active=!off&&(g.drag?g.drag.dx*(i?1:-1)>32:hover(g,id));
        const col=off?'#e4eaf3':i?P.navy:'#f6fbff';
-       const title=free?(i?o.replace?'Replace':'Place':'Next'):i?'Build':'Pass';
+       const title=free?(i?o.replace?'교체':'놓기':'다음'):i?'건설':'패스';
        
        c.save();c.translate(x,y-bh/2+(g.held===id?2:active?-1:0));
        Z.button(c,0,0,w,bh,off?'off':i?active?'paper':'yellow':active?'blue':'navy',5,2.5,g.held===id);
@@ -337,18 +337,18 @@ Sky.layout=(()=>{
     }
     const x=cx-bw/2,ny=last-nh/2,prev=s.deck[1],dim=s.swapped&&!free;
     Z.button(c,x,ny,bw,nh,'black',3,2.4);
-    const n=free?'Pick district':R.cards[prev].name;
+    const n=free?'구역 고르기':R.cards[prev].name;
     const tw=free?99:112;
     icon(c,'deck',x+24,last,22,P.mist);
-    if(!free)text(c,'NEXT',x+42,last,13,P.mist,'number','left',44,1);
+    if(!free)text(c,'다음',x+42,last,13,P.mist,'number','left',44,1);
     text(c,n,x+(free?45:92),last,mobile?17.4:18.6,'#fff','bold','left',bw-tw-(free?52:100));
     const a=x+bw-tw,recover=!dim&&o.blocked&&!R.quote(s,prev,g.site).blocked;
     const swatch=dim?'#a8bad0':recover?P.navy:'#fff';
     Z.button(c,a-1,ny+5,tw-6,nh-11,dim?'off':recover?'yellow':hover(g,'swap')?'blue':'navy',3,2,g.held==='swap');
     icon(c,dim?'check':'swap',a+20,last,19.3,swatch);
-    text(c,dim?'Used':'Swap',a+36,last,17,swatch);
-    hit(g,free?'bookMore':'next',x,ny,bw-tw,nh,free?'Choose any district':'Preview '+n);
-    hit(g,'swap',a,ny,tw,nh,'Swap with '+R.cards[prev].name,dim)
+    text(c,dim?'사용됨':'교체',a+36,last,17,swatch);
+    hit(g,free?'bookMore':'next',x,ny,bw-tw,nh,free?'원하는 구역 선택':'미리보기 '+n);
+    hit(g,'swap',a,ny,tw,nh,'교체 대상 '+R.cards[prev].name,dim)
  }
  // The moving card uncovers a printed back. The offset brick courses
  // only need to be drawn while the top card is off its rest position.
@@ -374,7 +374,7 @@ Sky.layout=(()=>{
     const x=Math.min(w*.426,h*1.043)*.5+4,y=h-58;
     X.fill(c,x-57,y-13,114,27,'#101643ec',7);
     icon(c,'left',x-42,y,16,'#91ebff');
-    text(c,'SWIPE',x,y,15.3,'#fffbe1','number','center',61,1.3);
+    text(c,'밀기',x,y,15.3,'#fffbe1','number','center',61,1.3);
     icon(c,'right',x+42,y,16,P.lime)
  }
  // This is a preview until pointer-up. A diagonal drag that only looks
@@ -384,11 +384,11 @@ Sky.layout=(()=>{
     const free=R.openCity(s),locked=right&&o.blocked;
     const ready=!locked&&Sky.planner.swipeReady(w,g.now-g.press.at,dx,g.drag.rawY||0);
     const risk=!free&&!locked&&Sky.planner.forecast(s,o,!right).lost;
-    const verb=right?free?o.replace?'Replace':'Place':'Build':free?'Next':'Pass';
+    const verb=right?free?o.replace?'교체':'놓기':'건설':free?'다음':'패스';
     const town=R.spots[o.n]?.name;
-    const head=right?verb+(town?' '+town:''):free?'Next card':'Pass +'+R.money(R.passGain(s));
-    const instruction=ready?'Release to '+(free&&!right?'skip':verb.toLowerCase()):right?'Swipe right':'Swipe left';
-    const note=locked||(risk?'Deadline missed':instruction);
+    const head=right?verb+(town?' '+town:''):free?'다음 카드':'패스 +'+R.money(R.passGain(s));
+    const instruction=ready?'놓으면 '+(free&&!right?'skip':verb.toLowerCase()):right?'오른쪽으로 밀기':'왼쪽으로 밀기';
+    const note=locked||(risk?'마감을 넘겼어요':instruction);
     const dark='#151538',accent=locked||risk?'#ff9c72':right?'#ffdc68':'#9de6ff';
     const W=m?201:223,H=m?73:82,cut=m?47:54;
     // Keep the permit legible even as the card slides off the screen.
@@ -439,7 +439,7 @@ Sky.layout=(()=>{
        c.save();c.globalAlpha=(1-q*q);card(m.o,u,m.dy+q*q*h*.1,u/w*.26,1-q*.129);c.restore()
     }
     c.restore();
-    hit(g,'card',cx-w/2,cy-h/2,w,h,o.c.name+', '+R.eras[o.c.era]+'. '+(R.openCity(g.s)?'Free to build':R.money(o.cost)+'. '+R.count(o.days,'day')+'. +'+o.points+' progress. '+o.c.effect)+' Tap for details. Swipe left to '+(R.openCity(g.s)?'see another card or right to place.':'pass or right to build.'));
+    hit(g,'card',cx-w/2,cy-h/2,w,h,o.c.name+', '+R.eras[o.c.era]+'. '+(R.openCity(g.s)?'무료 건설':R.money(o.cost)+'. '+R.count(o.days,'day')+'. +'+o.points+' progress. '+o.c.effect)+' 눌러 자세히 보고, 왼쪽으로 밀면 '+(R.openCity(g.s)?'다른 카드를 보거나 오른쪽으로 놓으세요.':'패스하거나 오른쪽으로 건설하세요.'));
     controls(c,g,l,o)
  }
  function draw(c,g,l,cam,o){

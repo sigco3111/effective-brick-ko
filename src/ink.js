@@ -1,6 +1,6 @@
 'use strict';
 Sky.ink=(()=>{
- const fonts={regular:'BrickLocal',bold:'BrickExpress',italic:'BrickTerminal',number:'BrickExpress'};
+ const fonts={regular:"'BrickLocal','Galmuri9'",bold:"'BrickExpress','Galmuri9'",italic:"'BrickTerminal','Galmuri9'",number:"'BrickExpress','Galmuri9'"};
  const colors={navy:'#202742',dark:'#161b33',paper:'#fff1ce',milk:'#fffae5',mist:'#bed4d5',blue:'#4079c2',lime:'#ffcb59',mint:'#8ae4b8',coral:'#ff8863'};
  function grad(c,x,y,a,b,cols){
    const g=c.createLinearGradient(x,y,a,b);

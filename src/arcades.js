@@ -8,7 +8,7 @@ Sky.arcades=(()=>{
  const steel=0x93acb9,red=0xd0482c,glass=0x2f677f,green=0x408152;
  const warm=shine(0xffda88),cool=shine(0x91f8ef),violet=shine(0xc699ff),H=tau/4;
  const trim=[slate,cream,0xb7e3d6,0xe3eef0],walls=[slate,0xa8472d,0x247777,0x404784];
- const names=['','the Lantern Lofts','the Ribbon Arcade','the Kite Studios'];
+ const names=['','등불 로프트','리본 아케이드','연 작업실'];
  function arch(m,x,z,r,spring,depth,col){
     for(let i=0;i<10;i++){
        const a=i*H/5,b=(i+1)*H/5;
@@ -137,7 +137,7 @@ Sky.arcades=(()=>{
           home=8200+e.a*3+previous+cursor;break
        }
     }
-    const name=['Tavi','Rook','Brick','Fia','Hazel','Pace','Lake','Reed','Aster','Mei','Noel'][home%11];
+    const name=['타비','룩','벽돌','피아','헤이즐','페이스','레이크','리드','애스터','메이','노엘'][home%11];
     const coat=[0xed4936,0xffbe49,0x267496,0x68cb80,0x347fc5,0x784586][home%6];
     return {id:(home-8200)%14,name,seed,home,coat,scale:.058,walk:0}
  }
@@ -159,12 +159,12 @@ Sky.arcades=(()=>{
        if(n!==e.a&&n!==e.b)continue;
        if(slot>=e.count){slot-=e.count;continue}
        const at=Sky.rules.spots[n===e.a?e.b:e.a].name;
-       if(e.line>=0)return 'I take '+(e.line?'Coral':'Jade')+' to '+at+'.';
-       if(n===e.b)return 'I cycle here from '+at+'.';
-       if(e.via>=0)return 'I cross '+Sky.rules.spots[e.via].name+' to reach '+at+'.';
-       return 'My job is next door at '+at+'.'
+       if(e.line>=0)return '제가 맡을게요 '+(e.line?'코랄':'제이드')+' to '+at+'.';
+       if(n===e.b)return '여기까지 자전거로 왔어요: '+at+'.';
+       if(e.via>=0)return '건너요 '+Sky.rules.spots[e.via].name+' to reach '+at+'.';
+       return '내 일감은 옆집이에요: '+at+'.'
     }
-    return mode===1?'Is anyone nearby hiring?':'We have room for more.'
+    return mode===1?'근처에 사람 구하는 데 있어?':'자리는 아직 남아 있어.'
  }
  return {build,residents,greeting,names,person}
 })();

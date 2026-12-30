@@ -265,13 +265,13 @@ Sky.souvenirs=(()=>{
  const number=k=>String(k+1).padStart(2,'0');
  function caption(p,k){
     const who=B.person(k>>1),m=p.marks[k],v=B.choice(k);
-    if(!m)return B.unlocked(p,k>>1)?v.title:who+'  /  Sealed';
+    if(!m)return B.unlocked(p,k>>1)?v.title:who+'  /  봉인';
     return v.place
  }
  function position(p,k){
     const a=p.marks[k].shop,grid=n=>Sky.rules.spots[n].name;
     const pier=grid(Sky.quay.piers[k>>1].n);
-    return B.person(k>>1).toUpperCase()+'   /   PIER '+pier+(a?'   /   SHOP '+grid(a.n):'')
+    return B.person(k>>1).toUpperCase()+'   /   부두 '+pier+(a?'   /   상점 '+grid(a.n):'')
  }
  function picture(c,p,k,x,y,w,h,stamp){
     photo(c,p,k,x,y,w,h);
@@ -298,9 +298,9 @@ Sky.souvenirs=(()=>{
        box(27,33,a-54,3,pen);
        c.restore()
     }
-    text(c,'Postcards from Meridian Bay',77,142,97,pen,'italic','left',1480,-.85);
-    text(c,'SOUVENIR  SERIES   /   CITY  '+number(p.tours),81,77,26,orange,'number','left',851,5);
-    text(c,'STAMPS',1788,84,26,seaInk,'number','center',276,5);
+    text(c,'메리디안 베이의 엽서',77,142,97,pen,'italic','left',1480,-.85);
+    text(c,'기념  시리즈   /   도시  '+number(p.tours),81,77,26,orange,'number','left',851,5);
+    text(c,'스탬프',1788,84,26,seaInk,'number','center',276,5);
     text(c,number(stampCount-1)+' / 12',1788,145,56,pen,'bold','center',265);
     Sky.badge.logotype(c,1935,70,382);
     box(76,213,2247,4,pen);box(76,222,2247,2,pen);
@@ -315,18 +315,18 @@ Sky.souvenirs=(()=>{
        }else{
           c.save();c.setLineDash([13,11]);c.lineWidth=4;c.strokeStyle='#c4a57c';c.strokeRect(x+18,y+18,w-36,270);c.restore();
           c.save();c.globalAlpha=.18;Sky.puppets.head(c,x+w*.5,y+138,182,B.host(i),false);c.restore();
-          text(c,'UNPOSTED',x+w/2,y+250,25,textColor,'number','center',338,5);
+          text(c,'미발송',x+w/2,y+250,25,textColor,'number','center',338,5);
           text(c,B.person(i).toUpperCase(),x+20,y+329,25,textColor,'number','left',w-104,1.2)
        }
        text(c,number(k),x+w-21,y+327,30,textColor,'number','right',82,1.1);
        text(c,earned?caption(p,k):B.choice(k).title,x+19,y+381,44,textColor,'italic','left',w-39)
     }
     box(76,1655,2247,3,pen);
-    text(c,stampCount===12?'All twelve, signed and stamped.':'Room for '+(12-stampCount)+' more.',77,1707,36,pen,'bold','left',845);
+    text(c,stampCount===12?'열두 장 모두, 서명과 스탬프까지.':'여유 '+(12-stampCount)+' more.',77,1707,36,pen,'bold','left',845);
     for(let i=0;i<12;i++){
        const x=1072+i*24;box(x,1692,17,26,p.marks[i]?i%2?orange:seaInk:'#c6a97c')
     }
-    text(c,'CLUB   88    /    MERIDIAN   BAY   POST',2320,1707,28,seaInk,'number','right',826,3);
+    text(c,'클럽   88    /    메리디안   베이   우편',2320,1707,28,seaInk,'number','right',826,3);
     return canvas
  }
  async function save(g,a){
@@ -335,11 +335,11 @@ Sky.souvenirs=(()=>{
     a.busy=true;
     try{
        const open=g.wire.previewSheet||g.wire.download;
-       if(!open)throw Error('PNG download unavailable');
+       if(!open)throw Error('PNG 다운로드 불가');
        await open(print(g.post),'Effective-Brick-Postcards-'+number(n-1)+'.png');
-       a.tip='PNG ready';Sky.game.cue(g,'shutter')
+       a.tip='PNG 준비 완료';Sky.game.cue(g,'shutter')
     }catch{
-       a.tip='Could not save';Sky.game.cue(g,'disabled')
+       a.tip='저장하지 못했어요';Sky.game.cue(g,'disabled')
     }finally{
        a.busy=false;g.wire.change?.(g)
     }
@@ -363,12 +363,12 @@ Sky.souvenirs=(()=>{
           text(c,number(k),x+14,y+20,15,col,'number','left',40)
        }
        text(c,caption(p,k),x+d/2,y+b-(m?15:17),m?15.8:17.5,col,'bold','center',d-15);
-       hit(g,id,x,y,d,b,(earned?'Read '+B.person(i)+'’s reply, '+B.choice(k).place:ok?'Try '+B.choice(k).title:'Help '+B.person(i-1)+' first'),!ok)
+       hit(g,id,x,y,d,b,(earned?'읽기 '+B.person(i)+'’s reply, '+B.choice(k).place:ok?'시도 '+B.choice(k).title:'도움말 '+B.person(i-1)+' first'),!ok)
     }
     const col=footer+24,saveW=m?172:222,n=p.order.length;
-    text(c,a.tip||(n===12?'Complete set!':n+' / 12 stamped'),pad+7,col,m?19.2:22.5,'#fff0aa','bold','left',m?203:239);
-    if(!m)text(c,n===12?'Pick a card to read the reply.':'Choose a route or a reply.',w/2,col,18.6,'#cae2ff','regular','center',322);
-    button(c,g,'letters.save',w-pad-saveW,footer,saveW,52,a.busy?'Working…':'View PNG','lime','camera',m?18:20,a.busy||!n,'Preview and save your collection as a picture (K)')
+    text(c,a.tip||(n===12?'전체 세트!':n+' / 12개 스탬프'),pad+7,col,m?19.2:22.5,'#fff0aa','bold','left',m?203:239);
+    if(!m)text(c,n===12?'카드를 골라 답장을 읽어 보세요.':'경로나 답장을 고르세요.',w/2,col,18.6,'#cae2ff','regular','center',322);
+    button(c,g,'letters.save',w-pad-saveW,footer,saveW,52,a.busy?'작업 중…':'PNG 보기','lime','camera',m?18:20,a.busy||!n,'수집품을 그림으로 미리 보고 저장 (K)')
  }
  return {plate,photo,print,picture,save,wall}
 })();

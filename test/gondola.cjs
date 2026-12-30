@@ -44,7 +44,7 @@ try{
           const cam=S.street.camera(w,h,start,p.yaw+.939+Math.PI,.181,1,1.087);
           const key=i?'B':'A';
           g.now=t;g.trip={};const hit=K.target(g,cam,dir);sample.rays++;
-          assert.equal(hit.title,'Ride the '+K.label(i));sample.visible++;
+          assert.equal(hit.title,'타기 '+K.label(i));sample.visible++;
           if(native)E.png(native.draw(s,cam,t),'gondola-'+key)
        }
     }

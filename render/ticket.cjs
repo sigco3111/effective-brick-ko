@@ -89,7 +89,7 @@ function card(){
  c.globalCompositeOperation='multiply';c.globalAlpha=.976;c.drawImage(P.image(0),627,102,524,375);
  c.restore();
  heading('A day in',51,154,100,550);
- heading('Meridian Bay',50,249,98.2,553);
+ heading('메리디안 베이',50,249,98.2,553);
  prose(['Put a castle next to a glass office tower.','Walk through the gate and look up.','That skybridge was on the card.'],56,334,529,26.4,34.5,ink,'regular');
  k.arrow([[386,448],[481,460],[554,450],[628,406]],brick);
  note('B4 / TIDEGLASS ABBEY',65,439,16.8,-.018,brick,.99);

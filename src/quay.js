@@ -188,7 +188,7 @@ Sky.quay=(()=>{
        m.cyl(0,.87,1.26,.322,.149,navy,8,.156);
        m.ball(0,.97,1.26,.053,.053,.053,brass);
        dial(m,0,.752,1.054,.125,brass);
-       sign(m,'NIGHT LINE',0,.504,.877,.777);
+       sign(m,'밤 노선',0,.504,.877,.777);
        bench(m,.267,.893)
     }
  }
@@ -213,7 +213,7 @@ Sky.quay=(()=>{
        m.ball(x,.258,1.023,.06,.05,.085,j%2?brass:orange,6,4);
        for(let k=0;k<3;k++)m.box(x,.301,.983+.041*k,.039,.006,.011,butter)
     }
-    sign(m,boat?'ROLLS':'FLOUR',0,boat?.524:.127,.825,.553,brass,wood)
+    sign(m,boat?'빵':'밀가루',0,boat?.524:.127,.825,.553,brass,wood)
  }
  function glass(m,roseWindow){
     const green=roseWindow?violet:fern;
@@ -236,7 +236,7 @@ Sky.quay=(()=>{
        }
        m.ball(x,.27+y*.382,1.057,.027,.027,.025,brass)
     }
-    sign(m,roseWindow?'GLASS':'BLOOM',0,.511,.936,.597,cream,green,snow);
+    sign(m,roseWindow?'유리':'개화',0,.511,.936,.597,cream,green,snow);
     for(let j=0;j<4;j++)m.ball(.303-.202*j,.411,.997,.022,.043,.022,lamp)
  }
  function light(m,mirror){
@@ -260,7 +260,7 @@ Sky.quay=(()=>{
        m.cyl(d*.473,.17,1.07,.036,.289,navy,7);
        m.ball(d*.473,.35,1.07,.073,.075,.073,lamp)
     }
-    sign(m,mirror?'WICK':'SOL',0,.159,.865,.376,cream,navy,ice)
+    sign(m,mirror?'윅':'솔',0,.159,.865,.376,cream,navy,ice)
  }
  function clock(m,tide){
     m.box(0,.105,1.267,.782,.173,.607,tide?teal:red);
@@ -279,7 +279,7 @@ Sky.quay=(()=>{
        m.cyl(0,.414,1.271,.236,.022,wood,14);
        m.cyl(0,.695,1.271,.127,.045,butter,14,.123)
     }
-    sign(m,tide?'TIDE':'CHIME',0,.157,.928,.589,brass,navy)
+    sign(m,tide?'조수':'차임',0,.157,.928,.589,brass,navy)
  }
  function theatre(m,cinema){
     for(const d of sides)post(m,.455*d,1.347,.779,red);
@@ -303,7 +303,7 @@ Sky.quay=(()=>{
           m.ball(.215-j*.165,.433,1.3,.107,.086,.111,cream,6,3)
        }
     }
-    sign(m,cinema?'PICTURES':'CLOUD 9',0,.859,1.274,.846,brass,red,snow);
+    sign(m,cinema?'영화':'클라우드 9',0,.859,1.274,.846,brass,red,snow);
     for(let k=-4;k<5;k++)m.ball(k*.095,.766,1.261,.027,.026,.029,k%2?lamp:ice,5,3);
     for(const d of sides)bench(m,.234*d,1.073)
  }
@@ -464,7 +464,7 @@ Sky.quay=(()=>{
     m.at(p.x,0,p.z,p.yaw,1,()=>m.at(-.407,.309,.477,-.591,1,()=>{
        m.block(0,-.02,0,.168,.031,.11,wood,.307,.171);
        m.box(0,-.006,0,.307,.012,.177,brass);
-       const label=['ECHO','OAT','CLOVER','SOL','TICK','SUNDAE'][from];
+       const label=['에코','오트','클로버','솔','틱','선데이'][from];
        sign(m,label,0,-.037,-.079,label.length===3?.17:.218,accent[from],navy,snow);
        // The low profile toys sit on a sloped stand to expose their
        // silhouette from a child's eye height.

@@ -8,20 +8,20 @@ Sky.title=(()=>{
  function options(g){
     const s=g.s,history=s.history.length||g.stats.wins;
     if(g.front==='new')return [
-       ['mode2','Discovery','walk','Fast build'],
-       ['mode0',R.modes[0].title,'city','Timed'],
-       ['mode1',R.modes[1].title,'trophy','Hard'],
-       ['replay','Replay this deck','card',''],
-       ['homeTitle','Back','left','Esc']
+       ['mode2','탐험','walk','빠른 건설'],
+       ['mode0',R.modes[0].title,'city','시간 제한'],
+       ['mode1',R.modes[1].title,'trophy','어려움'],
+       ['replay','이 카드 덱 다시 하기','card',''],
+       ['homeTitle','뒤로','left','Esc']
     ];
     return [
-       ['ok',history?'Continue city':'Build a city','helmet','Enter'],
-       ['passes','Free roam','walk','T'],
-       ...(Sky.letters?[['letters',g.post.unread>=0?'New reply':Sky.letters.waiting(g)>=0?'Opening day':Sky.postbag.pending(g.post)>=0?'New letter':'Letters','letter','V']]:[]),
-       ...(Sky.club?[['club','Club 88','club','G']]:[]),
-       ['radio','Rides & radio','radio','L'],
-       ['charter',g.charter?'Resume charter':'Meridian Charter','flag','J'],
-       ['cityTitle',history?'New game':'Game modes','card','']
+       ['ok',history?'도시 이어하기':'도시 짓기','helmet','들어가기'],
+       ['passes','자유 탐험','walk','T'],
+       ...(Sky.letters?[['letters',g.post.unread>=0?'새 답장':Sky.letters.waiting(g)>=0?'개장일':Sky.postbag.pending(g.post)>=0?'새 편지':'편지','letter','V']]:[]),
+       ...(Sky.club?[['club','클럽 88','club','G']]:[]),
+       ['radio','탈것과 라디오','radio','L'],
+       ['charter',g.charter?'헌장 이어하기':'메리디안 헌장','flag','J'],
+       ['cityTitle',history?'새 게임':'게임 모드','card','']
     ]
  }
  function handle(g,id){
@@ -213,12 +213,12 @@ Sky.title=(()=>{
     const m=l.mobile,s=g.s,has=s.history.length||g.stats.wins,mode=R.modes[s.mode].title;
     const gap=Math.round(h*.033),big=h*.283,ride=h*.233,rail=h-big-ride-2*gap;
     const ar=R.openCity(s);
-    const head=ar?'Keep building':has?'Continue city':'Build a city';
-    const sub=has?ar?R.uses(s)+4+' districts   /   Free build':mode+'   /   '+s.progress+' of 100':
-       s.mode===2?'Swipe cards to reach utopia.':mode+'   /   '+s.days+' days left';
+    const head=ar?'계속 짓기':has?'도시 이어하기':'도시 짓기';
+    const sub=has?ar?R.uses(s)+4+'구역   /   자유 건설':mode+'   /   '+s.progress+' of 100':
+       s.mode===2?'카드를 밀어 유토피아에 닿으세요.':mode+'   /   '+s.days+' days left';
     function ticket(first,top,hh){
        const [id,lab,ic,key]=items[first?0:1],active=pick===(first?0:1),held=g.held===id;
-       const title=first?head:'Free roam',body=first?sub:'Walk, drive or fly.';
+       const title=first?head:'자유 탐험',body=first?sub:'걷고, 달리고, 날아보세요.';
        const v=first?'yellow':'blue',hover=g.hover===id||g.focus===id;
        const u=first?hh*.33:hh*.36,margin=m?23:32,tx=x+margin+(hover?4:0);
        const hi=hh-9+(held?5:0),base=top+(held?6:0);
@@ -256,27 +256,27 @@ Sky.title=(()=>{
        if(hot)Z.button(c,at+3,top+9,cell-6,cH,'blue',4,2.4,pressed);
        const w0=Math.min(cell*.77,cH*.696),dy=hot&&!g.still?2.3*Math.sin(t*5)-2:0;
        X.image(c,pin(id),mid-w0*.5,ty+cH*.334-w0*15/34+dy,w0,w0*30/34);
-       const note=id==='letters'&&label!=='Letters';
+       const note=id==='letters'&&label!=='편지';
        if(note){
          I.disk(c,mid+w0*.312,ty+cH*.171,11,'#f34231',milky,2.1);
          text(c,'!',mid+w0*.312,ty+cH*.168,17.5,milky,'number','center')
        }
        if(hot&&!m)Z.keycap(c,at+cell-31,ty+6,key,true,21);
-       const name=id==='charter'?(g.charter?'Resume':'Charter'):id==='radio'?'Radio':label;
+       const name=id==='charter'?(g.charter?'이어하기':'헌장'):id==='radio'?'라디오':label;
        Z.letter(c,name,mid,ty+cH*.796,m?21:23,hot?warm:milky,'bold','center',cell-10,2.7,dark);
        hit(g,id,at,top+8,cell,cH,label+' ('+key+')')
     }
     const bx=x+17,bw=(w-46)*.5,bt=top+rail-bottom+2;
     const ht=bottom-16;
-    button(c,g,'cityTitle',bx,bt,bw,ht,has?'New game':'Game modes','navy','deck',m?18.8:21,false,'Game modes (N)');
-    button(c,g,'vault',bx+bw+12,bt,bw,ht,'Save & share','navy','link',m?18.8:21,false,'Save and share (U)')
+    button(c,g,'cityTitle',bx,bt,bw,ht,has?'새 게임':'게임 모드','navy','deck',m?18.8:21,false,'게임 모드 (N)');
+    button(c,g,'vault',bx+bw+12,bt,bw,ht,'저장 및 공유','navy','link',m?18.8:21,false,'저장하고 공유 (U)')
  }
  function modes(c,g,l,items,x,y,w,h,t,pick){
     const m=l.mobile,edge=20,top=y+59,hh=(h-136)/4;
     Z.window(c,x,y,w,h,'deep');
-    Z.letter(c,'New game',x+edge+12,y+33,m?23:27,milky);
-    text(c,'MERIDIAN BAY',x+w-edge-12,y+33,15.1,'#bce8ff','number','right',w*.43,1.47);
-    const blurb=['No deadline. Reach 100 progress.','Three phases. Beat the clock.','Higher targets and fewer days.','Start over with the same cards.'];
+    Z.letter(c,'새 게임',x+edge+12,y+33,m?23:27,milky);
+    text(c,'메리디안 베이',x+w-edge-12,y+33,15.1,'#bce8ff','number','right',w*.43,1.47);
+    const blurb=['마감 없음. 진행도 100을 채우세요.','세 단계. 시간을 이기세요.','더 높은 목표, 더 짧은 기간.','같은 카드로 처음부터.'];
     for(let i=0;i<4;i++){
        const [id,name,ic,tag]=items[i],active=pick===i,held=g.held===id,ty=top+i*hh;
        const mx=x+edge+64,tw=w-2*edge-82;
@@ -289,7 +289,7 @@ Sky.title=(()=>{
        text(c,blurb[i],mx,ty+hh*.676,Math.min(19.5,hh*.26),active?'#51243e':'#d6f2ff','bold','left',tw);
        hit(g,id,x+edge,ty,w-2*edge,hh-4,name+'. '+blurb[i])
     }
-    button(c,g,'homeTitle',x+edge,y+h-69,w-2*edge,50,'Back','navy','left',20)
+    button(c,g,'homeTitle',x+edge,y+h-69,w-2*edge,50,'뒤로','navy','left',20)
  }
  function dock(c,x,y,k){
     const planks=X.sprite('home-pier',112,33,p=>{
@@ -398,7 +398,7 @@ Sky.title=(()=>{
           c.fillStyle='#ea8252';c.fillRect(5,dy,24,1)
        }
        X.image(c,sign(g.still||t%1.53<.91,signHot),0,g.held==='depart'?1:0,69,25);c.restore();
-       hit(g,'depart',left-2,v-1,w+4,Math.max(42,r*25+3),'Ride the 12:12 with Echo (X)')
+       hit(g,'depart',left-2,v-1,w+4,Math.max(42,r*25+3),'에코와 12:12 열차 타기 (X)')
     }
     if(greet&&z>35){
        const B=Sky.postbag,a=B.host(i),phase=(t+1.03+i*.41)%7,be=Math.floor(t*3.76)%2;
@@ -408,11 +408,11 @@ Sky.title=(()=>{
        c.save();c.translate(Math.round(ax),Math.round(ay-z*.063));c.scale(z*.32,z*.059);
        I.disk(c,0,0,1,'#171337c8');c.restore();
        Sky.puppets.draw(c,ax,ay,height-dy,a,pose,be,0,m);
-       const label='Visit '+B.person(i)+'’s pier'+(gift?' and play '+B.giftLabel(B.parcel(g.post,i)):'')+' (P)';
+       const label='방문 '+B.person(i)+'의 부두'+(gift?' and play '+B.giftLabel(B.parcel(g.post,i)):'')+' (P)';
        hit(g,'pierGuest',ax-z*.4,ay-z,z*.8,z,label);
-       if(palHot&&!signHot)ticketTip(c,g,l,ax,ay-z-13,B.person(i)+'’s pier   ›',167)
+       if(palHot&&!signHot)ticketTip(c,g,l,ax,ay-z-13,B.person(i)+'의 부두   ›',167)
     }
-    if(w>0&&signHot)ticketTip(c,g,l,u,v-19,'Ride with Echo   ›',194)
+    if(w>0&&signHot)ticketTip(c,g,l,u,v-19,'에코와 함께 타기   ›',194)
  }
  function screen(c,g,l){
     const m=l.mobile,{W,H}=l,stage=g.front==='new',t=g.still?1.6:g.now;
@@ -433,7 +433,7 @@ Sky.title=(()=>{
     const subtitle=logoY+logoWidth*66/237+(m?20:25),center=start+w*.5;
     const length=m?203:246;
     X.fill(c,center-length*.5,subtitle-15,length,31,'#181843e6',14);
-    Z.letter(c,'MERIDIAN BAY',center,subtitle,m?17.5:19.8,warm,'bold','center',length-38,2.1,dark,2.45);
+    Z.letter(c,'메리디안 베이',center,subtitle,m?17.5:19.8,warm,'bold','center',length-38,2.1,dark,2.45);
     for(const i of [-1,1])Z.glint(c,center+i*(length*.5-13),subtitle-1,1.68);
     let hover=items.findIndex(a=>a[0]===(g.hover||g.focus));
     const pick=hover<0?Math.min(items.length-1,g.frontPick||0):hover;
@@ -453,15 +453,15 @@ Sky.title=(()=>{
     else destinations(c,g,l,items,start,y,w,h,t,pick);
     const size=m?46:52,gap=m?51:60;
     const bx=m?start+w-size/2-3:W-50,by=m?y-41:48;
-    const icons=[['audio',g.mute?'mute':'sound',g.mute?'Unmute':'Mute'],['settings','settings','Settings (F2)'],['titleHow','help','How to play']];
-    if(!m)icons.push(['motion',g.still?'pause':'fly',g.still?'Enable motion':'Reduce motion']);
-    if(s.history.length)icons.unshift(['okTitle','close','Return to city']);
+    const icons=[['audio',g.mute?'mute':'sound',g.mute?'음소거 해제':'음소거'],['settings','settings','설정 (F2)'],['titleHow','help','게임 방법']];
+    if(!m)icons.push(['motion',g.still?'pause':'fly',g.still?'움직임 켜기':'움직임 줄이기']);
+    if(s.history.length)icons.unshift(['okTitle','close','도시로 돌아가기']);
     for(let i=0;i<icons.length;i++){
        const [id,ic,label]=icons[i];
        small(c,g,id,ic,bx-i*gap,by,size,label,true)
     }
     if(!m&&s.history.length){
-       const stats='DECK '+s.seed+'   /   '+g.stats.wins+(g.stats.wins===1?' WIN':' WINS');
+       const stats='갑판 '+s.seed+'   /   '+g.stats.wins+(g.stats.wins===1?' 승':' 승');
        Z.letter(c,stats,center,y+h+28,16.5,'#fff9d6','number','center',w-14,2.57,dark,1.36)
     }
  }

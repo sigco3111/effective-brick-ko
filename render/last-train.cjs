@@ -23,7 +23,7 @@ function play(){
    const {cx,cy,cw,ch}=g.l,offer=R.quote(g.s,g.s.deck[0],g.site);
    assert.equal(offer.id,4);assert.equal(R.spots[offer.n].name,'E4');
    assert(R.spots[offer.n].water);
-   S.layout.hit(g,'card',cx-cw/2,cy-ch/2,cw,ch,'Metro Hub');
+   S.layout.hit(g,'card',cx-cw/2,cy-ch/2,cw,ch,'메트로 허브');
    G.down(g,cx,cy);assert(g.drag);
    const hand={...g,s:R.clone(g.s),hits:[],drag:{...g.drag},press:{...g.press}};
    const states=[null,null,{s:R.clone(g.s),motion:{n:-98,grow:1,preview:.862,site:offer.n,wave:-1}}];

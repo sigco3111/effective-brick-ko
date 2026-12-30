@@ -5,12 +5,12 @@ Sky.lens=(()=>{
  const {clamp}=Sky.world,{dot}=Sky.mesh;
  const G=()=>Sky.game;
  const walk=[
-   ['Hello, neighbor','A PORTRAIT','Open Meet Dots or stand close enough to get a clear picture of a Dot.','waveDot'],
-   ['Twelve lights','B4  /  OLD PORT','In Tideglass Abbey, put the center of the rose window in your frame.','sun'],
-   ['After hours','C3  /  PIANO LOUNGE','Frame the keyboard of the grand piano. The best angle is just above the bench.','bell'],
-   ['City in miniature','C4  /  MAP ROOM','Look down at the little city on the planning table in Civic Center.','city'],
-   ['Round trip','C5  /  BAYFRONT','Outside Bayfront, aim for the hub of the big wheel. Step back to see the rim.','wheel'],
-   ['The late crossing','MERIDIAN BRIDGE','Frame a pylon or the center of the bridge at blue hour. Press T or tap the sun.','moon']
+   ['안녕, 이웃','초상','점 만나기를 열거나, 점을 가까이에서 또렷하게 담을 만큼 가까이 서세요.','waveDot'],
+   ['열두 개의 불빛','B4  /  올드 포트','타이드글래스 수도원에서 장미창의 중심을 프레임에 담으세요.','sun'],
+   ['영업 후','C3  /  피아노 라운지','그랜드 피아노의 건반을 담으세요. 의자 바로 위가 가장 좋은 각도예요.','bell'],
+   ['축소된 도시','C4  /  지도실','시빅 센터 계획 탁자 위의 작은 도시를 내려다보세요.','city'],
+   ['왕복','C5  /  베이프런트','베이프런트 밖에서 큰 관람차의 중심을 겨냥하세요. 뒤로 물러나면 테두리가 보여요.','wheel'],
+   ['늦은 건널목','메리디안 다리','푸른 시간에 교각이나 다리 중심을 담으세요. T를 누르거나 해를 눌러 보세요.','moon']
  ].map(([title,place,hint,icon],id)=>({id,title,place,hint,icon}));
  const ratios=[['16:9',1920,1080],['9:16',1080,1920],['1:1',1536,1536]];
  const tally=g=>Sky.journal.count(g.notebook.photos||0);
@@ -27,7 +27,7 @@ Sky.lens=(()=>{
     const stamp=g.still&&!r.wheel&&!r.room&&!r.ride&&!r.car?0:g.now;
     const a={kind:'photo',when:stamp,still:g.still,base:original,yaw:original.yaw,pitch:original.pitch,
        zoom:1,light:original.light,format:l.mobile?1:0,brand:false,grid:true,clock:!!original.clock,
-       capture:null,busy:false,album:false,selected:-1,match:null,label:'Viewfinder'};
+       capture:null,busy:false,album:false,selected:-1,match:null,label:'뷰파인더'};
     g.prints??=Array(6).fill(null);
     if(!g.filmLoaded){
        g.filmLoaded=true;
@@ -112,7 +112,7 @@ Sky.lens=(()=>{
     const key=[g.l.W,g.l.H,a.light,a.zoom,a.yaw,a.pitch,a.format,g.notebook.photos].join('/');
     if(key!==a.lookup&& !g.press?.moved){
        a.match=aim(g,camera(g,g.l.W,g.l.H));a.lookup=key;
-       a.label='Viewfinder. '+(a.match?walk[a.match.id].title+'. ':'')+'Drag to aim. Space to photograph. P opens the contact sheet.'
+       a.label='뷰파인더. '+(a.match?walk[a.match.id].title+'. ':'')+'끌어서 겨냥하고 Space로 찍으세요. P는 콘택트 시트를 엽니다.'
     }
     return a.match
  }
@@ -130,11 +130,11 @@ Sky.lens=(()=>{
  }
  function place(g){
     const a=g.overlay,base=a.base,r=g.trip;
-    if(base.social?.meet!=null)return Sky.dotModel.cast[g.s.slots[base.social.meet]]?.name||'Meridian Bay';
+    if(base.social?.meet!=null)return Sky.dotModel.cast[g.s.slots[base.social.meet]]?.name||'메리디안 베이';
     if(base.room)return Sky.places.name(base.room.id);
     if(r.ride)return Sky.roam.lineName(g.s,r.ride);
-    if(r.wheel)return 'Bayfront Wheel';
-    return Sky.roam.mapName(g.s,Sky.roam.locate(r))||'Meridian Bay'
+    if(r.wheel)return '베이프런트 관람차';
+    return Sky.roam.mapName(g.s,Sky.roam.locate(r))||'메리디안 베이'
  }
  async function shoot(g){
     const a=g.overlay;
@@ -145,13 +145,13 @@ Sky.lens=(()=>{
     G().cue(g,'shutter');g.wire.change?.(g);
     try{
        const image=await g.wire.capture(g.s,cam,a.when);
-       if(!image||image.width!==w||image.height!==h)throw Error('Capture dimensions');
+       if(!image||image.width!==w||image.height!==h)throw Error('화면 크기 캡처');
        if(g.overlay!==a)return false;
        const name=item?walk[id].title:title;
        const tag=name.replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'');
        if(a.brand)Sky.darkroom.imprint(image,g,title,a.light);
-       a.capture={image,tag:tag||'Meridian-Bay',name,id,at:g.now};
-       a.label='Photograph of '+name+'. Save PNG or take another photograph.';
+       a.capture={image,tag:tag||'메리디안 베이',name,id,at:g.now};
+       a.label='사진 대상 '+name+'. PNG로 저장하거나 다른 사진을 찍으세요.';
        if(item){
           const scale=Math.min(556/w,416/h);
           const mini=Sky.canvas(Math.round(w*scale),Math.round(h*scale)),c=mini.getContext('2d');
@@ -166,7 +166,7 @@ Sky.lens=(()=>{
        if(g.shift?.job?.id===5)Sky.jobs.photo(g);
        return true
     }catch{
-       a.fault='Couldn’t render this frame. Try again.';return false
+       a.fault='이 프레임을 그릴 수 없어요. 다시 시도하세요.';return false
     }finally{
        a.busy=false;g.wire.change?.(g)
     }
@@ -177,10 +177,10 @@ Sky.lens=(()=>{
     a.busy=true;a.fault='';
     try{
        const data=sheet?Sky.darkroom.sheet(g):a.capture.image;
-       const name=sheet?'Six-Views':a.capture.tag;
+       const name=sheet?'여섯 풍경':a.capture.tag;
        await g.wire.download(data,'Effective-Brick-'+name+'-'+g.s.seed+'.png');
        a.saved=sheet?'sheet':'frame';G().cue(g,'tap');return true
-    }catch{a.fault='Your browser couldn’t save the print.';return false}
+    }catch{a.fault='브라우저가 사진을 저장하지 못했어요.';return false}
     finally{a.busy=false;g.wire.change?.(g)}
  }
  function close(g){
@@ -201,10 +201,10 @@ Sky.lens=(()=>{
     a.saved=null;a.fault='';
     if(op==='back'){
        if(!a.album&&!a.capture)return close(g);
-       if(a.album){a.album=false;a.label=a.capture?'Print preview.':'Viewfinder.';a.lookup=null}
+       if(a.album){a.album=false;a.label=a.capture?'사진 미리보기.':'뷰파인더.';a.lookup=null}
        else{a.capture=null;a.lookup=null}
     }else if(op==='album'){
-       a.album=true;a.label='Photo walk. '+tally(g)+' of six photographs collected.';
+       a.album=true;a.label='사진 산책. '+tally(g)+' / 사진 여섯 장 수집.';
        if(!(a.selected>=0))a.selected=Math.max(0,walk.findIndex(o=>!(g.notebook.photos&(1<<o.id))))
     }else if(a.album){
        if(op==='print'){download(g,true);return true}

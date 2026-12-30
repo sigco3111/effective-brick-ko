@@ -4,7 +4,7 @@
 Sky.surveyor=(()=>{
  const P=Sky.pencil,R=Sky.rules,{cos,sin,tau}=Sky.mesh;
  const dk='#223744',burnt='#ae4934',teal='#146762',bay='#236980',ochre='#e4a543',warm='#f6dfb4',cream='#fff9e4',green='#96b978';
- const gardens=['The Orangery','The Lyre','New Acre','Rain Garden','Sky Terrace','Solstice Court','Hedge Maze'];
+ const gardens=['오렌지 온실','리라','새 밭','비의 정원','하늘 테라스','지점의 정원','산울타리 미로'];
  const identify=(s,n)=>s.slots[n]>=0?s.slots[n]:R.openCity(s)?14+gardens.indexOf(Sky.utopia.gardens(n)[0]):21;
  const title=(s,n)=>Sky.roam.mapName(s,n);
  const tint=id=>id===21?'#9aa886':id>13?'#7ba582':id>9?'#d3a253':id<4?'#cc8053':id<7?'#6ba1be':'#a984aa';
@@ -319,8 +319,8 @@ Sky.surveyor=(()=>{
     face(box(36,581,66,7),.17,dk,1.46,.3,burnt);
     for(let i=0;i<5;i++)pen(44+i*12,626,44+i*12,637,4.2,burnt);
     pen(27,641,114,641,3.62,dk);pen(34,646,107,646,1.44,bay);
-    note('PARADISE',113,594,17,-.031,dk,.99);note('PIER',122,621,23,-.017,dk,.94);
-    note('WICK',868,592,24,.015,dk,.99);note('LIGHT',871,620,21,-.02,dk,.94);
+    note('파라다이스',113,594,17,-.031,dk,.99);note('부두',122,621,23,-.017,dk,.94);
+    note('윅',868,592,24,.015,dk,.99);note('불빛',871,620,21,-.02,dk,.94);
     face([[974,649],[984,590],[1006,590],[1017,649]],.27,dk,2.11,.46,cream);
     for(let i=0;i<2;i++)face([[983-i*4,598+i*23],[1009+i*4,598+i*23],[1011+i*4,609+i*23],[980-i*4,609+i*23]],.26,dk,1.08,.26,burnt);
     face([[975,581],[995,573],[1015,581]],.29,dk,1.72,.41,burnt);
@@ -331,8 +331,8 @@ Sky.surveyor=(()=>{
        const x=703+j*18,y=630-18*sin(j*1.9);
        curve([[x-8,y],[x,y+4],[x+10,y-3]],1.75,dk,.72)
     }
-    note('MERIDIAN',281,604,32,-.02,dk,.98);
-    note('STRAIT',695,593,23,-.014,dk,.94);
+    note('메리디안',281,604,32,-.02,dk,.98);
+    note('해협',695,593,23,-.014,dk,.94);
     c.restore()
  }
  // The engravings are independent of the city. A single small atlas is
@@ -427,7 +427,7 @@ Sky.surveyor=(()=>{
        c.rotate(tau/8)
     }
     for(let j=0;j<4;j++){
-       Sky.ink.text(c,'NESW'[j],0,-53,12.8,burnt,'number','center');
+       Sky.ink.text(c,'북동남서'[j],0,-53,12.8,burnt,'number','center');
        c.rotate(tau/4)
     }
     c.restore()
@@ -438,22 +438,22 @@ Sky.surveyor=(()=>{
     c.scale(2,2);
     c.lineJoin=c.lineCap='round';
     const k=P.pencil(c,88291),{pen,note}=k;
-    const mode=s.charter?'Meridian Charter':R.modes[s.mode]?.title||'City tour';
+    const mode=s.charter?'메리디안 헌장':R.modes[s.mode]?.title||'도시 투어';
     const count=s.slots.filter(q=>q>=0).length,open=R.openCity(s);
-    const label=(open?'Post-singularity utopia':mode).toUpperCase();
+    const label=(open?'포스트 특이점 유토피아':mode).toUpperCase();
     const small=(msg,x,y,align='left',col=dk,sz=16,m=1100)=>Sky.ink.text(c,msg,x,y,sz,col,'number',align,m,1.33);
     Sky.ink.rect(c,22,22,1156,1456,0,null,dk,2.42);
     Sky.ink.rect(c,28,28,1144,1444,0,null,dk,.89);
-    small('EFFECTIVE BRICK    /    MUNICIPAL SURVEY',54,63,'left',teal,18);
-    small('PLATE   '+String(s.seed).padStart(5,'0'),1148,63,'right',burnt,17);
+    small('이펙티브 브릭    /    시 조사',54,63,'left',teal,18);
+    small('도판   '+String(s.seed).padStart(5,'0'),1148,63,'right',burnt,17);
     pen(54,85,1146,85,2.3,dk);
-    Sky.ink.text(c,'Meridian Bay',49,152,103,dk,'italic','left',721,-4.03);
+    Sky.ink.text(c,'메리디안 베이',49,152,103,dk,'italic','left',721,-4.03);
     medallion(c,k,1057,157);
     small(label,953,125,'right',burnt,16,304);
     Sky.ink.text(c,count+' districts',952,156,30,dk,'bold','right',286,-.37);
-    Sky.ink.text(c,Sky.dots.population(s)+' Dots',952,187,22.6,teal,'bold','right',286);
+    Sky.ink.text(c,Sky.dots.population(s)+' 점',952,187,22.6,teal,'bold','right',286);
     c.save();c.translate(50,227);sheet(c,s);c.restore();
-    const keys=[['Medieval',1],['Present',4],['Future',8],['Old city',11],[open?'Gardens':'Greenbelt',open?16:21]];
+    const keys=[['중세',1],['현재',4],['미래',8],['옛 도시',11],[open?'정원':'그린벨트',open?16:21]];
     for(const [j,[name,id]] of keys.entries()){
        const x=57+j*222;
        Sky.ink.rect(c,x,1232,27,18,1,tint(id));
@@ -461,7 +461,7 @@ Sky.surveyor=(()=>{
        small(name.toUpperCase(),x+37,1242,'left',dk,15.66)
     }
     pen(52,1274,1147,1274,1.83);
-    const stops=[['B4','Tideglass Abbey','Turn the clock three times.'],['C4','The Map Room','Try a different future.'],['C5','Bayfront Wheel','Take the last cabin at dusk.']];
+    const stops=[['B4','타이드글래스 수도원','시계를 세 번 감으세요.'],['C4','지도실','다른 미래를 시도해 보세요.'],['C5','베이프런트 관람차','해 질 무렵 마지막 칸에 타세요.']];
     stops.forEach(([id,label,action],j)=>{
        const x=55+j*373;
        Sky.ink.text(c,label,x+78,1320,26.5,dk,'bold','left',259,-.95);
@@ -474,12 +474,12 @@ Sky.surveyor=(()=>{
     if(lines?.some(a=>a.length)){
        for(let i=0;i<2;i++){
           const row=lines[i],col=i?burnt:teal;
-          const route=row.length?row.map(n=>R.spots[n].name).join('  /  '):'OFF DUTY';
-          small((i?'CORAL':'JADE')+'     '+route,56+554*i,1430,'left',col,17.3,522)
+          const route=row.length?row.map(n=>R.spots[n].name).join('  /  '):'근무 외';
+          small((i?'코랄':'제이드')+'     '+route,56+554*i,1430,'left',col,17.3,522)
        }
     }else{
-       note('A FIELD COPY FOR THE CURIOUS',60,1421,16,-.002,teal,.96);
-       small('MERIDIAN BAY    /    VISITOR EDITION',1145,1430,'right',dk,16)
+       note('호기심 많은 이를 위한 현장 사본',60,1421,16,-.002,teal,.96);
+       small('메리디안 베이    /    방문자판',1145,1430,'right',dk,16)
     }
     return paper
  }
@@ -490,7 +490,7 @@ Sky.surveyor=(()=>{
     const match=/^#map(?:\/([A-E][1-6]|bridge|cinema|wick))?$/i.exec(hash);
     if(!match)return false;
     const pin=match[1]?.toUpperCase();
-    const n=!pin||pin==='BRIDGE'?30:pin==='CINEMA'?31:pin==='WICK'?32:R.spots.findIndex(p=>p.name===pin);
+    const n=!pin||pin==='다리'?30:pin==='극장'?31:pin==='윅'?32:R.spots.findIndex(p=>p.name===pin);
     if(n<0)return false;
     const home=g.s;g.s=R.showcase();
     Sky.roam.enter(g,n);g.trip.home=home;
@@ -502,7 +502,7 @@ Sky.surveyor=(()=>{
     const px=v=>x+v*rx,py=v=>y+v*ry;
     if(!blocks&&g.wire.inking?.()){
        Sky.ink.rect(c,x,y,w,h,9*rx,cream);
-       Sky.ink.text(c,'Drawing Meridian Bay…',x+w/2,y+h/2,39*rx,dk,'italic','center',w-22);
+       Sky.ink.text(c,'메리디안 베이를 그리는 중…',x+w/2,y+h/2,39*rx,dk,'italic','center',w-22);
        return
     }
     c.drawImage(board(s),x,y,w,h);
@@ -517,7 +517,7 @@ Sky.surveyor=(()=>{
           Sky.ink.disk(c,a,b,18*rx,'#fffce8');Sky.walkHud.pin(c,a,b,13*rx,r.yaw)
        }
        Sky.layout.hit(g,key,px(q.x-4),py(q.y-3),rx*(q.w+8),ry*(q.h+6),
-          (n>=30?'':R.spots[n].name+' · ')+title(s,n)+(active?' · Selected':''))
+          (n>=30?'':R.spots[n].name+' · ')+title(s,n)+(active?' · 선택됨':''))
     }
  }
  async function save(g){
@@ -528,8 +528,8 @@ Sky.surveyor=(()=>{
        if(!blocks&&g.wire.plates)await g.wire.plates();
        const canvas=print(city);
        await g.wire.download(canvas,'Effective-Brick-Map-'+city.seed+'.png');
-       Sky.game.note(g,'Illustrated map ready','check')
-    }catch{Sky.game.note(g,'Could not save the map on this device.')}
+       Sky.game.note(g,'그림 지도 준비 완료','check')
+    }catch{Sky.game.note(g,'이 기기에 지도를 저장할 수 없어요.')}
     g.saving=false;g.wire.change?.(g)
  }
  return {panel,print,bounds,identify,board,save,put,engrave,openPlate,ready:()=>!!blocks}

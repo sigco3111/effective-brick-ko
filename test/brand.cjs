@@ -51,7 +51,7 @@ async function test(){
  // Compare both embedded PNGs pixel for pixel with the matching HUD art.
  for(const [w,h,regex] of [
     [64,64,/<link rel="icon" href="data:image\/png;base64,([^"]+)"/],
-    [237,66,/<img width="237" height="66" alt="Effective Brick" src="data:image\/png;base64,([^"]+)"/]
+    [237,66,/<img width="237" height="66" alt="이펙티브 브릭" src="data:image\/png;base64,([^"]+)"/]
  ]){
     const match=html.match(regex);strict.ok(match,'Embedded logo '+w);
     const png=await loadImage(Buffer.from(match[1],'base64'));

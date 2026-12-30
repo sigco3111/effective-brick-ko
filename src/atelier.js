@@ -171,8 +171,8 @@ Sky.atelier=(()=>{
     }
     letters(m,title,0,y,z+.0045,u,lit)
  }
- const shops=['OATS','LUMEN','NOODLE','PENNY','B SIDE','SUNSET'];
- const offices=['DAYBREAK','NORTH','ORBIT','ATLAS','GATE','MARGIN','BAYES','OPAL','FLUX','OASIS','DAWN','FINCH'];
+ const shops=['오트','루멘','누들','페니','B면','노을'];
+ const offices=['날이 밝음','북쪽','궤도','아틀라스','관문','여백','BAYES','오팔','플럭스','오아시스','새벽','핀치'];
  function tenant(m,names){
     // Same tenant from both sides of an entrance, independent of paint order.
     return names[Math.abs(Math.round(m.m[9]*71+m.m[11]*27))%names.length]
@@ -217,7 +217,7 @@ Sky.atelier=(()=>{
           const h=[.041,.062,.018,.079,.031,.049,.021][j];
           face(m,u+(j-3)*.013,.107+h*.5,z+.016,.013,h,j%3?0x152942:0x246181)
        }
-       letters(m,'LIVE',u,.086,z+.017,.0056,shine(0xffdd75))
+       letters(m,'실시간',u,.086,z+.017,.0056,shine(0xffdd75))
     }
  }
  // A glass mantle and flared iron foot finish the simple map lamps.

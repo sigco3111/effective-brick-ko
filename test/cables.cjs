@@ -41,7 +41,7 @@ for(let seed=1;seed<=130;seed++){
    }
    valid(z)
 }
-console.log('Traffic',base.jams,after.jams,'before and after Jade. Game saves verified.');
+console.log('교통',base.jams,after.jams,'before and after Jade. Game saves verified.');
 let visits=0;
 const w0=1268,h0=774,cap=process.argv.includes('--render');
 for(const [w,h] of [[w0,h0],[412,838],[320,567],[585,613],[630,285],[1000,1000],[819,967]]){

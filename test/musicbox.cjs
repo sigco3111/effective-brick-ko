@@ -118,4 +118,4 @@ for([w,h] of sizes){
    key('z');tick(.6);assert(g.trip.duet);key('Escape');tick();key('Escape');
    assert(!g.overlay&&!g.trip.duet);global.gc?.()
 }
-console.log('Pier Orchestra',songs,'scores,',events,'notes and accents,',cells,'model views,',projections,'rays,',rounds,'round trips,',taps,'taps on',sizes.length,'screens.');
+console.log('부두 오케스트라',songs,'scores,',events,'notes and accents,',cells,'model views,',projections,'rays,',rounds,'round trips,',taps,'taps on',sizes.length,'screens.');

@@ -9,7 +9,7 @@ Sky.darkroom=(()=>{
  function imprint(img,g,title,lightCode){
     const c=img.getContext('2d'),w=img.width,h=img.height,k=Math.min(w,h)/1080;
     c.save();c.scale(k,k);
-    const W=w/k,H=h/k,caption='MERIDIAN BAY     /     '+Sky.roam.lights[lightCode].toUpperCase();
+    const W=w/k,H=h/k,caption='메리디안 베이     /     '+Sky.roam.lights[lightCode].toUpperCase();
     rect(c,0,0,W,H,0,grad(c,0,H-292,0,H,[[0,'#03102300'],[.53,'#06172946'],[1,'#030f20d4']]));
     I.logo(c,46,H-78,1.26);
     text(c,title,W-46,H-100,47,'white','italic','right',W-455,-1.274);
@@ -51,30 +51,30 @@ Sky.darkroom=(()=>{
     const width=Math.min(W-2*pad-24,1284),x=M-width/2;
     a.title=D.place(g);
     const b=mask(c,l,a),top=m?41:52,bottom=H-(m?61:65);
-    const closed=!!a.capture,album='Album  '+D.tally(g)+'/6';
-    L.small(c,g,'lens.close','close',x+27,top,51,'Close camera (U)',true);
+    const closed=!!a.capture,album='앨범  '+D.tally(g)+'/6';
+    L.small(c,g,'lens.close','close',x+27,top,51,'카메라 닫기 (U)',true);
     const albumWidth=m?144:171;
-    L.button(c,g,'lens.album',W-x-albumWidth,top-25,albumWidth,50,album,'navy','book',m?17.6:19,a.busy,'Open photo walk and album (P)');
+    L.button(c,g,'lens.album',W-x-albumWidth,top-25,albumWidth,50,album,'navy','book',m?17.6:19,a.busy,'사진 산책과 앨범 열기 (P)');
     if(closed){
        const r=a.capture;
-       const title=r.id!=null?(r.first?'New print':'Print updated'):'Print preview';
+       const title=r.id!=null?(r.first?'새 사진':'사진 갱신됨'):'사진 미리보기';
        text(c,title,x+75,top,m?23:27,light,'italic','left',width-albumWidth-94,-.45);
-       const msg=a.fault|| (r.temporary?'Print kept for this visit':r.name);
+       const msg=a.fault|| (r.temporary?'이번 방문에 사진 보관':r.name);
        const span=Math.min(543,W-34);
        if(m){
           text(c,msg,M,91,19.1,a.fault?'#ffaa76':P.mint,'bold','center',span)
        }else text(c,msg,M,top,21,a.fault?'#ffaa76':P.mint,'bold','center',width*.476);
-       L.button(c,g,'lens.retry',M-span/2,bottom-31,span*.432,62,'Retake','navy','loop',20,a.busy);
-       L.button(c,g,'lens.save',M-span*.048,bottom-31,span*.548,62,a.saved==='frame'?'Saved PNG':'Save PNG','lime',a.saved==='frame'?'check':'camera',21,a.busy);
+       L.button(c,g,'lens.retry',M-span/2,bottom-31,span*.432,62,'다시 찍기','navy','loop',20,a.busy);
+       L.button(c,g,'lens.save',M-span*.048,bottom-31,span*.548,62,a.saved==='frame'?'PNG 저장됨':'PNG 저장','lime',a.saved==='frame'?'check':'camera',21,a.busy);
        if(!g.still&&g.now-r.at<.274){
           c.save();c.globalAlpha=.44*(1-L.clamp((g.now-r.at)/.274))**2;c.fillStyle='white';c.fillRect(b.x,b.y,b.w,b.h);c.restore()
        }
        return
     }
-    L.hit(g,'lens.view',b.x,b.y,b.w,b.h,'Drag inside the frame to look around');
-    L.button(c,g,'lens.aspect',x+64,top-25,m?83:133,50,D.ratios[a.format][0],'navy',m?'':'fullscreen',19,a.busy,'Frame shape '+D.ratios[a.format][0]+' (X)');
-    L.small(c,g,'lens.grid','map',x+(m?185:239),top,50,'Rule of thirds grid (G)',true);
-    if(!m)text(c,'VIEWFINDER',W-x-213,top,14.2,slate,'number','right',126,1.34);
+    L.hit(g,'lens.view',b.x,b.y,b.w,b.h,'프레임 안을 끌어 둘러보세요');
+    L.button(c,g,'lens.aspect',x+64,top-25,m?83:133,50,D.ratios[a.format][0],'navy',m?'':'fullscreen',19,a.busy,'프레임 모양 '+D.ratios[a.format][0]+' (X)');
+    L.small(c,g,'lens.grid','map',x+(m?185:239),top,50,'삼분할 격자 (G)',true);
+    if(!m)text(c,'뷰파인더',W-x-213,top,14.2,slate,'number','right',126,1.34);
     const item=D.find(g);
     const busy=a.busy;
     if(item&&!g.press?.moved){
@@ -85,34 +85,34 @@ Sky.darkroom=(()=>{
     }else{
        disk(c,M,H*.5,3,light,'#092337c0',1.7)
     }
-    const status=a.fault||(busy?'Developing print…':item?num(item.id)+'   /   '+D.walk[item.id].title:'Drag to frame a photograph');
+    const status=a.fault||(busy?'사진 현상 중…':item?num(item.id)+'   /   '+D.walk[item.id].title:'끌어서 사진 구도를 잡으세요');
     const y=m?94:top;
     text(c,status,M,y,m?18.4:21.2,a.fault?tint:item?P.lime:slate,'bold','center',m?width-10:width*.412);
     const gap=m?36:49,d=m?49:56;
     const left=M-(m?209:315),right=W-left;
-    L.small(c,g,'lens.wide','minus',left+d*.5,bottom,d,'Zoom out (−)',true);
-    L.small(c,g,'lens.tele','plus',M-gap-d*.816,bottom,d,'Zoom in (+)',true);
+    L.small(c,g,'lens.wide','minus',left+d*.5,bottom,d,'축소 (−)',true);
+    L.small(c,g,'lens.tele','plus',M-gap-d*.816,bottom,d,'확대 (+)',true);
     const zx=(left+d/2+M-gap-d*.816)*.5;
     const zw=m?61:106;
     text(c,a.zoom.toFixed(1)+'×',zx,bottom,m?17.6:20,light,'number','center',zw);
-    L.hit(g,'lens.reset',zx-zw*.5,bottom-24,zw,48,'Reset zoom and direction (0)');
+    L.hit(g,'lens.reset',zx-zw*.5,bottom-24,zw,48,'확대와 방향 초기화 (0)');
     // The shutter is the only round button on the control strip.
     const hot=L.hover(g,'lens.snap')||g.held==='lens.snap';
     const radius=m?39:43;
     disk(c,M,bottom,radius,'#0a1c30',busy?slate:hot?P.lime:light,3.65);
     disk(c,M,bottom,radius-(hot?11:6),busy?slate:item?P.lime:light);
     icon(c,'camera',M,bottom,31,black,2.1);
-    L.hit(g,'lens.snap',M-radius,bottom-radius,radius*2,radius*2,'Take photograph (Space)',busy,'round');
+    L.hit(g,'lens.snap',M-radius,bottom-radius,radius*2,radius*2,'사진 찍기 (Space)',busy,'round');
     const sx=M+gap+d*.805;
-    L.small(c,g,'lens.light',a.light===2?'moon':'sun',sx,bottom,d,Sky.roam.lights[a.light]+'. Change light (T)',true);
+    L.small(c,g,'lens.light',a.light===2?'moon':'sun',sx,bottom,d,Sky.roam.lights[a.light]+'. 조명 바꾸기 (T)',true);
     const bx=sx+d*.5+12;
-    L.button(c,g,'lens.brand',bx,bottom-d/2,right-bx,d,a.brand?'Stamped':'Clean',a.brand?'light':'navy',m?'':'quill',m?16.8:19,busy,'Toggle e/brick imprint (B)');
+    L.button(c,g,'lens.brand',bx,bottom-d/2,right-bx,d,a.brand?'스탬프됨':'깔끔',a.brand?'light':'navy',m?'':'quill',m?16.8:19,busy,'e/벽돌 각인 전환 (B)');
     if(!m){
        text(c,a.title,x+3,bottom-11,19.6,light,'bold','left',left-x-30);
        const [,px,py]=D.ratios[a.format];
        text(c,px+' × '+py+'    /    PNG',x+3,bottom+16,15.9,slate,'number','left',left-x-30);
-       text(c,a.clock?'Live sky':Sky.roam.lights[a.light],W-x-3,bottom-11,19.6,light,'bold','right',left-x-30);
-       text(c,'Space to shoot     /     P for album',W-x-3,bottom+16,15.9,slate,'regular','right',left-x-30)
+       text(c,a.clock?'실시간 하늘':Sky.roam.lights[a.light],W-x-3,bottom-11,19.6,light,'bold','right',left-x-30);
+       text(c,'Space로 촬영     /     P는 앨범',W-x-3,bottom+16,15.9,slate,'regular','right',left-x-30)
     }
  }
  function film(c,g,j,x,y,w,h,interactive=false){
@@ -128,13 +128,13 @@ Sky.darkroom=(()=>{
        rect(c,sx,sy,sw,sh,1,'#192632');
        I.dots(c,sx+5,sy+6,sw-10,sh-12,13,'#aecae01a');
        icon(c,subject.icon,sx+sw/2,sy+sh*.49,Math.min(sh*.485,interactive?52:86),chosen?tint:printed?P.mint:'#7191a7');
-       if(!interactive||sh>114)text(c,printed?'Framed':'Find this view',sx+sw*.5,sy+sh*.843,interactive?12:20,slate,'number','center',sw-7)
+       if(!interactive||sh>114)text(c,printed?'프레임':'이 풍경 찾기',sx+sw*.5,sy+sh*.843,interactive?12:20,slate,'number','center',sw-7)
     }
     const tx=x+pad+1,ty=y+h-t*.50;
     text(c,num(j),tx,ty,mark-2,tint,'number','left',35);
     text(c,subject.title,tx+mark*1.71,ty,mark,chosen?'white':paper,'bold','left',sw-mark*1.71-(printed?mark+4:1),-.18);
     if(printed)icon(c,'check',x+w-pad-mark*.5,ty,mark,P.mint,2.8);
-    if(interactive)L.hit(g,'lens.select.'+j,x,y,w,h,'View '+(j+1)+'. '+subject.title+'. '+(printed?'Collected. ':'')+subject.hint)
+    if(interactive)L.hit(g,'lens.select.'+j,x,y,w,h,'보기 '+(j+1)+'. '+subject.title+'. '+(printed?'수집 완료. ':'')+subject.hint)
  }
  function album(c,g,l){
     const a=g.overlay,{W,H,mobile:m}=l;
@@ -144,10 +144,10 @@ Sky.darkroom=(()=>{
     rect(c,0,0,W,H,0,'#030815a9');
     c.save();c.translate(x,y);c.scale(k,k);
     raise(c,.41,9,34);rect(c,0,0,w,h,23,grad(c,0,0,w,h,['#1b3446','#0c1a28','#0e1a26']),'#bfd0db89',1.62);flat(c);
-    L.small(c,g,'lens.back','left',48,46,50,'Back to camera',true);
-    text(c,'Six views of Meridian',89,46,m?27:35,paper,'italic','left',w-(m?211:320),-.81);
+    L.small(c,g,'lens.back','left',48,46,50,'카메라로 돌아가기',true);
+    text(c,'메리디안의 여섯 풍경',89,46,m?27:35,paper,'italic','left',w-(m?211:320),-.81);
     const tally=D.tally(g);
-    text(c,tally+' / 6'+(m?'':'   COLLECTED'),w-28,47,m?22:18,P.mint,'number','right',m?94:202,.85);
+    text(c,tally+' / 6'+(m?'':'   수집'),w-28,47,m?22:18,P.mint,'number','right',m?94:202,.85);
     const cols=m?2:3,gap=m?12:18,pad=m?17:28,top=m?93:96,bh=m?157:237;
     const bw=(w-pad*2-gap*(cols-1))/cols;
     for(let i=0;i<6;i++)film(c,g,i,pad+i%cols*(bw+gap),top+Math.floor(i/cols)*(bh+gap),bw,bh,true);
@@ -157,13 +157,13 @@ Sky.darkroom=(()=>{
     const action=m?h-121:h-168;
     if(!m){
        line(c,[[w-442,ty],[w-442,h-35]],'#fff4dc29',1.2);
-       text(c,'CONTACT PRINT    /    PNG',w-399,ty+13,15.4,slate,'number','left',341,1.6)
+       text(c,'콘택트 프린트    /    PNG',w-399,ty+13,15.4,slate,'number','left',341,1.6)
     }
     const xx=m?pad:w-399,sw=m?w-2*pad:369,cell=(sw-10)/2;
-    L.button(c,g,'lens.backToShot',xx,action,cell,56,'Camera','navy','camera',19,locked,'Return to camera');
+    L.button(c,g,'lens.backToShot',xx,action,cell,56,'카메라','navy','camera',19,locked,'카메라로 돌아가기');
     const any=g.prints?.some(Boolean);
-    L.button(c,g,'lens.print',xx+cell+10,action,cell,56,a.saved==='sheet'?'Saved PNG':'Save sheet',any?'lime':'navy','book',m?19:17.6,!any||locked,'Save contact sheet as a PNG (K)');
-    const note=a.fault||(tally===6?'Six of six. The collection is complete.':'Tap a frame for a clue. Prints stay on this device.');
+    L.button(c,g,'lens.print',xx+cell+10,action,cell,56,a.saved==='sheet'?'PNG 저장됨':'시트 저장',any?'lime':'navy','book',m?19:17.6,!any||locked,'콘택트 시트를 PNG로 저장 (K)');
+    const note=a.fault||(tally===6?'여섯 중 여섯. 수집이 완료됐어요.':'프레임을 누르면 단서가 보여요. 사진은 이 기기에 남아요.');
     text(c,note,xx+sw/2,action+84,m?15.8:15.3,a.fault?tint:slate,'regular','center',sw);
     for(const q of g.hits){q.x=q.x*k+x;q.y=q.y*k+y;q.w*=k;q.h*=k}
     c.restore()
@@ -172,15 +172,15 @@ Sky.darkroom=(()=>{
     const w=1800,h=1200,img=Sky.canvas(w,h),c=img.getContext('2d');
     c.imageSmoothingQuality='high';c.lineJoin=c.lineCap='round';
     rect(c,0,0,w,h,0,'#091520');rect(c,24,24,w-48,h-48,11,null,'#bfd6e23a',2);
-    text(c,'Six views of Meridian',68,88,63,paper,'italic','left',975,-2.2);
-    text(c,'FIELD NOTES     /     CONTACT PRINT',w-68,86,25,tint,'number','right',645,3);
+    text(c,'메리디안의 여섯 풍경',68,88,63,paper,'italic','left',975,-2.2);
+    text(c,'현장 기록     /     콘택트 프린트',w-68,86,25,tint,'number','right',645,3);
     for(const y of [149,1037]){
        line(c,[[61,y],[w-61,y]],'#e3f1fe4a',1.63);
        for(let i=0;i<51;i++)rect(c,60+i*(w-146)/50,y-7,24,14,2,'#5d7785')
     }
     for(let i=0;i<6;i++)film(c,g,i,62+i%3*566,185+Math.floor(i/3)*422,544,399);
     I.logo(c,67,h-85,1.33);
-    text(c,'MERIDIAN BAY    /    '+D.tally(g)+' OF 6',w-66,h-88,25,light,'number','right',786,2.75);
+    text(c,'메리디안 베이    /    '+D.tally(g)+' OF 6',w-66,h-88,25,light,'number','right',786,2.75);
     return img
  }
  function draw(c,g,l){

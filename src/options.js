@@ -5,42 +5,42 @@ Sky.options=(()=>{
  const I=Sky.ink,L=Sky.layout,O=Sky.optics,{text,para,icon,line,disk,rect,grad,colors:P,raise,flat}=I;
  const Z=Sky.enamel;
  const ink='#0a1a30',weak='#b8cede',glow='#8ceed8',paper='#f2f8ff';
- const flag=['Off','On'],tabs=['Display','Lighting','Camera','Sound'];
+ const flag=['끔','On'],tabs=['디스플레이','조명','카메라','소리'];
  const rows=[
   [
-    ['scale','Render scale',['65%','85%','100%','125%'],'Controls world resolution independently of the interface.'],
-    ['adaptive','Adaptive quality',flag,'Lowers render cost during movement and recovers on quiet frames.'],
-    ['aa','Anti-aliasing',['Off','FXAA','MSAA 4×'],'Smooths stair steps on railings, roofs and foliage.'],
-    ['detail','Crowd detail',['Light','Regular','Full'],'Adjusts how far away detailed residents are drawn.'],
-    ['sharp','Sharpening',['Off','Low','High'],'Restores local contrast after antialiasing.'],
-    ['grade','Color grade',['Natural','Amber','Marine','Graphite'],'Changes the color balance of the city and saved views.'],
-    ['grain','Film grain',flag,'Adds a fine film texture below the interface.'],
-    ['rate','Motion frame limit',['30 fps','60 fps','90 fps','120 fps','Display'],'Limit moving frames to save power. Display follows your screen. Idle views use fewer frames.']
+    ['scale','렌더 해상도',['65%','85%','100%','125%'],'인터페이스와 별개로 화면 해상도를 조절해요.'],
+    ['adaptive','적응형 품질',flag,'움직일 때 부담을 줄이고 한가할 때 다시 회복해요.'],
+    ['aa','안티앨리어싱',['끔','FXAA','MSAA 4×'],'난간과 지붕, 나뭇잎의 계단 현상을 부드럽게 해요.'],
+    ['detail','인파 디테일',['불빛','보통','가득'],'주민을 얼마나 멀리까지 자세히 그릴지 정해요.'],
+    ['sharp','선명도',['끔','낮음','높음'],'안티앨리어싱 후 흐려진 대비를 되살려요.'],
+    ['grade','색 보정',['자연','앰버','바다','흑연'],'도시와 저장한 시점의 색 균형을 바꿔요.'],
+    ['grain','필름 그레인',flag,'화면 아래에 얇은 필름 질감을 더해요.'],
+    ['rate','동작 프레임 제한',['30 fps','60 fps','90 fps','120 fps','디스플레이'],'전력을 아끼려고 움직일 때의 프레임을 제한해요. 디스플레이는 화면 설정을 따르고, 멈춘 화면은 프레임을 줄여요.']
   ],[
-    ['shadows','Shadow maps',['Off','1024','1536','2048 soft'],'Sun and interior lighting. The highest setting softens shadow edges.'],
-    ['ao','Ambient occlusion',['Off','6 taps','12 taps'],'Deepens corners and grounds objects using screen-space depth.'],
-    ['rays','Reflections',['Sky','5 steps','9 steps','15 steps'],'Traces water and glass against two views of the surrounding city.'],
-    ['bloom','Bloom',['Off','Soft','Bright'],'Spreads warm light around lanterns and bright windows.'],
-    ['sunbeams','Light shafts',['Off','Abbey','Abbey & city'],'The rose window casts colored light. With shadows on, Abbey & city also traces sunlight through the streets.'],
-    ['weather','Weather',['Clear','Overcast','Rain'],'Rain wets the roads and brings in the sound of a passing storm.'],
-    ['boardLight','City lighting',['Auto','Daylight','Sunset','Blue hour','Utopia','Live sky'],'Live sky runs a full day in 156 seconds. T changes street lighting. Auto follows progress.'],
-    ['season','Season',['Summer','Blossom','Autumn','Winter'],'Changes trees, rooftops and gardens. In winter, rain turns to snow.']
+    ['shadows','그림자 맵',['끔','1024','1536','2048 부드럽게'],'햇빛과 실내 조명이에요. 가장 높은 설정은 그림자 가장자리를 부드럽게 해요.'],
+    ['ao','주변 폐색',['끔','6 샘플','12 샘플'],'화면 공간 깊이로 모서리를 어둡게 하고 물체를 바닥에 붙여 보여요.'],
+    ['rays','반사',['하늘','5 단계','9 단계','15 단계'],'주변 도시를 두 시점으로 비춰 물과 유리에 반사를 그려요.'],
+    ['bloom','개화',['끔','부드럽게','밝게'],'등불과 밝은 창가에 따뜻한 빛을 번지게 해요.'],
+    ['sunbeams','빛줄기',['끔','수도원','수도원과 도시'],'장미창이 색색의 빛을 뿌려요. 그림자를 켜면 수도원과 도시가 거리로 드는 햇빛까지 그려요.'],
+    ['weather','날씨',['지우기','흐림','비'],'비가 길을 적시고 지나가는 폭풍 소리를 들려줘요.'],
+    ['boardLight','도시 조명',['자동','낮','노을','푸른 시간','유토피아','실시간 하늘'],'실시간 하늘은 하루를 156초에 담아요. T는 거리 조명을 바꾸고, 자동은 진행도를 따라가요.'],
+    ['season','계절',['여름','꽃','가을','겨울'],'나무와 지붕, 정원을 바꿔요. 겨울에는 비가 눈으로 변해요.']
   ],[
-    ['view','Field of view',['Close','Normal','Wide','Panorama'],'Adjusts the walking and driving camera. The mouse wheel still zooms.'],
-    ['look','Look speed',['Slowest','Slow','Normal','Fast','Fastest'],'Changes drag sensitivity on the street.'],
-    ['shake','Head movement',flag,'Adds footstep motion and eases the chase camera through turns.'],
-    ['focus','Depth of field',['Off','Center','Close-up'],'Focuses the center or a near subject. On the map it adds tilt-shift blur.'],
-    ['vignette','Vignette',flag,'Gently darkens the corners of the picture.'],
-    ['still','Reduced motion',flag,'Disables camera glides, idle motion and view bobbing.'],
-    ['meter','Frame meter',flag,'Shows live frame rate, triangle count and render size. Shortcut F3.'],
-    ['follow','Street camera',['First person','Follow'],'P follows Scout or your car. Hold a direction to glide. Press 9 on foot to cycle.']
+    ['view','시야각',['닫기','보통','넓게','파노라마'],'도보와 운전 카메라를 조절해요. 마우스 휠 확대는 그대로예요.'],
+    ['look','시점 속도',['가장 느림','느림','보통','빠름','가장 빠름'],'거리에서 끌기 민감도를 바꿔요.'],
+    ['shake','머리 움직임',flag,'걸음마다 흔들림을 더하고 회전할 때 추적 카메라를 부드럽게 해요.'],
+    ['focus','피사계 심도',['끔','가운데','근접'],'가운데나 가까운 대상을 선명하게 해요. 지도에서는 틸트시프트 흐림을 더해요.'],
+    ['vignette','비네트',flag,'화면 모서리를 은근히 어둡게 해요.'],
+    ['still','움직임 줄이기',flag,'카메라 이동과 대기 중 움직임, 시점 흔들림을 꺼요.'],
+    ['meter','프레임 표시',flag,'실시간 프레임과 삼각형 수, 렌더 크기를 보여줘요. 단축키 F3.'],
+    ['follow','거리 카메라',['1인칭','따라가기'],'P는 스카우트나 내 차를 따라가요. 방향을 잡으면 미끄러지듯 움직여요. 도보에서 9를 눌러 전환하세요.']
   ],[
-    ['master','Master level',null,'Controls every sound in the city. M mutes and restores sound.'],
-    ['music','Music',null,'Controls the score and Club 88 jukebox independently of street sounds.'],
-    ['ambience','Ambience',null,'Mixes crowds, harbors, rain, trains and interior acoustics.'],
-    ['fx','Effects',null,'Controls interactions, cards, construction and engines.'],
-    ['steps','Footsteps',null,'Adjusts the sound of walking and running.'],
-    ['mute','Mute all',flag,'Silences the game. M switches the sound on or off.']
+    ['master','전체 음량',null,'도시의 모든 소리를 조절해요. M은 음소거와 해제를 반복해요.'],
+    ['music','음악',null,'거리 소리와 별개로 배경 음악과 클럽 88 주크박스를 조절해요.'],
+    ['ambience','환경음',null,'인파, 항구, 비, 열차, 실내 울림을 섞어요.'],
+    ['fx','효과',null,'상호작용과 카드, 건설, 엔진 소리를 조절해요.'],
+    ['steps','발소리',null,'걷고 뛰는 소리를 조절해요.'],
+    ['mute','전체 음소거',flag,'게임 소리를 끕니다. M으로 켜고 끌 수 있어요.']
   ]
  ];
  function push(g,state){
@@ -149,7 +149,7 @@ Sky.options=(()=>{
     if(a.kind!=='settings')return Sky.journal.draw(c,g,l);
     g.hits=[];
     if(a.peek){
-       L.button(c,g,'opt.peek',l.W/2-102,l.H-74,204,54,'Back to settings','navy','settings',18.5);
+       L.button(c,g,'opt.peek',l.W/2-102,l.H-74,204,54,'설정으로 돌아가기','navy','settings',18.5);
        return
     }
     const tab=a.tab,m=l.mobile;
@@ -161,15 +161,15 @@ Sky.options=(()=>{
     const disabled=status.gpu===false;
     const onlyGPU=k=>unavailable(k,status);
     c.save();c.fillStyle=grad(c,0,0,l.W,0,['#0513279f',m?'#051327a4':'#0513271c']);c.fillRect(0,0,l.W,l.H);
-    L.hit(g,'dismiss',0,0,l.W,l.H,'Close settings');
+    L.hit(g,'dismiss',0,0,l.W,l.H,'설정 닫기');
     c.translate(x,y);c.scale(k,k);
-    L.hit(g,'sheet',0,0,w,h,'Graphics and sound',true);
+    L.hit(g,'sheet',0,0,w,h,'그래픽과 소리',true);
     Sky.enamel.window(c,0,0,w,h,'deep');
     I.dots(c,339,12,167,74,12,'#7bc6ff21');
-    text(c,'SETTINGS',25,27,13.5,P.lime,'number','left',115,1.81);
-    Z.letter(c,'Graphics & sound',24,62,32,'#fff7d0','italic','left',364);
-    L.small(c,g,'opt.peek','fullscreen',w-94,44,42,'Preview the current view',true);
-    L.small(c,g,'opt.close','close',w-39,44,42,'Close settings',true);
+    text(c,'설정',25,27,13.5,P.lime,'number','left',115,1.81);
+    Z.letter(c,'그래픽 & 소리',24,62,32,'#fff7d0','italic','left',364);
+    L.small(c,g,'opt.peek','fullscreen',w-94,44,42,'현재 화면 미리보기',true);
+    L.small(c,g,'opt.close','close',w-39,44,42,'설정 닫기',true);
     const tw=(w-36)/4;
     tabs.forEach((t,i)=>{
        const id='opt.tab.'+i,x=18+tw*i;
@@ -186,8 +186,8 @@ Sky.options=(()=>{
           L.hit(g,id,xx,153,dw-4,39,v.name+' preset',disabled)
        })
     }else{
-       text(c,tab===2?'Street camera and accessibility':'Level mixer',26,173,18.5,glow,'bold');
-       if(tab===3)text(c,g.mute?'MUTED':'SOUND ON',w-26,173,14.4,g.mute?'#ffad86':P.lime,'number','right',162,1)
+       text(c,tab===2?'거리 카메라와 접근성':'음량 조절',26,173,18.5,glow,'bold');
+       if(tab===3)text(c,g.mute?'음소거됨':'소리 켜짐',w-26,173,14.4,g.mute?'#ffad86':P.lime,'number','right',162,1)
     }
     const dy=tab===3?68:r.length>7?51:58,start=210;
     r.forEach(([name,label,values],i)=>{
@@ -200,14 +200,14 @@ Sky.options=(()=>{
         for(const [id,xx,ic] of [['dec',x0,'left'],['inc',x1,'right']]){
            const hit='opt.'+id+'.'+i;Z.button(c,xx-21,cy-20,42,40,off?'off':L.hover(g,hit)?'blue':'navy',3,1.9,g.held===hit);
            icon(c,ic,xx,cy,20,off?'#65778d':paper);
-           L.hit(g,hit,xx-21,cy-22,42,44,(id==='dec'?'Lower ':'Raise ')+label+' · '+(values?values[v]:v*10+'%'),off)
+           L.hit(g,hit,xx-21,cy-22,42,44,(id==='dec'?'아래로 ':'올리기 ')+label+' · '+(values?values[v]:v*10+'%'),off)
         }
         const left=x0+26,right=x1-26;
         if(values){
            const capped=!off&&limit[name]!=null&&v>limit[name];
-           const valueLabel=off?'Unavailable':name==='weather'&&v===2&&g.settings.season===3?'Snow':values[v];
+           const valueLabel=off?'사용 불가':name==='weather'&&v===2&&g.settings.season===3?'눈':values[v];
            text(c,valueLabel,(left+right)/2,cy-(capped?7:0),17.8,off?weak:'#fff','number','center',right-left-6);
-           if(capped)text(c,'Auto  /  '+values[limit[name]],(left+right)/2,cy+12,12.5,glow,'number','center',right-left-5);
+           if(capped)text(c,'자동  /  '+values[limit[name]],(left+right)/2,cy+12,12.5,glow,'number','center',right-left-5);
            L.hit(g,'opt.cycle.'+i,left,cy-22,right-left,44,label+' · '+valueLabel,off)
         }else{
            const span=(right-left-9)/11;
@@ -222,12 +222,12 @@ Sky.options=(()=>{
     const sy=637;
     Z.inset(c,22,sy-11,w-44,69,'base');
     icon(c,'info',45,sy+21,21,glow);
-    const help=onlyGPU(r[cursor][0])?'This effect requires WebGL 2. Street cameras, driving and sound work with the current renderer.':disabled&&r[cursor][0]==='weather'?'Rain adds a storm soundtrack. The visual effects require WebGL 2.':r[cursor][0]==='weather'&&g.settings.season===3?'A quiet winter sky, cloud cover or a flurry of snow. Indoors stays dry.':r[cursor][3];
+    const help=onlyGPU(r[cursor][0])?'이 효과는 WebGL 2가 필요해요. 거리 카메라와 운전, 소리는 지금 렌더러에서도 동작해요.':disabled&&r[cursor][0]==='weather'?'비를 켜면 폭풍 음악이 더해져요. 시각 효과는 WebGL 2가 필요해요.':r[cursor][0]==='weather'&&g.settings.season===3?'조용한 겨울 하늘, 구름 낀 하늘, 흩날리는 눈 중에서 골라요. 실내에는 눈이 오지 않아요.':r[cursor][3];
     para(c,help,66,sy+11,w-103,16.5,paper,'regular',21.2,2);
-    const line1=disabled?'Canvas renderer   /   GPU effects unavailable':status.size?'WebGL 2   /   '+status.size+(g.settings.adaptive?'   /   Adaptive':'   /   Fixed'):'WebGL 2   /   Live preview';
+    const line1=disabled?'캔버스 렌더러   /   GPU 효과 사용 불가':status.size?'WebGL 2   /   '+status.size+(g.settings.adaptive?'   /   적응형':'   /   고정'):'WebGL 2   /   실시간 미리보기';
     text(c,line1,26,716,14.3,weak,'number','left',w-52,.3);
-    L.button(c,g,'opt.reset',23,h-66,(w-59)*.5,47,'Reset tab','navy','loop',17.8);
-    L.button(c,g,'opt.done',35+(w-59)*.5,h-66,(w-59)*.5,47,'Done','lime','check',19);
+    L.button(c,g,'opt.reset',23,h-66,(w-59)*.5,47,'탭 초기화','navy','loop',17.8);
+    L.button(c,g,'opt.done',35+(w-59)*.5,h-66,(w-59)*.5,47,'완료','lime','check',19);
     for(let i=1;i<g.hits.length;i++){
        const q=g.hits[i];q.x=q.x*k+x;q.y=q.y*k+y;q.w*=k;q.h*=k
     }

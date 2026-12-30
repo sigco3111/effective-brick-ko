@@ -18,7 +18,7 @@ for(const full of [false,true]){
    check(!notes.some(e=>['felt','bell'].includes(e[3])));
    if(full){
       // The 180 s cut leaves the abbey clock solo for its three strikes.
-      const strikes=require('../render/walkthrough.cjs').captions.find(([,chapter,tag])=>chapter===8&&tag==='TIDEGLASS')[0];
+      const strikes=require('../render/walkthrough.cjs').captions.find(([,chapter,tag])=>chapter===8&&tag==='타이드글래스')[0];
       check(!notes.some(n=>n[0]>strikes+1.5&&n[0]<strikes+5.7&&n[3]!=='wind'))
    }
 }

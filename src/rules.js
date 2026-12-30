@@ -3,32 +3,32 @@ globalThis.Sky={};
 // EFFECTIVE BRICK. All changes in a run occur here. Time advances only on build or pass.
 Sky.rules=(()=>{
  const cards=[
-   ['Mill Quarter',0,4,2,4,'Earn $1M more every day.','Grain mills, cottages and bakeries'],
-   ['Guild Works',0,6,2,6,'All later districts cost $2M less, down to $1M.','Craft halls, kilns and foundries'],
-   ['Grand Bazaar',0,4,2,4,'Earn $3M for each era you’ve built, including this one.','Open markets and merchant houses'],
-   ['Castle Ward',0,11,3,10,'Gain 2 extra progress per earlier medieval district.','An old keep and its surrounding town'],
-   ['Metro Hub',1,9,3,6,'All later builds take one fewer day, down to one.','Rail terminal and station district'],
-   ['Terrace Park',1,6,1,2,'Gain 2 extra progress for each other era you’ve built.','A park among garden apartments'],
-   ['Finance Row',1,7,2,6,'Earn $1M more per day and $2M more each time you pass.','Twin towers and the exchange'],
-   ['Helio District',2,13,3,12,'Earn $2M more every day.','Solar collectors and a fusion plant'],
-   ['Aeroport',2,12,3,10,'Gain 4 extra progress per card passed this phase.','An elevated transport terminal'],
-   ['Quantum Labs',2,10,2,4,'Recover 3 days when construction finishes.','A research campus for quantum computing']
+   ['밀 쿼터',0,4,2,4,'매일 $1M을 더 벌어요.','방앗간, 오두막, 빵집'],
+   ['길드 공방',0,6,2,6,'이후 구역은 $2M씩, 최소 $1M까지 싸져요.','공예 홀, 가마, 주물 공장'],
+   ['그랜드 바자르',0,4,2,4,'지은 시대마다, 이번 시대까지 포함해 $3M을 벌어요.','열린 시장과 상인 회관'],
+   ['캐슬 워드',0,11,3,10,'앞서 지은 중세 구역마다 진행도 2를 더 얻어요.','옛 성과 그 둘레의 마을'],
+   ['메트로 허브',1,9,3,6,'이후 건설은 하루씩, 최소 하루까지 줄어요.','철도 터미널과 역 구역'],
+   ['테라스 공원',1,6,1,2,'다른 시대를 지을 때마다 진행도 2를 더 얻어요.','정원 아파트 사이의 공원'],
+   ['파이낸스 로',1,7,2,6,'하루에 $1M, 패스할 때마다 $2M을 더 벌어요.','쌍둥이 타워와 거래소'],
+   ['헬리오 구역',2,13,3,12,'매일 $2M을 더 벌어요.','태양열 집열기와 핵융합 발전소'],
+   ['에어로포트',2,12,3,10,'이번 단계에서 패스한 카드마다 진행도 4를 더 얻어요.','고가 교통 터미널'],
+   ['퀀텀 랩스',2,10,2,4,'건설이 끝나면 3일을 돌려받아요.','양자 컴퓨팅 연구 캠퍼스']
  ].map(([name,era,cost,days,value,effect,detail],id)=>({name,era,cost,days,value,effect,detail,id}));
  const perks=[
-   ['Time reserve','Start each remaining phase with 2 extra days.','time'],
-   ['Export boom','Earn an extra $2M each day.','rise'],
-   ['Modular builds','All future builds cost $3M less, down to $1M.','cube'],
-   ['Blueprints','Gain 4 more progress for every repeat district.','stack'],
-   ['Recycling','Each pass earns 2 progress as well as its usual income.','loop'],
-   ['Open city','Gain 2 extra progress the first time you build each district type.','network'],
-   ['Night shift','Three-day builds take 2 days before transit savings.','moon'],
-   ['Public grant','Get $12M and 4 progress immediately.','wallet'],
-   ['Time bridge','Gain 2 extra progress when consecutive builds span different eras.','link']
+   ['시간 비축','남은 단계마다 이틀을 더 갖고 시작해요.','time'],
+   ['수출 호황','매일 $2M을 더 벌어요.','rise'],
+   ['모듈 건설','앞으로의 건설은 $3M씩, 최소 $1M까지 싸져요.','cube'],
+   ['설계도','같은 구역을 또 지을 때마다 진행도 4를 더 얻어요.','stack'],
+   ['재활용','패스할 때 평소 수입에 진행도 2도 함께 받아요.','loop'],
+   ['열린 도시','구역 종류를 처음 지을 때마다 진행도 2를 더 얻어요.','network'],
+   ['야간 교대','사흘짜리 건설이 교통 할인 전에 이틀이 돼요.','moon'],
+   ['공공 보조금','곧바로 $12M과 진행도 4를 받아요.','wallet'],
+   ['시간 다리','연달아 지은 구역이 서로 다른 시대면 진행도 2를 더 얻어요.','link']
  ].map(([title,description,icon],id)=>({id,title,description,icon}));
- const stages=['Expansion','Automation','Singularity','Utopia'],eras=['Medieval','Present','Future'];
+ const stages=['확장','자동화','특이점','유토피아'],eras=['중세','현재','미래'];
  // Mode indices 0 and 1 remain stable for existing saved runs.
- const modes=[{title:'Standard',goals:[15,44,100],duration:[8,7,7]},{title:'Expert',goals:[18,50,100],duration:[7,7,6]},
-   {title:'Discovery',goals:[38,68,100],duration:[0,0,0]}];
+ const modes=[{title:'표준',goals:[15,44,100],duration:[8,7,7]},{title:'전문가',goals:[18,50,100],duration:[7,7,6]},
+   {title:'탐험',goals:[38,68,100],duration:[0,0,0]}];
  const discovery=s=>s.mode===2;
  const base=(s,card)=>card.value+(discovery(s)?12:0);
  const SEED=13991;
@@ -44,7 +44,8 @@ Sky.rules=(()=>{
    p.neighbors=[[i-1,j],[i+1,j],[i,j-1],[i,j+1]].map(a=>lookup.get(a.join())).filter(Number.isInteger);
    if((j===0||j===2)&&[-2,-1,0,1].includes(i))p.neighbors.push(lookup.get(i+','+(2-j)))
  }
- const count=(n,s,plural=s+'s')=>n+' '+(n===1?s:plural);
+ const COUNT_KO={day:'일',days:'일',build:'건설',builds:'건설',pass:'패스',passes:'패스',district:'구역',districts:'구역',turn:'턴',turns:'턴',ticket:'표',tickets:'표',week:'주',weeks:'주'};
+ const count=(n,s,plural=s+'s')=>{const raw=n===1?s:plural,w=COUNT_KO[raw]||raw;return /[\uac00-\ud7a3]/.test(w)?n+w:n+' '+w};
  const money=n=>'$'+n+'M';
  const has=(s,id)=>s.perks.includes(id);
  const openCity=s=>s.stage===3;
@@ -131,7 +132,7 @@ Sky.rules=(()=>{
    const perks=free?0:(lv>0?2:0)+(has(s,3)&&lv>0?4:0)+(has(s,5)&&!lv?2:0)+(swappedEra?2:0);
    const speedBonus=discovery(s)&&!free?2*(refund+c.days-days):0;
    const points=free?0:base(s,c)+extra+bonus+perks+speedBonus;
-   const blocked=n<0?'No open site':!discovery(s)&&days>s.days?'Needs '+count(days,'day'):cost>s.budget?'Short '+money(cost-s.budget):'';
+   const blocked=n<0?'빈 부지 없음':!discovery(s)&&days>s.days?'필요 '+count(days,'day'):cost>s.budget?'부족 '+money(cost-s.budget):'';
    return {id,c,lv,n,days,cost,points,extra,gift,bonus,perks,refund,water,rebate,blocked,replace:s.slots[n]>=0,
      balance:s.budget-cost+income(s)*days+gift+rebate,left:discovery(s)?0:s.days-days+refund,total:s.progress+points,speedBonus}
  }

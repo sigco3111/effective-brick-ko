@@ -24,7 +24,7 @@ assert.equal(start.slots.filter(id=>id>=0).length,4);
 for(const lot of R.spots)for(const peer of lot.neighbors)assert.ok(R.spots[peer].neighbors.includes(lot.n));
 assert.deepEqual([R.income(start),R.passGain(start),R.goal(start)],[1,4,15]);
 const first=R.quote(start);
-assert.deepEqual([first.c.name,first.cost,first.rebate,first.points,first.n,first.balance,first.left],['Finance Row',7,2,6,18,7,6]);
+assert.deepEqual([first.c.name,first.cost,first.rebate,first.points,first.n,first.balance,first.left],['파이낸스 로',7,2,6,18,7,6]);
 cannot(start,'build',17);cannot(start,'build',-1);cannot(start,'build',0);
 cannot(start,'plan',4);cannot(start,'pick',0);cannot(start,'unknown');
 const swap=R.clone(start);valid(swap,'swap');cannot(swap,'swap');

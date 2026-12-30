@@ -4,10 +4,10 @@
 Sky.letters=(()=>{
  const G=Sky.game,A=Sky.roam,R=Sky.rules,B=Sky.postbag,O=Sky.options,U=Sky.quay;
  const {latest,person,choice,host,unlocked,owner}=B;
- const targets=['Central Station','Mill House','Glasshouse','Sun Chamber','The Foundry','Flight Deck'];
- const hand=['Drive the bus','Sail with Oat','Play Rose Light','Find the balloons','Wind the clock','Watch the film'];
+ const targets=['센트럴 역','방앗간 집','유리온실','태양의 방','주물 공장','비행 갑판'];
+ const hand=['버스 운전','오트와 항해','장미빛 연주하기','기구 찾기','시계 태엽 감기','영화 보기'];
  const destination=[12,17,16,32,16,31];
- const point={x:1.16,z:8.85,name:'Echo’s pier',i:0};
+ const point={x:1.16,z:8.85,name:'에코의 부두',i:0};
  const receiptTime=5.8;
  function attach(g){
     const mask=B.signature(g.post);
@@ -51,11 +51,11 @@ Sky.letters=(()=>{
     if(k<0||k&1)return '';
     const s=g.s,v=choice(k),name=R.cards[v.venue].name;
     const n=existing(g,k);
-    if(n>=0)return 'Visit '+targets[k>>1];
-    if(R.openCity(s))return 'Free build  /  '+name;
-    if(s.deck[0]===v.venue)return v.coast?'Build by the water':'Build '+name;
-    if(s.deck[1]===v.venue&&!s.swapped)return 'Swap for '+name;
-    return 'Find '+name
+    if(n>=0)return '방문 '+targets[k>>1];
+    if(R.openCity(s))return '자유 건설  /  '+name;
+    if(s.deck[0]===v.venue)return v.coast?'물가에 짓기':'건설 '+name;
+    if(s.deck[1]===v.venue&&!s.swapped)return '교체 비용 '+name;
+    return '찾기 '+name
  }
  function waiting(g){
     const a=g.s.opening,p=g.post;
@@ -78,7 +78,7 @@ Sky.letters=(()=>{
     if(!m)return;
     m.shop={city:p.tours,n:o.n,prev:m.shop?.n??-1,seen:false};
     s.opening={n:o.n,k};
-    if(!g.page)G.note(g,person(owner(k))+' is at '+R.spots[o.n].name+'   /   Open Letters','letter');
+    if(!g.page)G.note(g,person(owner(k))+' is at '+R.spots[o.n].name+'   /   편지 열기','letter');
     G.cue(g,'stamp')
  }
  function afterMove(g,kind,o){
@@ -86,7 +86,7 @@ Sky.letters=(()=>{
     const k=g.post?.active??-1;
     if(k<0||k&1||g.page||g.pending||!native(g))return;
     if(kind==='build'&&fits(g.s,k,o.n)){
-       G.note(g,person(owner(k))+' is ready   /   Open Letters','mail');return
+       G.note(g,person(owner(k))+' 준비됐어요   /   편지 열기','mail');return
     }
     const v=choice(k);
     if(g.s.deck[0]===v.venue&&existing(g,k)<0){
@@ -111,7 +111,7 @@ Sky.letters=(()=>{
     if(r){r.errand=null;r.hint=false}
     const delay=k===0?2.52:k===10?1.94:k===1?1.33:k===11?1.73:1.36;
     g.delivery={k,at:g.now+(g.still?.29:delay),first,trip:r};
-    if(!g.overlay)G.note(g,'Mail from '+person(i)+(first?'    +2 tickets':''),'mail');
+    if(!g.overlay)G.note(g,'보낸 사람 '+person(i)+(first?'    +2 tickets':''),'mail');
     g.wire.change?.(g);g.wire.warm?.(g);
     return true
  }
@@ -124,7 +124,7 @@ Sky.letters=(()=>{
  }
  function minigame(g,id){
     if(id===0&&g.post?.active===5&&native(g)&&mail(g,5,16)){
-       if(g.overlay){g.overlay.prize='Clover wrote back!';g.overlay.hasMail=true}
+       if(g.overlay){g.overlay.prize='클로버가 답장했어요!';g.overlay.hasMail=true}
        g.delivery=null
     }
  }
@@ -159,7 +159,7 @@ Sky.letters=(()=>{
     if(active>=0&&choice(active)?.venue===id&&existing(g,active)<0){
        const q=bestPlot(g.s,active);if(q){g.site=q.n;g.manual=true}
     }
-    G.focusSite(g);G.note(g,'Build '+R.cards[id].name+' to meet '+person(owner(k)),'mail');
+    G.focusSite(g);G.note(g,'건설 '+R.cards[id].name+' to meet '+person(owner(k)),'mail');
     G.cue(g,'pick');G.save(g);g.wire.warm?.(g);return true
  }
  function build(g,k){
@@ -216,7 +216,7 @@ Sky.letters=(()=>{
  }
  function mooring(i){
     const b=U.piers[i];
-    return {x:b.x,z:10-1.173*b.d,i,name:person(i)+'’s pier'}
+    return {x:b.x,z:10-1.173*b.d,i,name:person(i)+'의 부두'}
  }
  // A parcel is only in transit on this boat. Leaving it mid-crossing
  // never overwrites the shelf at the far end, or consumes a stamp.
@@ -247,8 +247,8 @@ Sky.letters=(()=>{
     const near=!auto&&stopped&&(bus?r.car.stop===12||d<5.7:d<1.15);
     const i=ferry?ferry.from:owner(k),gift=B.gifts[ferry?.parcel];
     return {k,bus,ferry,i,auto,near,d:near?0:d,target,person:person(i),
-       action:near?gift?'Deliver':ferry?'Step off':bus?'Let Echo off':'Unload bread':auto?'Take over':'Auto route',
-       goal:gift?gift[0][0].toUpperCase()+gift[0].slice(1)+' to '+person(ferry.to):ferry?B.choice(latest(g.post,ferry.to)).place:bus?'C3   ·   '+A.mapName(g.s,12):'C4   ·   Echo’s pier'}
+       action:near?gift?'배달':ferry?'내리기':bus?'에코 내려 주기':'빵 내리기':auto?'직접 맡기':'자동 경로',
+       goal:gift?gift[0][0].toUpperCase()+gift[0].slice(1)+' to '+person(ferry.to):ferry?B.choice(latest(g.post,ferry.to)).place:bus?'C3   ·   '+A.mapName(g.s,12):'C4   ·   에코의 부두'}
  }
  function drive(g){
     const a=driving(g);if(!a)return false;
@@ -323,7 +323,7 @@ Sky.letters=(()=>{
         screen==='letter'&&owner(p.active)===i?p.active&1:latest(p,i)===i*2?1:0;
     if(screen==='letter'&&!(p.opened&(1<<i))){p.opened|=1<<i;G.save(g)}
     if(screen==='reply'&&k===p.unread){p.unread=-1;G.save(g)}
-    a.label=screen==='post'?'Night Post. Send '+person(i)+'’s '+B.gifts[B.giftId(p,k)][0]+' to a friend’s pier.':screen==='cards'?'Meridian Bay postcards. '+p.order.length+' of twelve. Choose a stamp or use K to save.':screen==='list'?'Letters from Meridian Bay. '+B.count(p)+' of six places.':
+    a.label=screen==='post'?'밤의 우편. 보내기: '+person(i)+'’s '+B.gifts[B.giftId(p,k)][0]+' 친구의 부두로.':screen==='cards'?'메리디안 베이 엽서. '+p.order.length+' / 열둘. 스탬프를 고르거나 K로 저장하세요.':screen==='list'?'메리디안 베이에서 온 편지. '+B.count(p)+' / 여섯 장소.':
       person(i)+'. '+B.stories[i].title+'. '+(screen==='reply'?B.reply(p,k):B.note(p,i));
     g.focus=g.hover=g.held=null;g.wire.change?.(g);return true
  }

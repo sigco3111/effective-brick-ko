@@ -6,7 +6,7 @@ const E=require('../render/env.cjs'),{game:G,rules:R}=E.Sky;
 const w=1280,h=720,native=require('./lights-native.cjs')(w,h,{samples:0});
 const g=G.make(),{c}=E.init(w,h);
 const total={frames:0,draws:0,shadows:0,triangles:0};
-const sequence=[['Finance Row',18],['Castle Ward',13],['Metro Hub',14],['Quantum Labs',8]];
+const sequence=[['파이낸스 로',18],['캐슬 워드',13],['메트로 허브',14],['퀀텀 랩스',8]];
 function paint(t){
   let called=false;
   G.draw(c,g,w,h,t,(_,cam,motion)=>{
