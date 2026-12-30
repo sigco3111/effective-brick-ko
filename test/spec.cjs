@@ -35,7 +35,7 @@ cannot(s,'build',18);
 valid(s,'build',13);assert.equal(s.budget,3);cannot(s,'build',14);
 valid(s,'pass');assert.deepEqual([s.budget,s.days,s.skips],[10,4,1]);
 assert.equal(R.quote(s,0,14).bonus,2);assert.equal(R.quote(s,0,19).bonus,0);
-valid(s,'build',14);assert.match(R.quote(s).blocked,/3 days/);cannot(s,'build',8);
+valid(s,'build',14);assert.match(R.quote(s).blocked,/3일/);cannot(s,'build',8);
 valid(s,'swap');assert.equal(R.quote(s).refund,3);valid(s,'build',8);
 assert.deepEqual([s.phase,s.days,s.progress,s.budget],['choose',3,20,6]);
 cannot(s,'pass');cannot(s,'pick',-1);valid(s,'pick',8);
