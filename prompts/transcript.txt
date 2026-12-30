@@ -1,0 +1,126 @@
+01
+wanted to make a submission of astra worlds
+
+02
+first explore the other projects get an sense of idea, the direction will be min eoriginal, ill give you the idea
+
+03
+actually stop it must be my original ideation no?
+
+04
+lets make a roguelike card game, you design about 10 cards and have a currency system, you could swipe or left on a card and that card has the ability to build Architecture in your city (cards could be of different types medieval present future) and they could have different benefits like effect on economy or time reductions etc..
+
+05
+use no generative AI no imagen, use only native coded models!
+
+06
+no it should feel like a proper city, like you insert segments of a city, cities skylines. keep the ui EA adjacent with the end game reaching post singularity utopia
+
+07
+launch subagents if needed one for modelling only, one for ideation (map to cities skylines) and one for a sense of abstraction
+
+08
+launch more subagents one that keep track of the meta directve (sities skyliens but more exploratory in nature), once you create it you can roam the world too..
+
+09
+launch subagents and refine the 3d models make them look better, make sure the progression is NOT SLOW, its not a freemium game its an exploration it should be fast for an astra worlds submission, make the free roam better add interactables buildings cars etc.. add some tracing and optimize performancne.
+
+EA REFERENCES (effective altruism) must be there (very subtle only catchable by the finest eye) launch subagents 3
+
+10
+this was execluisvely one shot by 6.3 astra. perhaps if we can borrow some aesthetics from here, one solid change: populate the city with dots!
+
+11
+lets make it final, work on the logo and the name the name is effective brick
+
+12
+its a parody of the effective alrtruism moment lol
+
+13
+make the logo similar to e/acc logo but funny
+
+14
+yeah looks good polish it an then make it ready to ship.
+
+15
+make a 3 minute walkthrough next.
+
+16
+remove the annoying chatgpt signature music, do something like the 6.3 astra launch video
+
+17
+host it on chatgpt sites so its ready for submission
+
+18
+Yes, anyone with the link can play
+
+19
+give me the portrait cover as well png
+
+20
+building can be inspired by this.
+
+
+
+I am going on a 12 hour study session, i grant you full permission to do anything you like for the development/welfare of the project. DO NOT DISTURB ME.
+
+
+
+some ideas
+
+1) you can go through a modern game's graphics menu and add all those effects ambient occlusion shadowmaps etc.. while keeping performance optimum
+2) design better 3d models (NO DIFFUSION MODELS/IMAGEN is allowed)
+3) work on animations/rigs/smoothness
+4) add real gameplay depth (take inspiration from 4X games stellerais,cities skylines be strict about this)
+5) add sound, codex can do sound now so you can as well the msot real
+6) add authentic designs pencil made somewhere here and there
+7) easter eggs, minigames inside it
+
+megacook
+
+21
+add vehicular modes of transport (if one wants to free roam)
+more modes of freedom in open worl exploration
+you can interact with ai agent
+all names should indirectly reference some media (to add iconicness)
+then we need game mechanics
+
+22
+the ui should feel like a classic 2d retro modern game, this currently feels like unaunthentic ai slop
+[https://models.spriters-resource.com/](https://models.spriters-resource.com/)
+here are some models you can use in the game (i have the permission)
+
+23
+give club penguin vibes if you feel my drift
+[https://models.spriters-resource.com/](https://models.spriters-resource.com/)
+also you are free to use models from here!
+
+24
+more retro/ taste (yes taste) color gradient for the menus they look unathunthetic slop...
+
+25
+after menus ui revamp is done (take inspiration from club penguin and the classicla greats) then find 2-3 directions for the gameplay loop that make it worthwhile to come back to and then discuss with me
+
+26
+continue
+
+27
+continue
+
+28
+Residents who remember your choices and change the city
+
+29
+0build an original track
+
+30
+unsloppify everything ship clear improvement deltas
+
+31
+launch 3 subagents and improve everything else, complete the cycle and then record a production reasy video trailer (21 seconds all human Taste)
+
+32
+now lets push this game and its code to my github (game), make it public
+
+then also made a prompt/transcripts read me, where you highlight every prompt i made
+we are submitting for astra games @ycombinator
