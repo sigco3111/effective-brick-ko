@@ -1,66 +1,76 @@
-# Effective Brick
+# 이펙티브 브릭 (Effective Brick) — 메리디안 베이 한국어판
 
-**[Play in your browser](https://effective-brick.modestglove128.chatgpt.site/) · [Watch the 21-second trailer](https://effective-brick.modestglove128.chatgpt.site/trailer) · [Read all 32 prompts](prompts/README.md) · [Download the offline game](https://github.com/collatzy/game/releases/download/v3.5.0/Effective-Brick.html)**
+> 카드 열 장으로 도시를 짓고, 그 거리를 직접 걸어 다니는 게임.
+> 원작: [collatzy/game](https://github.com/collatzy/game) (MIT 라이선스 표기 없음 — 아래 크레딧 참고)
 
-[![Effective Brick. Scout on the pier above Meridian Bay at sunset, beside the Castle Ward, Finance Row and Quantum Labs cards.](dist/Effective-Brick-Thumbnail.jpg)](https://effective-brick.modestglove128.chatgpt.site/)
+**바로 플레이: https://sigco3111.github.io/effective-brick-ko/**
 
-Echo’s set ends at 12:10. The last train leaves at midnight. You can build a station by the water, or drive her home yourself.
+해 질 무렵 메리디안 베이 부두에서 시작합니다. 카드를 한 장 밀면 구역 하나가 통째로 들어서고, 그다음엔 그 도시 안으로 걸어 들어가 주민을 만나고, 편지를 받고, 클럽 88에서 레코드를 만듭니다. 열 장의 카드로 도시를 완성하고 진행도 100에 닿으면 포스트 특이점 유토피아가 열립니다.
 
-In **Effective Brick**, you deal a city out of ten cards and then walk into it. Each card builds an entire neighborhood. Where you place it affects your budget or your progress toward post-singularity utopia. The opening deal takes five builds. What you do for the people who live there can last through your next city.
+![도시 건설 화면](docs/screenshots/swipe.png)
 
-## One trip across Meridian Bay
+## 무엇을 하는 게임인가
 
-| [1 · Put a district on the map](https://effective-brick.modestglove128.chatgpt.site/) | [2 · Catch the 12:12](https://effective-brick.modestglove128.chatgpt.site/#lasttrain) |
-| --- | --- |
-| [![A Finance Row card mid-swipe over the proposed waterfront site.](docs/stills/permit.webp)](https://effective-brick.modestglove128.chatgpt.site/) | [![Echo in headphones under the carriage clock.](docs/stills/train.webp)](https://effective-brick.modestglove128.chatgpt.site/#lasttrain) |
-| Pick **Build a city**. Press **P** to compare sites. The waterfront pays a refund. Inland, building next to another era can earn progress. Swipe right to build. | Tap the train sign at the dock or use the link above. Ring the two overhead grips in the order on the clock. Press **Z** to play with Echo. |
-| **[3 · Send Oat a piano](https://effective-brick.modestglove128.chatgpt.site/#letters)** | **[4 · Make a record](https://effective-brick.modestglove128.chatgpt.site/#duet)** |
-| [![Oat at his pier with a parcel from Echo.](docs/stills/delivery.webp)](https://effective-brick.modestglove128.chatgpt.site/#letters) | [![The Club 88 jukebox playing Marginal Notes on Side B.](docs/stills/record.webp)](https://effective-brick.modestglove128.chatgpt.site/#duet) |
-| Help two residents. From a reply, choose **Night Post** and take a gift across the bay. The next time you visit, it will still be on the pier. | At the piano, try **5 3 1 6**. Pick **Keep tune**, then **Cut record**. Every pier with a gift adds an instrument. Save the WAV and its own illustrated sleeve. |
+- **카드로 도시 짓기** — 카드 한 장이 구역 하나(밀 쿼터, 길드 공방, 그랜드 바자르, 캐슬 워드, 메트로 허브, 테라스 공원, 파이낸스 로, 헬리오 구역, 에어로포트, 퀀텀 랩스)입니다. 강변에 놓으면 $2M이 환급되고, 내륙에서 다른 시대 구역 옆에 놓으면 진행도가 붙습니다.
+- **세 단계, 세 번의 마감** — 단계마다 목표 진행도와 도시 일수가 정해져 있습니다. 하루를 팔아 현금을 만들거나, 카드를 패스해 수입을 챙기거나, 교체로 더 빠른 사업을 노립니다.
+- **걸어 들어가는 도시** — 짓기만 하고 끝나지 않습니다. 완성된 도시를 3인칭으로 걸어 다니고, 자전거·택시·버스·보트·수상비행기로 이동합니다.
+- **기억하는 주민들** — 에코, 오트, 클로버, 솔, 틱, 선데이 여섯 명이 편지를 보냅니다. 어느 쪽으로 도와주느냐에 따라 새 장소가 열리고, 그 장소는 다음 도시까지 따라옵니다.
+- **헌장 캠페인** — 별도의 전략 모드. 16라운드 동안 두 경쟁 도시와 권한을 다투고, 구획을 조사하고, 용도를 지정하고, 케이블 노선을 깝니다.
+- **부수 활동** — 클럽 88 주크박스와 레코드 녹음, 사진 산책(여섯 장면), 등불의 밤, 미로 경주, 항구 조종 퀴즈, 도시 신문 만들기.
 
-For a longer game, [play the Meridian Charter](https://effective-brick.modestglove128.chatgpt.site/#charter). You have sixteen rounds and two rivals. Draw a cable line, see whose commute it changes and board it yourself.
+| 편지 | 답장 | 주민 만나기 |
+| --- | --- | --- |
+| ![편지](docs/screenshots/편지.png) | ![답장](docs/screenshots/답장.png) | ![점들](docs/screenshots/점들.png) |
 
-[Player guide](GUIDE.md) · [All ten cards](GUIDE.md#the-ten-cards) · [Interactive field guide (PDF)](https://effective-brick.modestglove128.chatgpt.site/field-guide.pdf) · [Ten before-and-after scenes](https://effective-brick.modestglove128.chatgpt.site/trailer#stills)
+## 게임 방법
 
-## The prompts behind the game
+- **카드 게임**: 오른쪽으로 밀면 건설, 왼쪽으로 밀면 패스. `S` 교체, `P` 부지 비교, `X` 건설 미리보기, `I` 구역 정보, `H` 도움말. 진행도 100이면 유토피아.
+- **거리**: `WASD` 이동, 드래그로 시점. `E` 상호작용, `Enter` 건물 방문, `C` 운전, `9` 자전거, `F` 비행, `V` 여행 지도, `L` 탈것·라디오, `N` 현장 기록, `U` 사진 산책, `T` 조명, `F2` 그래픽·소리.
+- **헌장 모드**: `A` 도시 도감, `D` 용도 지정, `Z` 교통, `T` 연구, `V` 사업, `I` 도시 기록, `H` 규칙.
+- 모바일 터치 조작도 지원합니다(스틱·탭).
 
-> Residents who remember your choices and change the city
+## 구현된 시스템 (코드 기준)
 
-That answer to the replay question in [message 28](prompts/README.md#28-a-city-that-remembers) led to six resident piers, twelve letter endings and a ferry that runs between them. One reply can change what a different neighbor says.
+- **카드/경제**: 카드 10종에 비용·건설일·진행도·효과가 붙고, 시대(중세/근대/미래)별 상호작용이 있습니다. 반복 구역 보너스, 시대 연결 보너스, 강변 환급, 일일 수입, 패스 수입이 모두 `src/rules.js`에서 계산됩니다. 3단계 목표와 특전(9종), 난이도 3종(탐험/표준/전문가).
+- **도시 생성**: 구역마다 절차적 건물·거리·가로수가 생성되고(`src/districts.js`, `world.js`, `streetlife.js`), WebGL 셰이더로 조명·그림자·반사·안개를 그립니다(`src/gl.js`, `optics.js`, `sunroom.js`). WebGL 2가 없으면 소프트웨어 캔버스로 폴백합니다.
+- **주민 서사**: 편지 6종 × 선택지 2개, 각 선택에 답장·기억·클럽 대사·목격담이 따라붙습니다(`src/postbag.js`). 편지 선택은 다음 도시로 이어지는 장소를 바꿉니다.
+- **음악**: 코드로 합성한 사운드 뱅크 + 플레이어가 친 네 음으로 B면을 만드는 레코드 시스템(`src/audio.js`, `music.js`, `pressing.js`, `sleeve.js`).
+- **헌장 전략 모드**: 구획 조사, 용도 지정, 교통망(케이블), 연구 3갈래, 경쟁 도시 2곳과의 교역·협약·봉쇄, 사업 3종과 취임식(`src/charter.js`, `zoning.js`, `bureau.js`, `council.js`, `dispatch.js`).
+- **기록/출판**: 라운드마다 1면 신문을 생성하고 PNG로 저장합니다(`src/gazette.js`). 엽서 12장, 여권 스탬프, 현장 기록 도판도 같은 방식입니다.
 
-For [YC’s Astra Games](https://astra-games.ycombinator.com/), the [prompt README](prompts/README.md) highlights every creator message in order, with links to the relevant scenes and code. The [plain-text transcript](prompts/transcript.txt) contains the same 32 messages without annotations. This was an iterative build with GPT‑6.3 Astra in Codex.
+| 클럽 88 | 핀치(라디오) | 유토피아 |
+| --- | --- | --- |
+| ![클럽](docs/screenshots/club-88.png) | ![핀치](docs/screenshots/핀치.png) | ![유토피아](docs/screenshots/유토피아.png) |
 
-JavaScript builds the 3D models, character rigs and pixel art. The renderer uses WebGL shaders with a software fallback. The game uses no imported 3D models or AI-generated images. The Sound tool supplied Echo’s single *The 12:12*, ambience and foley. The game synthesizes *Right of Way* and arranges the player’s four notes into *Marginal Notes* locally.
+## 기술 상세
 
-## Run it locally
+- **구성**: 순수 JavaScript(프레임워크 없음) + WebGL2 + Canvas 2D. 126개 모듈이 전역 `Sky` 네임스페이스로 연결됩니다.
+- **빌드**: `node build.cjs`가 `src/*.js`를 하나의 HTML로 이어 붙이고, 폰트(TTF)와 사운드(mp3)를 base64로 인라인합니다. 결과물은 `dist/Effective-Brick.html` 단일 파일(약 9MB)로, 파일 시스템에서 바로 열 수 있습니다.
+- **폰트**: 원작의 픽셀 폰트 3종(BrickLocal/Express/Terminal)에 **Galmuri9/Galmuri11**(OFL, 서브셋)을 폴백으로 추가해 한글이 같은 픽셀 감성으로 그려집니다. CSS와 캔버스 양쪽에 적용했습니다.
+- **테스트**: `npm test`(저장 라운드트립 667건), `node test/discovery.cjs`(3,001회 자동 플레이), `npm run verify`, 그리고 구역·편지·음악·주행 등 80여 개 검증 스크립트가 저장소에 포함되어 있습니다.
+- **렌더 파이프라인**: `render/`의 스크립트가 실제 게임 루프를 헤드리스로 돌려 스크린샷·엽서·트레일러를 만듭니다. 이 README의 스크린샷도 그 경로로 뽑았습니다.
 
-Open [`dist/Effective-Brick.html`](dist/Effective-Brick.html) in a browser after cloning the repository, or download the [standalone HTML](https://github.com/collatzy/game/releases/download/v3.5.0/Effective-Brick.html) and open it from disk. The game includes its fonts, art and audio. WebGL 2 gives the full lighting effects. Saves stay in the browser. Use **Save & share** to take a city between devices.
-
-To rebuild from source, use Node.js. The build itself needs no packages.
+## 실행과 빌드
 
 ```sh
-git clone https://github.com/collatzy/game.git
-cd game
-node build.cjs
-npm test
+git clone https://github.com/sigco3111/effective-brick-ko.git
+cd effective-brick-ko
+node build.cjs        # dist/Effective-Brick.html 생성
+npm test              # 기본 테스트
+npm ci && npm run verify   # 전체 검증(개발 의존성 포함)
 ```
 
-For the full portable checks and the split web build, install the locked development dependency.
+`dist/Effective-Brick.html`을 브라우저로 열면 바로 플레이할 수 있습니다. 저장은 브라우저 localStorage에 남고, 저장/공유 메뉴에서 JSON 파일로 주고받을 수 있습니다.
 
-```sh
-npm ci
-npm run verify
-npm run web
-```
+## 한국어판 번역 범위
 
-Serve `dist/site/` as static files. The [release](https://github.com/collatzy/game/releases/tag/v3.5.0) also includes the hosted edition with the cinema and comparison gallery.
+- 옮긴 것: 타이틀·HUD·카드/부지·헌장 모드 전체·편지 6인 서사·클럽 88 대사·주크박스/레코드·사진 산책·지도/여행·라디오(핀치)·설정·그래픽 옵션·신문·기록/도감·주민 이름.
+- 남긴 것: 게임 로고("EFFECTIVE BRICK"), 저장 파일 키와 내부 식별자, 일부 기술 표기(MSAA, WebGL 2, fps), 원작 프롬프트 문서(`prompts/`)와 개발 노트.
+- 알려진 한계: 화면 하단·일부 패널의 조합 문자열 몇 군데가 아직 영문으로 보일 수 있습니다. 발견하면 이슈로 알려주세요.
 
-| Where to look | What happens there |
-| --- | --- |
-| [Rules](src/rules.js) · [Planner](src/planner.js) · [Charter](src/charter.js) | Card costs, site offers and the campaign |
-| [Districts](src/districts.js) · [Streets](src/street.js) · [Dots](src/dot-model.js) | Procedural buildings, street views and character rigs |
-| [Letters](src/letters.js) · [Night Post](src/postbag.js) · [Save files](src/vault.js) | Branching choices and what survives a restart |
-| [Piano](src/duet.js) · [Records](src/pressing.js) · [Sleeves](src/sleeve.js) | How a four-note request becomes a record |
-| [Trailer](render/last-train.cjs) · [Walkthrough](render/walkthrough.cjs) · [Return trip](render/after-hours.cjs) | Camera direction, game inputs and replay checks |
+## 크레딧과 라이선스
 
-See the [developer notes](GUIDE.md#source-and-verification) for the native Windows graphics tests, film tools and build details. Instrument Sans and Outfit ship with their [font notices](fonts/).
+- 원작: **collatzy/game — Effective Brick** (GPT‑6.3 Astra in Codex로 제작, YC Astra Games). 원본 저장소: https://github.com/collatzy/game
+- 이 저장소는 원작의 **비공식 한국어판**입니다. 원작 저장소에 라이선스 파일이 없어 재배포 허가를 확인하지 못했습니다. 원작자가 삭제를 요청하면 즉시 비공개로 전환합니다.
+- 폰트: Instrument Sans, Outfit (SIL OFL), Galmuri9/11 © Lee Minseo (SIL OFL). 라이선스 전문은 `fonts/`에 포함되어 있습니다.
+- 원본 README는 [README.en.md](README.en.md)로 보존했습니다.
