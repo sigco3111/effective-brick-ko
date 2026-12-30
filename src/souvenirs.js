@@ -363,7 +363,7 @@ Sky.souvenirs=(()=>{
           text(c,number(k),x+14,y+20,15,col,'number','left',40)
        }
        text(c,caption(p,k),x+d/2,y+b-(m?15:17),m?15.8:17.5,col,'bold','center',d-15);
-       hit(g,id,x,y,d,b,(earned?'읽기 '+B.person(i)+'’s reply, '+B.choice(k).place:ok?'시도 '+B.choice(k).title:'도움말 '+B.person(i-1)+' first'),!ok)
+       hit(g,id,x,y,d,b,(earned?'읽기 '+B.person(i)+'의 답장, '+B.choice(k).place:ok?'시도 '+B.choice(k).title:B.person(i-1)+' 먼저 도와주세요'),!ok)
     }
     const col=footer+24,saveW=m?172:222,n=p.order.length;
     text(c,a.tip||(n===12?'전체 세트!':n+' / 12개 스탬프'),pad+7,col,m?19.2:22.5,'#fff0aa','bold','left',m?203:239);

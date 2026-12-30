@@ -210,7 +210,7 @@ Sky.dispatch=(()=>{
        full('neighbors',655,w,'모든 도시','navy','left')
     },520);
     if(page==='policy')return dialog(716,'도시 서비스','정책    /    변경은 다음 라운드부터',(w,h)=>{
-       const labels=[['예산',R.money(X.cash),C.sign(A.cash)],['전력',C.sign(A.grid),'spare'],['교통',A.jams,'excess'],['신뢰',X.trust,C.sign(A.trust)],['아이디어',X.ideas,C.sign(A.ideas)]];
+       const labels=[['예산',R.money(X.cash),C.sign(A.cash)],['전력',C.sign(A.grid),'여유'],['교통',A.jams,'초과'],['신뢰',X.trust,C.sign(A.trust)],['아이디어',X.ideas,C.sign(A.ideas)]];
        const span=(w-50)/5;
        labels.forEach(([name,val,detail],j)=>{
           const x=25+span*(j+.5);
@@ -246,7 +246,7 @@ Sky.dispatch=(()=>{
           Sky.print.model(c,g,id,x+5,y+30,70,52,false);
           text(c,p.name,x+10,y+16,17,'#fff','bold','left',ww-65);
           text(c,R.money(price),x+ww-9,y+16,15.4,price>X.cash?warn:bright,'number','right',51);
-          const effect=[['income',p.cash],['power',p.grid],['trust',p.trust],['ideas',p.ideas]].filter(e=>e[1]).map(([s,v])=>C.sign(v)+' '+s);
+          const effect=[['수입',p.cash],['전력',p.grid],['신뢰',p.trust],['아이디어',p.ideas]].filter(e=>e[1]).map(([s,v])=>C.sign(v)+' '+s);
           if(!p.trips)effect.unshift('역');
           text(c,effect[0]||'구역',x+80,y+43,15.25,pale,'number','left',ww-87);
           text(c,effect[1]||p.trips+' trips',x+80,y+64,15,weak,'number','left',ww-87);

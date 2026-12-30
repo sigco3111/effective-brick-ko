@@ -24813,7 +24813,7 @@ Sky.council=(()=>{
     const meters=[
        ['예산','wallet',R.money(X.cash),C.sign(A.cash),X.cash+A.cash<0],
        ['전력','bolt',C.sign(A.grid),'',A.grid<0],
-       ['교통','car',A.jams,A.jams?(m?'over':'excess'):(m?'ok':'clear'),A.jams>0],
+       ['교통','car',A.jams,A.jams?'초과':'원활',A.jams>0],
        ['신뢰','heart',X.trust,C.sign(A.trust),X.trust<35||A.trust<0],
        ['아이디어','idea',X.ideas,C.sign(A.ideas),false]
     ];
@@ -25016,7 +25016,7 @@ Sky.council=(()=>{
           text(c,plan.name,left,y0,31,'#fff','italic','left',room-91,-.65);
           text(c,R.eras[plan.era].toUpperCase(),edge,y0,13.7,Sky.print.accents[plan.era].hi,'number','right',89,1);
           para(c,plan.detail,left,y0+38,room,17.7,pale,'regular',21.7,2);
-          const gains=[['wallet',q.cash,'income'],['bolt',q.grid,'power'],['car',q.jams,'excess'],['heart',q.trust,'trust'],['idea',q.ideas,'ideas']];
+          const gains=[['wallet',q.cash,'수입'],['bolt',q.grid,'전력'],['car',q.jams,'초과'],['heart',q.trust,'신뢰'],['idea',q.ideas,'아이디어']];
           const row=y0+103;
           gains.forEach(([ic,v,s],j)=>{
              const px=left+room*j/5;
@@ -25360,7 +25360,7 @@ Sky.dispatch=(()=>{
        full('neighbors',655,w,'모든 도시','navy','left')
     },520);
     if(page==='policy')return dialog(716,'도시 서비스','정책    /    변경은 다음 라운드부터',(w,h)=>{
-       const labels=[['예산',R.money(X.cash),C.sign(A.cash)],['전력',C.sign(A.grid),'spare'],['교통',A.jams,'excess'],['신뢰',X.trust,C.sign(A.trust)],['아이디어',X.ideas,C.sign(A.ideas)]];
+       const labels=[['예산',R.money(X.cash),C.sign(A.cash)],['전력',C.sign(A.grid),'여유'],['교통',A.jams,'초과'],['신뢰',X.trust,C.sign(A.trust)],['아이디어',X.ideas,C.sign(A.ideas)]];
        const span=(w-50)/5;
        labels.forEach(([name,val,detail],j)=>{
           const x=25+span*(j+.5);
@@ -25396,7 +25396,7 @@ Sky.dispatch=(()=>{
           Sky.print.model(c,g,id,x+5,y+30,70,52,false);
           text(c,p.name,x+10,y+16,17,'#fff','bold','left',ww-65);
           text(c,R.money(price),x+ww-9,y+16,15.4,price>X.cash?warn:bright,'number','right',51);
-          const effect=[['income',p.cash],['power',p.grid],['trust',p.trust],['ideas',p.ideas]].filter(e=>e[1]).map(([s,v])=>C.sign(v)+' '+s);
+          const effect=[['수입',p.cash],['전력',p.grid],['신뢰',p.trust],['아이디어',p.ideas]].filter(e=>e[1]).map(([s,v])=>C.sign(v)+' '+s);
           if(!p.trips)effect.unshift('역');
           text(c,effect[0]||'구역',x+80,y+43,15.25,pale,'number','left',ww-87);
           text(c,effect[1]||p.trips+' trips',x+80,y+64,15,weak,'number','left',ww-87);
@@ -27486,7 +27486,7 @@ Sky.darkroom=(()=>{
     }
     for(let i=0;i<6;i++)film(c,g,i,62+i%3*566,185+Math.floor(i/3)*422,544,399);
     I.logo(c,67,h-85,1.33);
-    text(c,'메리디안 베이    /    '+D.tally(g)+' OF 6',w-66,h-88,25,light,'number','right',786,2.75);
+    text(c,'메리디안 베이    /    '+D.tally(g)+' / 6',w-66,h-88,25,light,'number','right',786,2.75);
     return img
  }
  function draw(c,g,l){
@@ -33633,7 +33633,7 @@ Sky.receiver=(()=>{
     const up=m?132:167,wh=m?49:58,by=bottom-wh;
     rect(c,x,y,w,up,14,'#1f423f',rim,1.3);
     for(let j=14;j<w-12;j+=23)for(let k of [y+7,y+up-15])rect(c,x+j,k,11,8,2,'#0a1c2f');
-    metric(c,'영화 클럽    /    0'+(i+1)+' OF 06',x+21,y+(m?41:53),w*.636,m?14.7:18,mint);
+    metric(c,'영화 클럽    /    0'+(i+1)+' / 06',x+21,y+(m?41:53),w*.636,m?14.7:18,mint);
     head(c,p[0],x+21,y+(m?84:105),w-43,m?30:43);
     const score=Sky.journal.count(g.service.reels);
     text(c,score+' / 6',right-21,y+(m?41:53),m?16:21,gold,'number','right',90);
@@ -33681,7 +33681,7 @@ Sky.receiver=(()=>{
        para(c,'동네 배달부. 라디오 메시지는 이번 접속에만 남아요.',x+23,bottom-55,lw-47,17.4,dim,'regular',21.5,2)
     }
     const bar=top+(m?17:24),dimLabel=engine.chat.length>0;
-    metric(c,dimLabel?'너    /    '+(engine.chat.length-a.back)+' OF '+engine.chat.length:'시 우편    /    방송 중',lx+2,bar,width-111,m?14:16,dim);
+    metric(c,dimLabel?'너    /    '+(engine.chat.length-a.back)+' / '+engine.chat.length:'시 우편    /    방송 중',lx+2,bar,width-111,m?14:16,dim);
     if(engine.chat.length>1){
        const wh=m?36:42;
        small(c,g,'air.prev','left',right-1.5*wh-7,bar,wh,'이전 메시지',true);
@@ -36439,7 +36439,7 @@ Sky.souvenirs=(()=>{
           text(c,number(k),x+14,y+20,15,col,'number','left',40)
        }
        text(c,caption(p,k),x+d/2,y+b-(m?15:17),m?15.8:17.5,col,'bold','center',d-15);
-       hit(g,id,x,y,d,b,(earned?'읽기 '+B.person(i)+'’s reply, '+B.choice(k).place:ok?'시도 '+B.choice(k).title:'도움말 '+B.person(i-1)+' first'),!ok)
+       hit(g,id,x,y,d,b,(earned?'읽기 '+B.person(i)+'의 답장, '+B.choice(k).place:ok?'시도 '+B.choice(k).title:B.person(i-1)+' 먼저 도와주세요'),!ok)
     }
     const col=footer+24,saveW=m?172:222,n=p.order.length;
     text(c,a.tip||(n===12?'전체 세트!':n+' / 12개 스탬프'),pad+7,col,m?19.2:22.5,'#fff0aa','bold','left',m?203:239);
@@ -36644,7 +36644,7 @@ Sky.mailbox=(()=>{
        const pin=i===B.owner(p.active),fresh=i===B.owner(p.unread),newMail=B.pending(p)===i,ready=k>=0;
        const active=open&&(!highlight&&a.pick===i||hot(g,id)),press=g.held===id;
        const visit=g.s.opening?.k===k&&k>=0&&T.waiting(g)===k;
-       const title=visit?'만날 곳 '+R.spots[g.s.opening.n].name:!open?'도움말 '+B.person(i-1)+' first':pin?'고정됨   /   '+B.choice(p.active).title:fresh?'새 답장!':newMail?'새 편지!':ready?B.choice(k).place:v.title;
+       const title=visit?'만날 곳 '+R.spots[g.s.opening.n].name:!open?B.person(i-1)+' 먼저 도와주세요':pin?'고정됨   /   '+B.choice(p.active).title:fresh?'새 답장!':newMail?'새 편지!':ready?B.choice(k).place:v.title;
        const label=v.lead+'. '+title;
        const fg=Z.button(c,x,y,bw,bh,!open?'black':active?'yellow':'paper',4,2.2,press);
        hit(g,id,x,y,bw,bh,label,!open);

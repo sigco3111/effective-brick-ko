@@ -282,7 +282,7 @@ Sky.receiver=(()=>{
     const up=m?132:167,wh=m?49:58,by=bottom-wh;
     rect(c,x,y,w,up,14,'#1f423f',rim,1.3);
     for(let j=14;j<w-12;j+=23)for(let k of [y+7,y+up-15])rect(c,x+j,k,11,8,2,'#0a1c2f');
-    metric(c,'영화 클럽    /    0'+(i+1)+' OF 06',x+21,y+(m?41:53),w*.636,m?14.7:18,mint);
+    metric(c,'영화 클럽    /    0'+(i+1)+' / 06',x+21,y+(m?41:53),w*.636,m?14.7:18,mint);
     head(c,p[0],x+21,y+(m?84:105),w-43,m?30:43);
     const score=Sky.journal.count(g.service.reels);
     text(c,score+' / 6',right-21,y+(m?41:53),m?16:21,gold,'number','right',90);
@@ -330,7 +330,7 @@ Sky.receiver=(()=>{
        para(c,'동네 배달부. 라디오 메시지는 이번 접속에만 남아요.',x+23,bottom-55,lw-47,17.4,dim,'regular',21.5,2)
     }
     const bar=top+(m?17:24),dimLabel=engine.chat.length>0;
-    metric(c,dimLabel?'너    /    '+(engine.chat.length-a.back)+' OF '+engine.chat.length:'시 우편    /    방송 중',lx+2,bar,width-111,m?14:16,dim);
+    metric(c,dimLabel?'너    /    '+(engine.chat.length-a.back)+' / '+engine.chat.length:'시 우편    /    방송 중',lx+2,bar,width-111,m?14:16,dim);
     if(engine.chat.length>1){
        const wh=m?36:42;
        small(c,g,'air.prev','left',right-1.5*wh-7,bar,wh,'이전 메시지',true);

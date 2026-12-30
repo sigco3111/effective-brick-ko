@@ -180,7 +180,7 @@ Sky.darkroom=(()=>{
     }
     for(let i=0;i<6;i++)film(c,g,i,62+i%3*566,185+Math.floor(i/3)*422,544,399);
     I.logo(c,67,h-85,1.33);
-    text(c,'메리디안 베이    /    '+D.tally(g)+' OF 6',w-66,h-88,25,light,'number','right',786,2.75);
+    text(c,'메리디안 베이    /    '+D.tally(g)+' / 6',w-66,h-88,25,light,'number','right',786,2.75);
     return img
  }
  function draw(c,g,l){

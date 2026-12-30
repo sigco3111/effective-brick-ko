@@ -25,7 +25,7 @@ Sky.council=(()=>{
     const meters=[
        ['예산','wallet',R.money(X.cash),C.sign(A.cash),X.cash+A.cash<0],
        ['전력','bolt',C.sign(A.grid),'',A.grid<0],
-       ['교통','car',A.jams,A.jams?(m?'over':'excess'):(m?'ok':'clear'),A.jams>0],
+       ['교통','car',A.jams,A.jams?'초과':'원활',A.jams>0],
        ['신뢰','heart',X.trust,C.sign(A.trust),X.trust<35||A.trust<0],
        ['아이디어','idea',X.ideas,C.sign(A.ideas),false]
     ];
@@ -228,7 +228,7 @@ Sky.council=(()=>{
           text(c,plan.name,left,y0,31,'#fff','italic','left',room-91,-.65);
           text(c,R.eras[plan.era].toUpperCase(),edge,y0,13.7,Sky.print.accents[plan.era].hi,'number','right',89,1);
           para(c,plan.detail,left,y0+38,room,17.7,pale,'regular',21.7,2);
-          const gains=[['wallet',q.cash,'income'],['bolt',q.grid,'power'],['car',q.jams,'excess'],['heart',q.trust,'trust'],['idea',q.ideas,'ideas']];
+          const gains=[['wallet',q.cash,'수입'],['bolt',q.grid,'전력'],['car',q.jams,'초과'],['heart',q.trust,'신뢰'],['idea',q.ideas,'아이디어']];
           const row=y0+103;
           gains.forEach(([ic,v,s],j)=>{
              const px=left+room*j/5;

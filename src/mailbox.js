@@ -191,7 +191,7 @@ Sky.mailbox=(()=>{
        const pin=i===B.owner(p.active),fresh=i===B.owner(p.unread),newMail=B.pending(p)===i,ready=k>=0;
        const active=open&&(!highlight&&a.pick===i||hot(g,id)),press=g.held===id;
        const visit=g.s.opening?.k===k&&k>=0&&T.waiting(g)===k;
-       const title=visit?'만날 곳 '+R.spots[g.s.opening.n].name:!open?'도움말 '+B.person(i-1)+' first':pin?'고정됨   /   '+B.choice(p.active).title:fresh?'새 답장!':newMail?'새 편지!':ready?B.choice(k).place:v.title;
+       const title=visit?'만날 곳 '+R.spots[g.s.opening.n].name:!open?B.person(i-1)+' 먼저 도와주세요':pin?'고정됨   /   '+B.choice(p.active).title:fresh?'새 답장!':newMail?'새 편지!':ready?B.choice(k).place:v.title;
        const label=v.lead+'. '+title;
        const fg=Z.button(c,x,y,bw,bh,!open?'black':active?'yellow':'paper',4,2.2,press);
        hit(g,id,x,y,bw,bh,label,!open);
