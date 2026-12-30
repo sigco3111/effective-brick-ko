@@ -166,7 +166,7 @@ Sky.panels=(()=>{
  function choose(c,g,l){
    const s=g.s;
    dialog(c,g,l,543,607,'보너스 고르기',R.stages[s.stage]+' complete',false,(w,h)=>{
-     text(c,R.stages[s.stage+1]+'   /   도달 '+R.modes[s.mode].goals[s.stage+1]+' total progress',w/2,139,20.5,'#fff','bold','center',w-54);
+     text(c,R.stages[s.stage+1]+'   /   도달 '+R.modes[s.mode].goals[s.stage+1]+' 총 진행도',w/2,139,20.5,'#fff','bold','center',w-54);
      text(c,s.days?R.count(s.days,'쓰지 않은 날')+(s.days===1?' earns ':' earn ')+R.money(s.days)+' 다음 단계를 위해.':'마지막 날에 이번 단계를 마쳤어요.',w/2,170,17.75,dim,'regular','center',w-62);
      s.choices.forEach((id,j)=>{
        const x=28,y=201+j*115,b=w-56,key='perkPick'+id,v=R.perks[id],hot=hover(g,key);
@@ -187,7 +187,7 @@ Sky.panels=(()=>{
      text(c,s.progress+' / '+R.goal(s)+' 진행도',w*.5,157,30,P.lime,'number','center');
      text(c,R.count(R.uses(s),'새 구역')+'   /   '+R.count(s.skips,'pass','passes')+'   /   '+R.count(s.time,'day'),w/2,203,17.8,dim,'number','center',w-64);
      const tip=s.skips>3?'에어로포트는 패스를 진행도로 바꿔줘요.':!s.swapped?'교체해서 더 빠른 사업을 노려보세요.':'다른 시대 옆 내륙 부지를 노려보세요.';
-     para(c,'필요했던 '+gap+' more progress. '+tip,w*.5,246,w-79,18.6,'#fff','regular',23,2,'center');
+     para(c,'필요했던 '+gap+' 진행도 더. '+tip,w*.5,246,w-79,18.6,'#fff','regular',23,2,'center');
      button(c,g,'replay',28,301,w-56,51,'이 덱 다시 하기','lime','loop');
      button(c,g,'new',28,363,w-56,49,'새 도시','navy','city');
      button(c,g,'roam',28,422,w-56,46,'도시 둘러보기','navy','walk',18.8)

@@ -21149,7 +21149,7 @@ Sky.print=(()=>{
        text(c,R.count(o.days,'day'),x+41*k,y0+.5*k,20.7*k,o.days<o.c.days?good:P.navy,'number','left',w*.38-44*k);
        c.fillStyle='#e3af74';c.fillRect(x+w*.396,y0-13*k,2*k,26*k);
        icon(c,'evolve',x+w*.47,y0,27*k,P.dark);
-       text(c,'+'+o.points+' progress',x+w*.47+22*k,y0+.5*k,21*k,o.points>base?good:col[5],'number','left',w*.51-24*k)
+       text(c,'+'+o.points+' 진행도',x+w*.47+22*k,y0+.5*k,21*k,o.points>base?good:col[5],'number','left',w*.51-24*k)
     }
     para(c,free?o.c.detail+'.':o.c.effect,x+3*k,y+105*k,w-6*k,21*k,'#282146','regular',24.5*k,3)
  }
@@ -21177,7 +21177,7 @@ Sky.print=(()=>{
           icon(c,'time',txt+12,v,21,'#355372');
           text(c,o.days+'d',txt+28,v,18.5,o.days<o.c.days?'#037968':P.navy,'number','left',space*.31-29);
           icon(c,'evolve',txt+space*.36,v,21,'#1671c7');
-          text(c,'+'+o.points+' progress',txt+space*.36+15,v,18,o.points>R.base(g.s,o.c)?'#037968':cols[5],'number','left',space*.635-16)
+          text(c,'+'+o.points+' 진행도',txt+space*.36+15,v,18,o.points>R.base(g.s,o.c)?'#037968':cols[5],'number','left',space*.635-16)
        }
        const top=v+(h<181?33:39),rows=Math.max(2,Math.floor((h-top-4)/22));
        para(c,free?o.c.detail+'.':o.c.effect,txt,top,space,18.3,'#282146','regular',22,rows);
@@ -21475,7 +21475,7 @@ Sky.layout=(()=>{
        if(value)text(c,value,u,j,15.7,hot?P.dark:a.water?P.mint:P.lime,'number','center',r*1.83);
        else icon(c,a.fill?'swap':'plus',u,j,r*1.32,hot?P.dark:'#fff');
        const rr=Math.min(25,r+7,u,W-u,j,H-j);
-       hit(g,id,u-rr,j-rr,rr*2,rr*2,'선택 '+(p.water?'waterfront':'inland')+' site '+p.name+(value?' · '+(a.water?'$2M 환급':value+' progress'):''),false,'round')
+       hit(g,id,u-rr,j-rr,rr*2,rr*2,'선택 '+(p.water?'waterfront':'inland')+' site '+p.name+(value?' · '+(a.water?'$2M 환급':value+' 진행도'):''),false,'round')
     }
     if(!labelVisible)return;
     X.fill(c,xx-w/2-2,yy-h/2-2,w+4,h+4,edge,12);
@@ -21843,7 +21843,7 @@ Sky.planner=(()=>{
        if(sel)continue;
        const rad=Math.min(33,step*.419,u,W-u,v-head,b+3-v);
        if(rad>0){
-          const note=free?bid.fill?'replace '+R.cards[s.slots[q.n]].name:'빈 부지':bid.water?'$2M 환급':'+'+bid.join*2+' progress';
+          const note=free?bid.fill?'교체 '+R.cards[s.slots[q.n]].name:'빈 부지':bid.water?'$2M 환급':'+'+bid.join*2+' 진행도';
           hit(g,key,u-rad,v-rad,rad*2,rad*2,q.name+'. '+note)
        }
     }
@@ -21917,7 +21917,7 @@ Sky.planner=(()=>{
     }
     const ty=y+(m?13:323),ch=m?smallH?84:90:106,cw=(width-10)*.5;
     for(const [i,a]of opts.entries())offer(c,g,a,i,o,left+i*(cw+10),ty,cw,ch,m);
-    const result=free?explain:o.blocked||(risk?'마감을 넘겼어요':R.money(o.balance)+' 남음   /   +'+o.points+' progress');
+    const result=free?explain:o.blocked||(risk?'마감을 넘겼어요':R.money(o.balance)+' 남음   /   +'+o.points+' 진행도');
     if(!m){
        Z.inset(c,left,y+446,width,122,'base');
        icon(c,'pin',left+26,y+470,24,paper);
@@ -22863,7 +22863,7 @@ Sky.panels=(()=>{
  function choose(c,g,l){
    const s=g.s;
    dialog(c,g,l,543,607,'보너스 고르기',R.stages[s.stage]+' complete',false,(w,h)=>{
-     text(c,R.stages[s.stage+1]+'   /   도달 '+R.modes[s.mode].goals[s.stage+1]+' total progress',w/2,139,20.5,'#fff','bold','center',w-54);
+     text(c,R.stages[s.stage+1]+'   /   도달 '+R.modes[s.mode].goals[s.stage+1]+' 총 진행도',w/2,139,20.5,'#fff','bold','center',w-54);
      text(c,s.days?R.count(s.days,'쓰지 않은 날')+(s.days===1?' earns ':' earn ')+R.money(s.days)+' 다음 단계를 위해.':'마지막 날에 이번 단계를 마쳤어요.',w/2,170,17.75,dim,'regular','center',w-62);
      s.choices.forEach((id,j)=>{
        const x=28,y=201+j*115,b=w-56,key='perkPick'+id,v=R.perks[id],hot=hover(g,key);
@@ -22884,7 +22884,7 @@ Sky.panels=(()=>{
      text(c,s.progress+' / '+R.goal(s)+' 진행도',w*.5,157,30,P.lime,'number','center');
      text(c,R.count(R.uses(s),'새 구역')+'   /   '+R.count(s.skips,'pass','passes')+'   /   '+R.count(s.time,'day'),w/2,203,17.8,dim,'number','center',w-64);
      const tip=s.skips>3?'에어로포트는 패스를 진행도로 바꿔줘요.':!s.swapped?'교체해서 더 빠른 사업을 노려보세요.':'다른 시대 옆 내륙 부지를 노려보세요.';
-     para(c,'필요했던 '+gap+' more progress. '+tip,w*.5,246,w-79,18.6,'#fff','regular',23,2,'center');
+     para(c,'필요했던 '+gap+' 진행도 더. '+tip,w*.5,246,w-79,18.6,'#fff','regular',23,2,'center');
      button(c,g,'replay',28,301,w-56,51,'이 덱 다시 하기','lime','loop');
      button(c,g,'new',28,363,w-56,49,'새 도시','navy','city');
      button(c,g,'roam',28,422,w-56,46,'도시 둘러보기','navy','walk',18.8)
@@ -31650,7 +31650,7 @@ Sky.meet=(()=>{
     const buttons=[['waveDot',verb,'navy',m.guest?Sky.postbag.choice(s.opening.k).icon:'waveDot'],['walkDot',wide?'여기로 걸어가기':'걷기','navy','walk'],['insideDot',s.slots[m.n]===13?'관람차 타기':'안으로 들어가기','lime',s.slots[m.n]===13?'wheel':'door']];
     for(let j=0;j<buttons.length;j++){
        const [key,label,theme,ic]=buttons[j];
-       L.button(c,g,key,start+j*(cell+space),ty,cell,58,label,theme,ic,wide?19:17.7,false,j===0?(m.guest?verb+' with '+a.name+' (E)':'손 흔들 인사: '+a.name):j===1?'점들과 함께 걷기':'방문 '+Sky.places.name(s.slots[m.n]))
+       L.button(c,g,key,start+j*(cell+space),ty,cell,58,label,theme,ic,wide?19:17.7,false,j===0?(m.guest?verb+' / '+a.name+' (E)':'손 흔들 인사: '+a.name):j===1?'점들과 함께 걷기':'방문 '+Sky.places.name(s.slots[m.n]))
     }
     c.restore()
  }
@@ -31922,7 +31922,7 @@ Sky.vault=(()=>{
  }
  function summary(g){
     const run=g.homeBoard?.s||g.s,c=g.charter;
-    return [R.modes[run.mode].title+'    /    '+run.progress+' progress',c?(C.free(c)?C.goals[c.goal].name:'헌장    /    라운드 '+c.turn+(c.hard?'  ·  전문가':'')):'헌장 시작 전',
+    return [R.modes[run.mode].title+'    /    '+run.progress+' 진행도',c?(C.free(c)?C.goals[c.goal].name:'헌장    /    라운드 '+c.turn+(c.hard?'  ·  전문가':'')):'헌장 시작 전',
       Sky.journal.count(g.notebook.visits)+' stamps    /    '+(g.post?.order.length||0)+' replies']
  }
  function report(g,msg,bad=false){
@@ -32847,11 +32847,11 @@ Sky.adviser=(()=>{
        reply?.q?' 그다음 시도: '+reply.q.c.name+' at '+code(reply.n)+'.':reply?.pass?' 다음 카드를 패스하면 수입이 들어와요.':'';
     const facts=[];
     if(q?.water)facts.push('해안은 $2M을 돌려줘요.');
-    if(q?.bonus)facts.push('이웃이 더하는 진행도 '+q.bonus+' progress.');
-    if(q?.speedBonus)facts.push('아낀 시간이 더하는 진행도 '+q.speedBonus+' progress.');
+    if(q?.bonus)facts.push('이웃이 더하는 진행도 '+q.bonus+' 진행도.');
+    if(q?.speedBonus)facts.push('아낀 시간이 더하는 진행도 '+q.speedBonus+' 진행도.');
     if(q?.gift)facts.push('시장이 벌어오는 금액 '+R.money(q.gift)+'.');
     if(R.income(end)>R.income(s))facts.push('수입이 오르는 금액: '+R.money(R.income(end))+' per day.');
-    if(!facts.length)facts.push('두 장이 남기는 것 '+R.money((reply?.end||end).budget)+' with '+(reply?.end||end).progress+' progress.');
+    if(!facts.length)facts.push('두 장이 남기는 것 '+R.money((reply?.end||end).budget)+' / '+(reply?.end||end).progress+' 진행도.');
     return {line:headline+follow,site:n,offer:!a.pass&&!swap?'pinPlan':null,plan:a,why:'비교했어요: '+nodes+' 보이는 카드 둘로 만드는 노선. '+facts.slice(0,2).join(' ')}
  }
  function charter(c,focus,pin){
@@ -32890,7 +32890,7 @@ Sky.adviser=(()=>{
     const metricName=T.measures.find(q=>q[0]===metric)?.[1].toLowerCase()||'power';
     const price=R.money(d.price);
     const delta=metric==='cash'?R.money(d.a[metric]):d.a[metric];
-    return {line:'시도 '+R.cards[id].name+' at '+code(n)+' for '+price+'. 결과: '+metricName+' at '+delta+' with '+d.a.grid+' 예비 전력.',
+    return {line:'시도 '+R.cards[id].name+' at '+code(n)+' for '+price+'. 결과: '+metricName+' at '+delta+' / '+d.a.grid+' 예비 전력.',
        why:'확인했어요: '+nodes+' 다음에 맞설 합법 계획: '+t.name+'. 이건 예상: '+C.sign(d.a.trust)+' 라운드당 신뢰, 그리고 '+d.a.jams+' excess trips.',
        site:n,id,offer:'charterPlan'}
  }
@@ -38591,7 +38591,7 @@ Sky.audio=(()=>{
     if(g.hits===lastHits)return;
     lastHits=g.hits;
     const s=g.s,o=R.quote(s,s.deck[0],g.site),site=R.spots[o.n];
-    const progress=R.discovery(s)?'일 '+(s.time+1)+'. '+s.progress+' / 100 진행도.':R.count(s.days,'day')+' 남음. '+s.progress+' / '+R.goal(s)+' progress.';
+    const progress=R.discovery(s)?'일 '+(s.time+1)+'. '+s.progress+' / 100 진행도.':R.count(s.days,'day')+' 남음. '+s.progress+' / '+R.goal(s)+' 진행도.';
     const description=R.openCity(s)?'포스트 특이점 유토피아. 마감 없이 무료로 지으세요.':R.stages[s.stage]+'. '+R.money(s.budget)+', earning '+R.money(R.income(s))+' per day. '+progress;
     const card=s.phase==='lost'?' 마감을 넘겼어요.':s.phase==='choose'?' 보너스를 고르세요.':' '+o.c.name+'. '+(R.openCity(s)?'무료.':R.money(o.cost)+', '+R.count(o.days,'day')+', '+o.points+' progress. '+o.c.effect)+' 부지 '+site?.name+'. '+(o.blocked||'');
     const label=(g.overlay?(g.overlay.kind==='settings'?'그래픽과 소리. 변경은 곧바로 적용돼요.':g.overlay.kind==='photo'||g.overlay.kind==='vault'||g.overlay.kind==='garage'||g.overlay.kind==='radio'||g.overlay.kind==='club'||(g.overlay.kind==='letters'||g.overlay.kind==='musicbox')?g.overlay.label:'현장 기록. '+(g.overlay.label||'')):g.trip?Sky.roam.description(g):g.homeBoard?Sky.chamber.describe(g):g.page==='menu'?'이펙티브 브릭. 메리디안 베이. '+(g.front==='new'?'게임 모드를 고르세요.':'도시를 짓거나 만을 둘러보세요.'):description+card)+(g.toast?' '+g.toast.text:'');

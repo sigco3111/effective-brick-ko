@@ -102,7 +102,7 @@ Sky.vault=(()=>{
  }
  function summary(g){
     const run=g.homeBoard?.s||g.s,c=g.charter;
-    return [R.modes[run.mode].title+'    /    '+run.progress+' progress',c?(C.free(c)?C.goals[c.goal].name:'헌장    /    라운드 '+c.turn+(c.hard?'  ·  전문가':'')):'헌장 시작 전',
+    return [R.modes[run.mode].title+'    /    '+run.progress+' 진행도',c?(C.free(c)?C.goals[c.goal].name:'헌장    /    라운드 '+c.turn+(c.hard?'  ·  전문가':'')):'헌장 시작 전',
       Sky.journal.count(g.notebook.visits)+' stamps    /    '+(g.post?.order.length||0)+' replies']
  }
  function report(g,msg,bad=false){

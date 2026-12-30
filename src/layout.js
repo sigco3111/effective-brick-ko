@@ -263,7 +263,7 @@ Sky.layout=(()=>{
        if(value)text(c,value,u,j,15.7,hot?P.dark:a.water?P.mint:P.lime,'number','center',r*1.83);
        else icon(c,a.fill?'swap':'plus',u,j,r*1.32,hot?P.dark:'#fff');
        const rr=Math.min(25,r+7,u,W-u,j,H-j);
-       hit(g,id,u-rr,j-rr,rr*2,rr*2,'선택 '+(p.water?'waterfront':'inland')+' site '+p.name+(value?' · '+(a.water?'$2M 환급':value+' progress'):''),false,'round')
+       hit(g,id,u-rr,j-rr,rr*2,rr*2,'선택 '+(p.water?'waterfront':'inland')+' site '+p.name+(value?' · '+(a.water?'$2M 환급':value+' 진행도'):''),false,'round')
     }
     if(!labelVisible)return;
     X.fill(c,xx-w/2-2,yy-h/2-2,w+4,h+4,edge,12);

@@ -91,7 +91,7 @@ Sky.print=(()=>{
        text(c,R.count(o.days,'day'),x+41*k,y0+.5*k,20.7*k,o.days<o.c.days?good:P.navy,'number','left',w*.38-44*k);
        c.fillStyle='#e3af74';c.fillRect(x+w*.396,y0-13*k,2*k,26*k);
        icon(c,'evolve',x+w*.47,y0,27*k,P.dark);
-       text(c,'+'+o.points+' progress',x+w*.47+22*k,y0+.5*k,21*k,o.points>base?good:col[5],'number','left',w*.51-24*k)
+       text(c,'+'+o.points+' 진행도',x+w*.47+22*k,y0+.5*k,21*k,o.points>base?good:col[5],'number','left',w*.51-24*k)
     }
     para(c,free?o.c.detail+'.':o.c.effect,x+3*k,y+105*k,w-6*k,21*k,'#282146','regular',24.5*k,3)
  }
@@ -119,7 +119,7 @@ Sky.print=(()=>{
           icon(c,'time',txt+12,v,21,'#355372');
           text(c,o.days+'d',txt+28,v,18.5,o.days<o.c.days?'#037968':P.navy,'number','left',space*.31-29);
           icon(c,'evolve',txt+space*.36,v,21,'#1671c7');
-          text(c,'+'+o.points+' progress',txt+space*.36+15,v,18,o.points>R.base(g.s,o.c)?'#037968':cols[5],'number','left',space*.635-16)
+          text(c,'+'+o.points+' 진행도',txt+space*.36+15,v,18,o.points>R.base(g.s,o.c)?'#037968':cols[5],'number','left',space*.635-16)
        }
        const top=v+(h<181?33:39),rows=Math.max(2,Math.floor((h-top-4)/22));
        para(c,free?o.c.detail+'.':o.c.effect,txt,top,space,18.3,'#282146','regular',22,rows);

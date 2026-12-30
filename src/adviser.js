@@ -64,11 +64,11 @@ Sky.adviser=(()=>{
        reply?.q?' 그다음 시도: '+reply.q.c.name+' at '+code(reply.n)+'.':reply?.pass?' 다음 카드를 패스하면 수입이 들어와요.':'';
     const facts=[];
     if(q?.water)facts.push('해안은 $2M을 돌려줘요.');
-    if(q?.bonus)facts.push('이웃이 더하는 진행도 '+q.bonus+' progress.');
-    if(q?.speedBonus)facts.push('아낀 시간이 더하는 진행도 '+q.speedBonus+' progress.');
+    if(q?.bonus)facts.push('이웃이 더하는 진행도 '+q.bonus+' 진행도.');
+    if(q?.speedBonus)facts.push('아낀 시간이 더하는 진행도 '+q.speedBonus+' 진행도.');
     if(q?.gift)facts.push('시장이 벌어오는 금액 '+R.money(q.gift)+'.');
     if(R.income(end)>R.income(s))facts.push('수입이 오르는 금액: '+R.money(R.income(end))+' per day.');
-    if(!facts.length)facts.push('두 장이 남기는 것 '+R.money((reply?.end||end).budget)+' with '+(reply?.end||end).progress+' progress.');
+    if(!facts.length)facts.push('두 장이 남기는 것 '+R.money((reply?.end||end).budget)+' / '+(reply?.end||end).progress+' 진행도.');
     return {line:headline+follow,site:n,offer:!a.pass&&!swap?'pinPlan':null,plan:a,why:'비교했어요: '+nodes+' 보이는 카드 둘로 만드는 노선. '+facts.slice(0,2).join(' ')}
  }
  function charter(c,focus,pin){
@@ -107,7 +107,7 @@ Sky.adviser=(()=>{
     const metricName=T.measures.find(q=>q[0]===metric)?.[1].toLowerCase()||'power';
     const price=R.money(d.price);
     const delta=metric==='cash'?R.money(d.a[metric]):d.a[metric];
-    return {line:'시도 '+R.cards[id].name+' at '+code(n)+' for '+price+'. 결과: '+metricName+' at '+delta+' with '+d.a.grid+' 예비 전력.',
+    return {line:'시도 '+R.cards[id].name+' at '+code(n)+' for '+price+'. 결과: '+metricName+' at '+delta+' / '+d.a.grid+' 예비 전력.',
        why:'확인했어요: '+nodes+' 다음에 맞설 합법 계획: '+t.name+'. 이건 예상: '+C.sign(d.a.trust)+' 라운드당 신뢰, 그리고 '+d.a.jams+' excess trips.',
        site:n,id,offer:'charterPlan'}
  }

@@ -153,7 +153,7 @@ Sky.planner=(()=>{
        if(sel)continue;
        const rad=Math.min(33,step*.419,u,W-u,v-head,b+3-v);
        if(rad>0){
-          const note=free?bid.fill?'replace '+R.cards[s.slots[q.n]].name:'빈 부지':bid.water?'$2M 환급':'+'+bid.join*2+' progress';
+          const note=free?bid.fill?'교체 '+R.cards[s.slots[q.n]].name:'빈 부지':bid.water?'$2M 환급':'+'+bid.join*2+' 진행도';
           hit(g,key,u-rad,v-rad,rad*2,rad*2,q.name+'. '+note)
        }
     }
@@ -227,7 +227,7 @@ Sky.planner=(()=>{
     }
     const ty=y+(m?13:323),ch=m?smallH?84:90:106,cw=(width-10)*.5;
     for(const [i,a]of opts.entries())offer(c,g,a,i,o,left+i*(cw+10),ty,cw,ch,m);
-    const result=free?explain:o.blocked||(risk?'마감을 넘겼어요':R.money(o.balance)+' 남음   /   +'+o.points+' progress');
+    const result=free?explain:o.blocked||(risk?'마감을 넘겼어요':R.money(o.balance)+' 남음   /   +'+o.points+' 진행도');
     if(!m){
        Z.inset(c,left,y+446,width,122,'base');
        icon(c,'pin',left+26,y+470,24,paper);

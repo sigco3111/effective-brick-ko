@@ -244,7 +244,7 @@ Sky.meet=(()=>{
     const buttons=[['waveDot',verb,'navy',m.guest?Sky.postbag.choice(s.opening.k).icon:'waveDot'],['walkDot',wide?'여기로 걸어가기':'걷기','navy','walk'],['insideDot',s.slots[m.n]===13?'관람차 타기':'안으로 들어가기','lime',s.slots[m.n]===13?'wheel':'door']];
     for(let j=0;j<buttons.length;j++){
        const [key,label,theme,ic]=buttons[j];
-       L.button(c,g,key,start+j*(cell+space),ty,cell,58,label,theme,ic,wide?19:17.7,false,j===0?(m.guest?verb+' with '+a.name+' (E)':'손 흔들 인사: '+a.name):j===1?'점들과 함께 걷기':'방문 '+Sky.places.name(s.slots[m.n]))
+       L.button(c,g,key,start+j*(cell+space),ty,cell,58,label,theme,ic,wide?19:17.7,false,j===0?(m.guest?verb+' / '+a.name+' (E)':'손 흔들 인사: '+a.name):j===1?'점들과 함께 걷기':'방문 '+Sky.places.name(s.slots[m.n]))
     }
     c.restore()
  }
