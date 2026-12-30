@@ -232,7 +232,7 @@ Sky.jukebox=(()=>{
     c.fillStyle='#f99945';c.fillRect(u,sy2-3,handle,6);c.fillStyle=gold;c.fillRect(u,sy2-3,handle,3);
     const held=hover(g,'room.track.seek')||a.scrub!=null;
     Z.button(c,u+handle-9,sy2-12,19,25,held?'paper':'yellow',3,1.9);
-    a.rail={x:u,w:span};hit(g,'room.track.seek',left,sy2-20,width,40,'찾기. 좌우 방향키로 움직이세요 '+(side?'three':'ten')+' seconds. Home goes to the start.',writing);
+    a.rail={x:u,w:span};hit(g,'room.track.seek',left,sy2-20,width,40,'찾기. 좌우 방향키로 '+(side?'3초':'10초')+'씩 움직여요. Home은 처음으로.',writing);
     const bt=sy2+(mobile?22:29),bh=mobile?53:62,space=mobile?9:13;
     const aux=mobile?Math.min(99,width*.245):111,main=width-2*(aux+space);
     button(c,g,'room.track.toggle',left,bt,main,bh,transport,'lime',on?'pause':'playSong',mobile?20:24,writing||locked&&!on,transport+' '+name+' (Space)');

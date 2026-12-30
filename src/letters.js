@@ -78,7 +78,7 @@ Sky.letters=(()=>{
     if(!m)return;
     m.shop={city:p.tours,n:o.n,prev:m.shop?.n??-1,seen:false};
     s.opening={n:o.n,k};
-    if(!g.page)G.note(g,person(owner(k))+' is at '+R.spots[o.n].name+'   /   편지 열기','letter');
+    if(!g.page)G.note(g,person(owner(k))+'이 '+R.spots[o.n].name+'에 있어요   /   편지 열기','letter');
     G.cue(g,'stamp')
  }
  function afterMove(g,kind,o){
@@ -159,7 +159,7 @@ Sky.letters=(()=>{
     if(active>=0&&choice(active)?.venue===id&&existing(g,active)<0){
        const q=bestPlot(g.s,active);if(q){g.site=q.n;g.manual=true}
     }
-    G.focusSite(g);G.note(g,'건설 '+R.cards[id].name+' to meet '+person(owner(k)),'mail');
+    G.focusSite(g);G.note(g,'건설 '+R.cards[id].name+', 그러면 '+person(owner(k))+'을 만나요','mail');
     G.cue(g,'pick');G.save(g);g.wire.warm?.(g);return true
  }
  function build(g,k){

@@ -159,9 +159,9 @@ Sky.arcades=(()=>{
        if(n!==e.a&&n!==e.b)continue;
        if(slot>=e.count){slot-=e.count;continue}
        const at=Sky.rules.spots[n===e.a?e.b:e.a].name;
-       if(e.line>=0)return '제가 맡을게요 '+(e.line?'코랄':'제이드')+' to '+at+'.';
+       if(e.line>=0)return '제가 맡을게요. '+(e.line?'코랄':'제이드')+'에서 '+at+'까지.';
        if(n===e.b)return '여기까지 자전거로 왔어요: '+at+'.';
-       if(e.via>=0)return '건너요 '+Sky.rules.spots[e.via].name+' to reach '+at+'.';
+       if(e.via>=0)return Sky.rules.spots[e.via].name+'을 건너서 '+at+'까지 가요.';
        return '내 일감은 옆집이에요: '+at+'.'
     }
     return mode===1?'근처에 사람 구하는 데 있어?':'자리는 아직 남아 있어.'

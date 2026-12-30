@@ -156,13 +156,13 @@ Sky.mailbox=(()=>{
     text(c,info,w/2,top+16,m?16.3:18.25,buff,'bold','center',w-2*pad-5);
     const here=s.opening?.k===k,ready=!here&&p.invite===k&&ok;
     const prior=p.marks[k]?.shop,spot=here?R.spots[s.opening.n].name:'';
-    const title=here?'만나기 '+B.person(i)+' at '+spot:ready?'초대함 '+B.person(i):can&&s.deck[0]===v.card?'초대 '+B.person(i):'부탁: '+R.cards[v.card].name;
-    const message=here?'개장일! '+B.person(i)+' brought the '+B.carts[k][0]+'.':
+    const title=here?'만나기 '+B.person(i)+' · '+spot:ready?'초대함 '+B.person(i):can&&s.deck[0]===v.card?'초대 '+B.person(i):'부탁: '+R.cards[v.card].name;
+    const message=here?'개장일! '+B.person(i)+'이 '+B.carts[k][0]+'을 가져왔어요.':
        ready?'건설 '+R.cards[v.card].name+'. '+B.person(i)+' 가져올 거예요: '+B.carts[k][0]+'.':
        !R.discovery(s)||R.openCity(s)||!ok?'다음 탐험 게임에서 호의를 쓰세요.':
        s.history.some(q=>q[0]==='favor')?'호의를 썼어요. 새 도시에서는 다시 받아요.':
-       s.deck[0]===v.card?'호의를 써서 가져오기: '+B.person(i)+' to your '+R.cards[v.card].name+'.':
-       prior&&p.tours>prior.city?'기억 '+R.spots[prior.n].name+'? 가져오라고 해 주세요: '+B.carts[k][0]+' back.':
+       s.deck[0]===v.card?'호의를 써서 부르기: '+B.person(i)+'을 '+R.cards[v.card].name+'으로.':
+       prior&&p.tours>prior.city?'기억 '+R.spots[prior.n].name+'? 다시 가져오라고 해 주세요: '+B.carts[k][0]+'.':
        '판마다 호의 하나. 짓고 나면 '+B.person(i)+' visits.';
     if(m){
        button(c,g,'letters.visit',pad,top+37,w-2*pad,56,visit,'lime','pin',22,!ok,visit+'. '+v.place);

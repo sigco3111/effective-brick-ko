@@ -47,8 +47,8 @@ Sky.gazette=(()=>{
     const headline=f.tag==='win'?['세 도시가 공동 헌장에 서명했다. 의전 비행선이 이제 강 위를 돌고 있다.','오늘 기술자들이 태양 왕관을 밝혔다. 그 고리가 물 위에 두 번째 새벽을 던진다.','가든 유니언이 하늘 온실을 열었다. 도시 최초의 공중 과수원이 지금 철이다.'][f.goal]:
        f.tag==='lost'?'의회가 물러났다. 마지막 일은 다음 행정부를 위해 이 도시 회계를 남기는 것이었다.':
        n===2?'오커 웍스와 바이올렛 키가 연방에 합류했다. 두 도시 모두 권한 경주에서 빠졌다.':
-       piers?'항구가 채우는 것 '+(piers===1?'해외 주문 하나':'해외 주문 둘')+'. 부둣가가 벌어오는 금액 '+R.money(2*piers)+' every round.':
-       f.jams?'도로가 초과한 정도 '+f.jams+' '+(f.jams===1?'trip.':'trips.')+' 계획가들이 도로 부담을 덜 새 케이블 노선을 검토하고 있어요.':
+       piers?'항구가 채우는 것 '+(piers===1?'해외 주문 하나':'해외 주문 둘')+'. 부둣가가 라운드마다 '+R.money(2*piers)+' 벌어요.':
+       f.jams?'도로 초과 통행 '+f.jams+'회. 계획가들이 도로 부담을 덜 새 케이블 노선을 검토하고 있어요.':
        f.grid<0?'전력 부족으로 연구가 느려졌어요. 도시에는 하나 더 필요해요: '+(-f.grid)+' 전력 단위가 전력망 균형에 필요해요.':
        f.techs?'연구진 보고 '+tech+'. 그들은 '+f.ideas+' 지금 예산으로 더 밀어붙일 아이디어가 남았어요.':
        '네 개의 옛 구역이 헌장의 심장을 이룬다. 만 건너편에서 두 경쟁 의회가 각자의 계획을 세우고 있다.';
@@ -86,8 +86,7 @@ Sky.gazette=(()=>{
     center('담을 수 있는 모든 좋은 소식',392,27,ink,3.14);
     text(c,'시드 '+campaign.seed,right,392,28,ink,'number','right',533,2.3);
     type(c,heading(f),900,527,span-9,106,'bold',ink,'center');
-    const lot=f.lots===1?'district':'districts';
-    const deck=f.lots+' new '+lot+'     •     '+f.pop+' 점     •     '+f.ideas+' ideas     •     '+(f.grid<0?-f.grid+' power needed':f.grid+' spare power');
+    const deck='새 구역 '+f.lots+'     •     점 '+f.pop+'     •     아이디어 '+f.ideas+'     •     '+(f.grid<0?'전력 '+(-f.grid)+' 부족':'예비 전력 '+f.grid);
     type(c,deck,900,635,span-80,44,'italic',muted,'center');
     rect(c,X-3,689,span+6,712,0,null,ink,3.1);
     c.drawImage(photo,X+4,696,span-8,698);

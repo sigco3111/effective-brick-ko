@@ -48,8 +48,8 @@ Sky.receiver=(()=>{
     const rw=m?94:151,rx=right-rw-(m?55:68);
     Z.button(c,rx,cy-21,rw,42,hover(g,'air.wallet')?'blue':'black',3,2.2,g.held==='air.wallet');
     icon(c,'ticket',rx+23,cy,24,gold);
-    text(c,g.service.bank+(m?'':g.service.bank===1?' ticket':' tickets'),rx+rw/2+12,cy,m?21:19.2,gold,'number','center',rw-48);
-    hit(g,'air.wallet',rx,cy-21,rw,42,g.service.bank+' tickets. Open the workshop');
+    text(c,g.service.bank+'장',rx+rw/2+12,cy,m?21:19.2,gold,'number','center',rw-48);
+    hit(g,'air.wallet',rx,cy-21,rw,42,'표 '+g.service.bank+'장. 작업실 열기');
     small(c,g,'air.close','close',right-(m?21:24),cy,m?42:48,'라디오 닫기 (Esc)',true);
     const v=y-(m?62:69),bh=m?46:50;
     const tw=wide/4;
@@ -177,8 +177,8 @@ Sky.receiver=(()=>{
     for(let k of [0,1])disk(c,x+w*k,split,8.3,'#0c1e33');
     const yy=split+(m?25:38),best=s.best[i];
     icon(c,'ticket',left+10,yy,m?22:28,ink);
-    text(c,p.pay+' + up to 3',left+29,yy,m?17.6:20.6,ink,'number','left',m?123:142);
-    text(c,best?'최고 '+seconds(best):'Bonus < '+J.clock(p.time),x+w-inset,yy,m?16.7:19,col,'bold','right',w*.5)
+    text(c,p.pay+' + 최대 3',left+29,yy,m?17.6:20.6,ink,'number','left',m?123:142);
+    text(c,best?'최고 '+seconds(best):'보너스 < '+J.clock(p.time),x+w-inset,yy,m?16.7:19,col,'bold','right',w*.5)
  }
  function jobs(c,g,q){
     const {x,y,wide:w,tall:h,bottom,right,m,compact}=q,a=g.overlay,s=g.service;
@@ -214,7 +214,7 @@ Sky.receiver=(()=>{
        button(c,g,same?'air.pause':paused?'air.restart':'air.medals',bx,by,u,bh,op,'navy',same?'pause':paused?'loop':'trophy',m?17.6:19);
        button(c,g,'air.start',bx+u+10,by,k-u-10,bh,same?'경로로 돌아가기':paused?'일감 재개':'일감 시작','lime',same?'pin':'right',m?18.9:21)
     }
-    a.label=p.name+'. '+p.line+' 지급 '+p.pay+' tickets. Complete at your own pace.'+(confirm?'저장한 일감을 바꿀까요?':'')
+    a.label=p.name+'. '+p.line+' 지급 표 '+p.pay+'장. 원하는 속도로 완주하세요.'+(confirm?'저장한 일감을 바꿀까요?':'')
  }
  const metricTint=active=>active?mint:gold;
  const bonuses=['세 정류장 모두에 부드럽게 정차하세요','다리 교각을 피하세요','모든 관문을 깔끔하게 통과하세요',
@@ -229,7 +229,7 @@ Sky.receiver=(()=>{
     head(c,p.name,left,y+(m?76:92),m?w*.75:w*.54,m?31:47,ink);
     text(c,value,rightX,y+(m?60:81),m?48:74,ink,'number','right',m?85:212,-1.68);
     const a1=m?y+120:y+147;
-    text(c,r?seconds(r.time)+'     /     '+r.distance+' m':'완주하면 얻는 것: '+p.pay+' tickets. No time limit.',left,a1, m?18.3:22,'#6b4320','bold','left',m?w-40:w*.65);
+    text(c,r?seconds(r.time)+'     /     '+r.distance+' m':'완주하면 얻는 것: 표 '+p.pay+'장. 시간 제한 없음.',left,a1, m?18.3:22,'#6b4320','bold','left',m?w-40:w*.65);
     const cut=a1+(m?32:43);
     c.save();c.setLineDash([7,5]);line(c,[[x+4,cut],[right-4,cut]],'#915a3259',1.3);c.restore();
     for(let n of [x,right])disk(c,n,cut,11,'#0d2236');
@@ -255,7 +255,7 @@ Sky.receiver=(()=>{
     const guide=m?45:59,tw=m?w:(w-18)*.5,btn=m?51:58;
     const row=(h-guide-btn-(m?24:30))/(m?4:2),pad=m?8:16;
     head(c,'작업실',x,y+(m?14:17),m?150:300,m?26:32);
-    text(c,s.trips+' jobs   /   '+s.earned+' tickets earned',right,y+(m?15:17),m?16.3:18.4,mint,'number','right',w-(m?150:301));
+    text(c,s.trips+'회 운행   /   표 '+s.earned+'장 획득',right,y+(m?15:17),m?16.3:18.4,mint,'number','right',w-(m?150:301));
     for(let i=0;i<4;i++){
        const p=J.works[i],rx=m?x:x+i%2*(tw+18),ry=y+guide+(m?i:Math.floor(i/2))*row,ok=J.canBuy(g,i);
        const bh=row-pad,hx=rx+(m?45:79),hy=ry+(m?24:40);
@@ -266,7 +266,7 @@ Sky.receiver=(()=>{
        const wx=m?115:146,wy=m?42:47;
        const cost=ok||'교환 '+p.cost;
        const px=rx+tw-wx-(m?7:19),py=ry+(m?6:16);
-       button(c,g,'air.buy.'+i,px,py,wx,wy,cost,ok?'navy':'lime',ok?'':'ticket',m?16.3:18,!!ok,(ok?ok+'. ':'')+p.name+' · '+p.cost+' tickets. '+p.line);
+       button(c,g,'air.buy.'+i,px,py,wx,wy,cost,ok?'navy':'lime',ok?'':'ticket',m?16.3:18,!!ok,(ok?ok+'. ':'')+p.name+' · 표 '+p.cost+'장. '+p.line);
        para(c,p.line,rx+(m?14:23),ry+(m?61:94),tw-(m?25:47),m?16.4:20,dim,'regular',m?18.23:26,2);
        if(!m)metric(c,i===3?'한 판의 카드':'모든 탈것',rx+23,ry+bh-23,233,14.6,gold)
     }
@@ -274,7 +274,7 @@ Sky.receiver=(()=>{
     button(c,g,'air.quiz',x,by,m?w*.455:302,btn,'영화 퀴즈','navy','camera',m?17.6:20.4);
     const p=x+(m?w*.455:302)+11;
     button(c,g,'air.jobs',p,by,right-p,btn,'일감 찾기','lime','ticket',m?18:21);
-    a.label='작업실. '+s.bank+' tickets available. '+s.earned+' earned.'
+    a.label='작업실. 표 '+s.bank+'장 사용 가능. '+s.earned+'장 획득.'
  }
  function quiz(c,g,q){
     const {x,y,wide:w,tall:h,bottom,right,m}=q,a=g.overlay;

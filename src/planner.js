@@ -90,7 +90,7 @@ Sky.planner=(()=>{
        const best=free?sites[0]:sites.sort((a,b)=>b.join-a.join)[0];
        const count=sites.length;
        const name=free?(i?'재건':'빈 부지'):i?'내륙':'해안';
-       const why=!best?'남은 것 없음':free?R.count(count,'site'):i?best.join?'+'+2*best.join+' from links':'시대 연결 없음':'$2M 환급';
+       const why=!best?'남은 것 없음':free?R.count(count,'site'):i?best.join?'연결에서 +'+2*best.join:'시대 연결 없음':'$2M 환급';
        return {n:best?.n??-1,ic:free?i?'swap':'plus':i?'link':'water',name,why,count}
     })
  }

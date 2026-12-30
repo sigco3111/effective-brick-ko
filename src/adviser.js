@@ -67,7 +67,7 @@ Sky.adviser=(()=>{
     if(q?.bonus)facts.push('이웃이 더하는 진행도 '+q.bonus+' 진행도.');
     if(q?.speedBonus)facts.push('아낀 시간이 더하는 진행도 '+q.speedBonus+' 진행도.');
     if(q?.gift)facts.push('시장이 벌어오는 금액 '+R.money(q.gift)+'.');
-    if(R.income(end)>R.income(s))facts.push('수입이 오르는 금액: '+R.money(R.income(end))+' per day.');
+    if(R.income(end)>R.income(s))facts.push('수입이 '+R.money(R.income(end))+' 늘어요.');
     if(!facts.length)facts.push('두 장이 남기는 것 '+R.money((reply?.end||end).budget)+' / '+(reply?.end||end).progress+' 진행도.');
     return {line:headline+follow,site:n,offer:!a.pass&&!swap?'pinPlan':null,plan:a,why:'비교했어요: '+nodes+' 보이는 카드 둘로 만드는 노선. '+facts.slice(0,2).join(' ')}
  }
@@ -78,8 +78,8 @@ Sky.adviser=(()=>{
     const t=projects.find(p=>p.id===pin)||projects.slice().sort((u,v)=>v.done/v.rows.length-u.done/u.rows.length)[0];
     if(focus==='project'){
        const needs=t.rows.filter(r=>!r.ok);
-       return {line:t.name+(needs.length?' still needs '+needs.slice(0,2).map(k=>k.label+' ('+k.val+'/'+k.need+')').join(' and ')+'.':' 준비됐어요. 사업을 열어 서명하세요.'),
-          why:'만난 상대: '+t.done+' of '+t.rows.length+' requirements with '+Math.max(0,c.limit+1-c.turn)+' rounds left.'}
+       return {line:t.name+(needs.length?'에 아직 필요: '+needs.slice(0,2).map(k=>k.label+' ('+k.val+'/'+k.need+')').join(', ')+'.':' 준비됐어요. 사업을 열어 서명하세요.'),
+          why:'조건 '+t.done+'/'+t.rows.length+' 충족, 남은 라운드 '+Math.max(0,c.limit+1-c.turn)+'.'}
     }
     const metric=focus||(['grid','jams','trust','cash','ideas'].find(k=>({grid:a.grid<2,jams:a.jams>0,trust:c.trust<61,cash:c.cash<18,ideas:true})[k]));
     let best=null,score=-Infinity,nodes=0;
@@ -107,8 +107,8 @@ Sky.adviser=(()=>{
     const metricName=T.measures.find(q=>q[0]===metric)?.[1].toLowerCase()||'power';
     const price=R.money(d.price);
     const delta=metric==='cash'?R.money(d.a[metric]):d.a[metric];
-    return {line:'시도 '+R.cards[id].name+' at '+code(n)+' for '+price+'. 결과: '+metricName+' at '+delta+' / '+d.a.grid+' 예비 전력.',
-       why:'확인했어요: '+nodes+' 다음에 맞설 합법 계획: '+t.name+'. 이건 예상: '+C.sign(d.a.trust)+' 라운드당 신뢰, 그리고 '+d.a.jams+' excess trips.',
+    return {line:'시도 '+R.cards[id].name+', '+code(n)+', '+price+'. 결과: '+metricName+' '+delta+' / 예비 전력 '+d.a.grid+'.',
+       why:'확인했어요: '+nodes+' 다음에 맞설 합법 계획: '+t.name+'. 이건 예상: '+C.sign(d.a.trust)+' 라운드당 신뢰, 초과 통행 '+d.a.jams+'.',
        site:n,id,offer:'charterPlan'}
  }
  function suggest(g,focus=''){

@@ -281,8 +281,8 @@
     lastHits=g.hits;
     const s=g.s,o=R.quote(s,s.deck[0],g.site),site=R.spots[o.n];
     const progress=R.discovery(s)?'일 '+(s.time+1)+'. '+s.progress+' / 100 진행도.':R.count(s.days,'day')+' 남음. '+s.progress+' / '+R.goal(s)+' 진행도.';
-    const description=R.openCity(s)?'포스트 특이점 유토피아. 마감 없이 무료로 지으세요.':R.stages[s.stage]+'. '+R.money(s.budget)+', earning '+R.money(R.income(s))+' per day. '+progress;
-    const card=s.phase==='lost'?' 마감을 넘겼어요.':s.phase==='choose'?' 보너스를 고르세요.':' '+o.c.name+'. '+(R.openCity(s)?'무료.':R.money(o.cost)+', '+R.count(o.days,'day')+', '+o.points+' progress. '+o.c.effect)+' 부지 '+site?.name+'. '+(o.blocked||'');
+    const description=R.openCity(s)?'포스트 특이점 유토피아. 마감 없이 무료로 지으세요.':R.stages[s.stage]+'. '+R.money(s.budget)+', 하루 '+R.money(R.income(s))+' 벌어요. '+progress;
+    const card=s.phase==='lost'?' 마감을 넘겼어요.':s.phase==='choose'?' 보너스를 고르세요.':' '+o.c.name+'. '+(R.openCity(s)?'무료.':R.money(o.cost)+', '+R.count(o.days,'day')+', 진행도 '+o.points+'. '+o.c.effect)+' 부지 '+site?.name+'. '+(o.blocked||'');
     const label=(g.overlay?(g.overlay.kind==='settings'?'그래픽과 소리. 변경은 곧바로 적용돼요.':g.overlay.kind==='photo'||g.overlay.kind==='vault'||g.overlay.kind==='garage'||g.overlay.kind==='radio'||g.overlay.kind==='club'||(g.overlay.kind==='letters'||g.overlay.kind==='musicbox')?g.overlay.label:'현장 기록. '+(g.overlay.label||'')):g.trip?Sky.roam.description(g):g.homeBoard?Sky.chamber.describe(g):g.page==='menu'?'이펙티브 브릭. 메리디안 베이. '+(g.front==='new'?'게임 모드를 고르세요.':'도시를 짓거나 만을 둘러보세요.'):description+card)+(g.toast?' '+g.toast.text:'');
     if(announcing!==label){status.textContent=label;announcing=label}
     const live=g.pending?[]:g.hits.filter(q=>!q.aliasOf&&!['sheet','dismiss','stick'].includes(q.id));

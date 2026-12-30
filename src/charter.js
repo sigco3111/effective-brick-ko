@@ -442,7 +442,7 @@ Sky.charter=(()=>{
  function expand(c,r){
     const n=r.target;
     if(r.allied||r.frozen>=c.turn||r.due!==c.turn||n<0)return;
-    if(c.owner[n]!==-1){changes(c,cities[r.i].short+' withdrew from '+S[n].name+'.');return}
+    if(c.owner[n]!==-1){changes(c,cities[r.i].short+'이 '+S[n].name+'에서 물러났다.');return}
     const bonus=bounty(c,r);r.power+=bonus;
     const id=r.i?[5,4,9,2,6]:[1,7,0,3,4];
     c.owner[n]=r.i+1;c.seen[n]=true;c.slots[n]=id[c.ground[n]];
@@ -454,7 +454,7 @@ Sky.charter=(()=>{
  function found(c,i){
     c.phase='win';c.goal=i;c.seen.fill(true);c.event=-1;
     for(const r of c.rivals){r.allied=true;r.target=-1}
-    changes(c,goals[i].name+' opened. All plans are free. The city is yours.')
+    changes(c,goals[i].name+'이 열렸다. 모든 계획이 무료다. 도시는 이제 네 것이다.')
  }
  function closeRound(c){
     if(free(c))return;
@@ -518,7 +518,7 @@ Sky.charter=(()=>{
        case 'study':
           if(!p||has(c,n))return '이미 익혔어요';
           if(p.req>=0&&!has(c,p.req))return '필요 '+tech[p.req].name;
-          return p.cost>c.ideas?'필요 '+(p.cost-c.ideas)+' more ideas':'';
+          return p.cost>c.ideas?'아이디어 '+(p.cost-c.ideas)+'개 더 필요':'';
        case 'tax':return !taxes[n]||c.tax===n?'시행 중인 정책':'';
        case 'export':{
           if(!r||r.pier>=0)return '이미 배송 중이에요';
@@ -532,7 +532,7 @@ Sky.charter=(()=>{
           if(!r||r.allied)return '이미 동맹이에요';
           if(r.next>c.turn)return '사용 가능 라운드 '+r.next;
           if(op==='pact'&&c.hard&&r.pier<0)return '항구 주문을 먼저 공급하세요';
-          if(op==='pact'&&r.deals<trades(c))return '필요 '+trades(c)+' trade credits';
+          if(op==='pact'&&r.deals<trades(c))return '교역 크레딧 '+trades(c)+'개 필요';
           return needs(op==='pact'?8:op==='block'?4:cities[n].fee);
        case 'event':
           if(c.event<0||n!==0&&n!==1)return '계류 중인 안건이 없어요';

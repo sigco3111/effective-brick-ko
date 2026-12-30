@@ -21,7 +21,7 @@ Sky.frequency=(()=>{
  const tasks=()=>text('같이 하기','소포 하나 배달해 줄 수 있어?');
  const ride=(n,kind)=>action(kind==='boat'?'출항':kind==='plane'?'거기로 날아가':'경로 '+short(n),'route',{n,kind});
  const scout=n=>action('핀치 보내기','scout',{n});
- const normal=raw=>String(raw).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f'’]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+ const normal=raw=>String(raw).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f'’]/g,'').replace(/[^a-z0-9\u1100-\u11ff\u3131-\u318e\uac00-\ud7a3]+/g,' ').normalize('NFC').trim();
  const has=(q,s)=>(' '+q+' ').includes(' '+s+' ');
  const point=n=>n===30?'메리디안 다리':n===31?'파라다이스 부두':n===32?'윅 라이트':null;
  const extra=[
@@ -74,10 +74,10 @@ Sky.frequency=(()=>{
  }
  function where(g,n){
     const r=g.trip,v=F.address(g,n);
-    if(!r)return '겨냥: '+short(n)+' 지도에 있어요.';
+    if(!r)return '목표: '+short(n)+'. 지도에 있어요.';
     const d=F.length(r,v);
     if(n===A.locate(r)||d<1.19)return '여기가 네 자리야.';
-    return '보기 '+F.bearing(r,v)+', about '+Math.round(d*17)+' m away.'
+    return '방향 '+F.bearing(r,v)+', 약 '+Math.round(d*17)+' m 떨어져 있어요.'
  }
  function brief(g,n,clue=false){
     const id=g.s.slots[n],room=id>=0?Sky.places.name(id):null;
@@ -87,7 +87,7 @@ Sky.frequency=(()=>{
     const fact=n===30?'가장 좋은 풍경은 푸른 시간이야. T로 조명을 바꿔 봐.':
       n===31?'영사기사가 마지막 다리 뒤에서 미스터리 영화를 틀고 있어.':
       n===32?'모터보트로 동쪽 다리를 지나가 봐. 등불 회랑에서 해협이 다 보여.':
-      clue?C.streets[n][1]:room?C.full(id)+' works in '+room+'.':A.mapName(g.s,n)+' 돌아갈 여유가 있어요.';
+      clue?C.streets[n][1]:room?C.full(id)+'은 '+room+'에서 일해요.':A.mapName(g.s,n)+' 돌아갈 여유가 있어요.';
     return response(title+'. '+fact+' '+where(g,n),ride(n,n>30?'boat':undefined),scout(n),visit||map())
  }
  // Finch can look up a real letter, the next unlocked request and the
@@ -106,7 +106,7 @@ Sky.frequency=(()=>{
     const picked=named>=0?named:byPlace!=null?B.owner(byPlace):
        (memory||favor)&&called?B.owner(p.invite):memory&&p.order.length?B.owner(p.order[0]):-1;
     const ferry=/\b(ferry|piers|night line|night shift|river taxi)\b/.test(q);
-    if(picked<0&&!memory&&!favor&&!ferry&&!/\b(letters?|waterfront stamps?|replies|postbag|who wrote|post office|my mail|memories|my neighbors|my neighbours|residents|my favor|my favour|lantern night)\b/.test(q))return null;
+    if(picked<0&&!memory&&!favor&&!ferry&&!/\b(letters?|waterfront stamps?|replies|postbag|who wrote|post office|my mail|memories|my neighbors|my neighbours|residents|my favor|my favour|lantern night)\b/.test(q)&&!/(편지|우편|답장|부두|이웃|기억|엽서|등불|주민|소식)/.test(q))return null;
     const next=B.pending(p),active=B.owner(p.active);
     const i=picked>=0?picked:active>=0?active:next>=0?next:p.order.length?B.owner(p.order[0]):0;
     const album=action('모든 편지','letters',{i:-1,tab:'list'});
@@ -117,22 +117,22 @@ Sky.frequency=(()=>{
        const festival=count===6?'오늘 밤은 등불의 밤이야. 이웃들이 불꽃을 준비했어.':'등불의 밤을 위해 부두 여섯 곳에 불을 밝히세요.';
        if(count<2)return response('이웃 둘이면 밤 페리를 띄울 수 있어요. '+(count?'부두가 하나뿐이야. 다른 편지를 해 봐.':'편지 두 통에 답하면 부두가 둘 열려.'),open(i),album);
        const first=k>=0?i:B.owner(p.order[0]);
-       return response('내 페리가 잇는 곳: '+count+' piers. Head to '+B.person(first)+'의 부두에서 페리를 누르거나 Z를 누르세요. '+festival,shore(first),album,menu())
+       return response('내 페리가 잇는 곳: 부두 '+count+'곳. '+B.person(first)+'의 부두에서 페리를 누르거나 Z를 누르세요. '+festival,shore(first),album,menu())
     }
     if(memory&&count===0&&picked<0)return response('에코, 클로버, 틱이 네 답장을 기다려. 편지를 골라 봐. 어떻게 돕든 새 장소는 다음 도시까지 함께 가.',open(0),open(2),open(4));
     if(called&&B.owner(p.invite)===i&&(memory||favor||p.active<0&&byPlace==null)){
        const j=p.invite,a=g.s.opening,item=B.carts[j][0],plan=R.cards[B.choice(j).card].name;
        if(a&&a.k===j){
           const slot=short(a.n);
-          return response(who+' brought the '+item+' to '+plan+' at '+slot+'. “'+B.counter(p,j)+'”',action('만나기 '+who,'opening',{k:j}),shore(i),album)
+          return response(who+'이 '+item+'을 '+plan+'('+slot+')에 가져왔어요. “'+B.counter(p,j)+'”',action('만나기 '+who,'opening',{k:j}),shore(i),album)
        }
-       if(favor||memory)return response(who+' sent you '+plan+'. 하나를 짓고 찾아보세요: '+item+' 그 거리에 있어요. 탐험 판마다 호의는 한 번이에요.',open(i),album,build())
+       if(favor||memory)return response(who+'이 '+plan+'을 보냈어요. 하나를 짓고 찾아보세요: '+item+' 그 거리에 있어요. 탐험 판마다 호의는 한 번이에요.',open(i),album,build())
     }
     if(!B.unlocked(p,i))return response(who+' 기다리는 중: '+B.person(i-1)+'. 그 편지부터 답해 봐. 어느 쪽이든 괜찮아.',open(i-1),album);
     if(p.active>=0&&i===active&&(!memory||k<0)){
        const k=p.active,v=B.choice(k),n=T.existing(g,k);
        const tip=k&1?v.task+' 편지를 열면 여정을 다시 시작해요.':
-          n>=0?'지은 곳: '+short(n)+'. 편지를 열고 방문하세요: '+T.targets[i]+' and choose '+v.inside+'.':
+          n>=0?'지은 곳: '+short(n)+'. 편지를 열고 방문하세요: '+T.targets[i]+'에서 '+v.inside+'를 고르세요.':
           R.openCity(g.s)?'고르기 '+R.cards[v.venue].name+' 무료 목록에 있어요. '+v.task:
           v.task+' '+(g.s.deck[0]===v.venue?'그건 네 손에 있어.':g.s.deck[1]===v.venue&&!g.s.swapped?'지금 교체하면 돼.':'나올 때까지 패스하거나 지어.');
        return response(who+' 도움이 필요해요. '+tip,open(i),album,build())
@@ -144,8 +144,8 @@ Sky.frequency=(()=>{
           return response(dest+' 앨범에 있어요. '+v.place+' 오늘 그 부두에 있어요. 답장을 넘기면 예전 장소로 돌아가요.',open(i),shore(i),album)
        }
        if(favor&&T.canFavor(g,k))return response('답장 열기: '+who+' 그리고 부탁해요: '+R.cards[v.card].name+'. 평소 값을 내면 돼요. '+who+' 가져올 거예요: '+B.carts[k][0]+' 지을 때.',open(i),album,build());
-       const fact=T.canFavor(g,k)?' 불러올 수 있어요: '+R.cards[v.card].name+' this run.':'';
-       return response(who+' remembers. “'+B.recall(p,k)+'” 방문 '+v.place+' at '+short(Sky.quay.piers[i].n)+'.'+fact,shore(i),open(i),album)
+       const fact=T.canFavor(g,k)?' 이번 판에 불러올 수 있어요: '+R.cards[v.card].name+'.':'';
+       return response(who+'이 기억해요. “'+B.recall(p,k)+'” '+v.place+'에서 만나요, '+short(Sky.quay.piers[i].n)+'.'+fact,shore(i),open(i),album)
     }
     const a=B.stories[i].choices;
     return response(who+' 당신에게 편지를 썼어요. '+a[0].task+' 아니면 다른 경로로 가도 돼요. '+a[1].task,open(i),album,build())
@@ -204,14 +204,14 @@ Sky.frequency=(()=>{
     if(!J.send(g,p?.n))return next(g);
     const v=j.goals[j.remote],tag=short(v.n);
     const len=F.memory(g).bird.journey.reduce((n,v,i,a)=>i?n+F.length(a[i-1],v):0,0);
-    F.memory(g).reason='지금 타는 것까지 넣어 우리 경로를 둘 다 계산했어요. 내 비행지: '+tag+' covers about '+Math.round(17*len)+' m.';
-    return response('제가 맡을게요 '+tag+' by air.'+(J.next(g)?' 다음 정류장은 '+J.next(g).name+'.':' 마지막 소포예요.')+' 라디오를 닫으면 출발할게요.',
+    F.memory(g).reason='지금 타는 것까지 넣어 우리 경로를 둘 다 계산했어요. 내 비행 구간: '+tag+', 약 '+Math.round(17*len)+' m.';
+    return response('제가 맡을게요. '+tag+' 항공으로.'+(J.next(g)?' 다음 정류장은 '+J.next(g).name+'.':' 마지막 소포예요.')+' 라디오를 닫으면 출발할게요.',
        still(),why(),post())
  }
  function recommend(g,q){
-    const focus=/\b(goal|project|win|victory|utopia)\b/.test(q)?'project':/\b(cash|budget|money|income|economy|tax)\b/.test(q)?'cash':
-       /\b(grid|energy|power|electricity|blackout)\b/.test(q)?'grid':/\b(trust|confidence|satisfaction)\b/.test(q)?'trust':
-       /\b(jams?|traffic|transport|congestion)\b/.test(q)?'jams':/\b(ideas|research|science)\b/.test(q)?'ideas':'';
+    const focus=/\b(goal|project|win|victory|utopia)\b|사업|프로젝트|유토피아|승리|이겨/.test(q)?'project':/\b(cash|budget|money|income|economy|tax)\b|현금|예산|수입|벌어|돈/.test(q)?'cash':
+       /\b(grid|energy|power|electricity|blackout)\b|전력|에너지/.test(q)?'grid':/\b(trust|confidence|satisfaction)\b|신뢰/.test(q)?'trust':
+       /\b(jams?|traffic|transport|congestion)\b|통행|교통|혼잡/.test(q)?'jams':/\b(ideas|research|science)\b|아이디어|연구/.test(q)?'ideas':'';
     const m=F.memory(g),v=Sky.adviser.suggest(g,focus);m.reason=v.why;
     return response(v.line,v.offer?action('선택 '+short(v.site),v.offer,{n:v.site,id:v.id}):null,v.why&&why(),
        g.homeBoard?text('사업 확인','이 사업은 어떻게 이겨?'):text('일일 수입','하루에 얼마 벌어?'))
@@ -227,7 +227,7 @@ Sky.frequency=(()=>{
     if(!F.dispatch(g,v))return response('소포를 나르는 중이야. 경로를 바꾸려면 먼저 다시 불러 줘.',text('다시 와'),post(),still());
     const b=m.bird,secs=Math.ceil(b.journey.reduce((s,p,i,a)=>s+(i?Math.hypot(p.x-a[i-1].x,p.y-a[i-1].y,p.z-a[i-1].z):0),0)/F.speed(g));
     m.reason='지붕과 첨탑을 피해 깨끗한 길을 찾았어. 작은 지도에 목적지를 표시해 뒀어.';
-    return response('정찰할게요 '+v.name+' 거기서 기다려요. 약 '+Math.max(1,secs)+' 라디오를 닫으면 초.',still(),ride(n,n>30?'boat':undefined),why())
+    return response('정찰할게요. '+v.name+', 거기서 기다릴게요. 약 '+Math.max(1,secs)+'초 걸려요. 라디오를 닫으면 출발해요.',still(),ride(n,n>30?'boat':undefined),why())
  }
  function secret(g){
     const m=F.memory(g);
@@ -246,6 +246,51 @@ Sky.frequency=(()=>{
  }
  const jobWords=[/\b(passenger|bus route|last connection|late shift)\b/,/\b(lost cut|salvage|film can|reel hunt)\b/,
     /\b(air mail|airmail|sky gates?|gate run|mail run)\b/,/\b(two trips|team up|couriers?)\b/,/\b(shared taxi|long way|taxi run|taxi job)\b/,/\b(photo hunt|location scout|film locations?)\b/];
+ // The radio parses Korean as well as English, so the prefilled questions
+ // above and anything typed in Korean still find the same intents.
+ function korean(g,q){
+    const m=F.memory(g),r=g.trip,j=J.job(g),p=match(g,q),n=p?.n,alias=m.nick?', '+m.nick:'';
+    if(/^(왜|어째서)/.test(q)&&m.reason)return response(m.reason,build(),here(),j?post():jobs());
+    if(/하루에 얼마|수입|벌어|현금|예산/.test(q))return recommend(g,q);
+    if(/사업|프로젝트|유토피아|이겨|승리|연구|전략|다음엔 뭘|뭘 지어|무엇을 지어|지어야|추천/.test(q))return recommend(g,q);
+    if(/어떻게 끝내|내 일감|힌트|다음 정류장|목적지|뭐 해야/.test(q))return j?next(g):response('라디오에 일감은 없어. 원할 때 맡아. 느긋한 운행도 표를 벌어.',jobs(),menu(),works());
+    if(/소포|택배|배달|나눠|대신 맡|같이 하/.test(q))return deliver(g,p);
+    if(/정찰|먼저 가|찾아 ?줘|찾아봐|표시해/.test(q))return startScout(g,n??m.where);
+    if(/비밀|숨은|이야기 하나/.test(q))return secret(g);
+    if(/퀴즈|수수께끼/.test(q))return response('필름 조각 여섯, 이 거리에 관한 이야기 여섯. 하나만 맞히면 표를 줘.',action('영화 퀴즈','quiz'),text('극장 찾기'),scare());
+    if(/고마|감사/.test(q))return response('언제든'+alias+'. 너는 거리를 따뜻하게, 나는 하늘을 볼게.',r?still():menu(),j?post():scare(),build());
+    if(/^(안녕|하이|헬로|반가)/.test(q))return response('안녕'+alias+'. '+(j?'경로는 어때?':'핀치 나인입니다. 이 주파수에 도시 전체가 잡힙니다.'),j?post():here(),build(),tasks());
+    if(/어떻게 해|조작|규칙|게임 방법|하는 법/.test(q))return response('오른쪽으로 밀면 건설, 왼쪽으로 밀면 패스야. 진행도 100이면 유토피아가 열려. 거리에서는 WASD나 스틱으로 움직이고, L로 라디오를 열어.',build(),menu(),jobs());
+    if(/다시 와|계속 둘러보기/.test(q))return response('여기 있을게. 필요하면 불러 줘.',r?still():menu(),j?post():here());
+    if(/일감|일자리|알바/.test(q)){
+       const i=J.jobs.findIndex(z=>z.name&&q.includes(z.name.toLowerCase()));
+       if(i>=0)return response(J.jobs[i].name+'. '+J.jobs[i].line+' '+J.jobs[i].pay+' 표에 보너스까지.',action(j?.id===i?'내 경로':'일감 맡기',j?.id===i?'close':'job',{i}),jobs(),menu());
+       return j?next(g):response('게시판에 일감이 여섯 개야. 탁 트인 물길, 짧은 비행, 아니면 다른 배달부와의 경주?',text('인양'),text('항공 우편'),tasks());
+    }
+    if(/누구|만나|주민|주인|에코|오트|클로버|틱|선데이/.test(q)){
+       if(p?.host)return hostReply(g,p);
+       const a=r?A.locate(r):17;
+       return hostReply(g,{n:g.s.slots[a]>=0?a:17})
+    }
+    if(/탈것|자전거|보트|비행기|택시|버스|스쿠터|모터/.test(q)){
+       const kind=vehicle(q);
+       if(kind){const v=H.byKind[kind];return response(v?v.name+' · '+v.label+'. '+v.blurb:'가장 가까운 걸을 수 있는 거리에 내릴게.',action(v?'타기 '+v.label.toLowerCase():'걸어서 가기','ride',{kind}),menu(),jobs())}
+    }
+    if(p&&n!=null){
+       if(/가 ?줘|데려다|방문|경로|이동|안내|어디야|어디 있어|찾기/.test(q)){
+          m.where=n;
+          const type=kindOf(n);
+          return response('경로를 잡았어요: '+C.name(n)+'. '+where(g,n)+' 조종하면 조종권이 돌아와요.',ride(n,type),scout(n),map())
+       }
+       return brief(g,n)
+    }
+    if(/여긴|주변|근처|여기|어디/.test(q)){
+       const a=r?A.locate(r):g.site;
+       return a>=0?brief(g,a,true):brief(g,30,true)
+    }
+    return null
+ }
+ function kindOf(n){return n>=31?'boat':null}
  function resolve(g,raw){
     const m=F.memory(g),q=normal(raw),r=g.trip,j=J.job(g),s=r?.home||g.s;
     const alias=m.nick?', '+m.nick:'';
@@ -253,6 +298,7 @@ Sky.frequency=(()=>{
     if(!q.startsWith('call me ')&&!q.startsWith('내 이름은 ')&&!q.startsWith('im called ')){
        const mail=mailbag(g,q);if(mail)return mail
     }
+    const ko=korean(g,q);if(ko)return ko
     if(/^(hi|hey|hello|yo|hola|good (morning|evening)|hiya|hello there|sup)\b/.test(q)&&q.split(' ').length<=3)return response('안녕'+alias+'. '+(j?'경로는 어때?':'핀치 나인입니다. 이 주파수에 도시 전체가 잡힙니다.'),j?post():here(),build(),tasks());
     if(/^(thanks?|thank you|good bird|cheers|nice)\b/.test(q))return response('언제든'+alias+'. 너는 거리를 따뜻하게, 나는 하늘을 볼게.',r?still():menu(),j?post():scare(),build());
     if(/\b(what is my name|whats my name|remember me|who am i)\b/.test(q))return response(m.nick?'불러 달라고 한 이름: '+m.nick+'.':'방문자 배지에는 스카우트 문라이즈라고 적혀 있어. 이번 접속에서 바꾸려면 나 불러 줘와 별명을 말해.',here(),text('너는 누구야?'));
@@ -290,7 +336,7 @@ Sky.frequency=(()=>{
     if(/\b(income|earning|earnings|per day|bank balance|cash flow)\b/.test(q)&&!g.homeBoard)return response('도시에는 '+R.money(s.budget)+'. 벌어오는 금액 '+R.money(R.income(s))+' 건설 하루당. 지금 카드를 패스하면 '+R.money(R.passGain(s))+'.',build(),works());
     if(/\b(what to build|build|building|next move|what move|next turn|best (plot|district|choice|card|site|move|strategy)|suggest|recommend|pass or|swap|finance|budget|cash|economy|money|expand|progress|income|charter|utopia|trust|project|research|traffic|jams?|win|power|grid|energy|advice|strategy|plan ahead)\b/.test(q)&&!/(where|take me|ride to|find|scout)\b/.test(q))return recommend(g,q);
     if(/\b(ticket|tickets|upgrade|perks|workshop|grant|spend|reward|score|earned|works)\b/.test(q)){
-       return response('보유 '+g.service.bank+' tickets from '+g.service.trips+' 일감과 지역 발견이에요. 셋을 모으면 시 보조금, 넷이면 새 모터, 다섯이면 부둣가 조명이에요.',works(),jobs(),tasks())
+       return response('보유 표 '+g.service.bank+'장, 일감 '+g.service.trips+'번과 지역 발견에서 모았어요. 셋을 모으면 시 보조금, 넷이면 새 모터, 다섯이면 부둣가 조명이에요.',works(),jobs(),tasks())
     }
     if(/\b(riddle|trivia|pop quiz|quiz|test me|play a game|cinema club)\b/.test(q))return response('필름 조각 여섯, 이 거리에 관한 이야기 여섯. 하나만 맞히면 표를 줘.',action('영화 퀴즈','quiz'),text('극장 찾기'),scare());
     if(/\b(joke|make me laugh|funny)\b/.test(q))return response('의회가 어차피 버스를 탔을 승객을 세어 달라고 했어. 그들은 모두 가정의 정류장에서 내렸지.',tasks(),scare(),jobs());

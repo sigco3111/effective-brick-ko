@@ -254,9 +254,9 @@ Sky.chamber=(()=>{
        const q=Sky.zoning.preview(g),w=q.a.workers;
        return '용도 지정. '+(R.spots[u.zn]?.name||'구역 짓기')+'. '+C.zones[u.tab].name+'. '+w.filled+' of '+w.homes+' 일하는 주민. '+(q.block||'허가를 내주세요.')
     }
-    if(u.watch){const f=u.watch.frames[u.watch.i];return '도시 기록. 라운드 '+f.no+'. '+f.title+'. '+f.deck+'. '+f.lots+' districts, '+f.pop+' 점.'}
+    if(u.watch){const f=u.watch.frames[u.watch.i];return '도시 기록. 라운드 '+f.no+'. '+f.title+'. '+f.deck+'. 구역 '+f.lots+'곳, 점 '+f.pop+'.'}
     if(u.routes&&!u.page)return Sky.gondola.label(u.routes.i)+'. '+u.routes.stops+'. '+u.routes.advice;
-    return (names[u.page]||'메리디안 헌장')+'. 라운드 '+c.turn+' of '+c.limit+'. '+R.money(c.cash)+', '+a.grid+' reserve power, '+a.jams+' excess trips, '+c.trust+' trust, '+c.ideas+' ideas. '+R.spots[u.n].name+' selected. '+c.log[0].line
+    return (names[u.page]||'메리디안 헌장')+'. 라운드 '+c.turn+'/'+c.limit+'. 현금 '+R.money(c.cash)+', 예비 전력 '+a.grid+', 초과 통행 '+a.jams+', 신뢰 '+c.trust+', 아이디어 '+c.ideas+'. '+R.spots[u.n].name+' 선택. '+c.log[0].line
  }
  return {bounds,view,boot,snapshot,open,resync,exit,pane,select,forecast,operation,click,key,describe}
 })();
