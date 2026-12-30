@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#181841">
+<meta name="description" content="Build a city with ten cards. Walk its streets, send gifts across the bay and hold the last train for Echo. Can you reach post-singularity utopia?">
+<meta name="version" content="3.5.0">
+<title>Effective Brick — Meridian Bay</title>
+<link rel="icon" href="__ICON__">
+<style>
+/* TYPE */
+*{box-sizing:border-box}
+html,body{color-scheme:dark;margin:0;width:100%;height:100%;overscroll-behavior:none;background:#181841;overflow:hidden}
+main{position:absolute;overflow:hidden;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+canvas{position:absolute;display:block;width:100%;height:100%;inset:0;touch-action:none;user-select:none;-webkit-user-select:none;outline:0;-webkit-tap-highlight-color:transparent}
+#map{background:#a6ccda}
+#instruments,#marker{pointer-events:none;inset:auto;display:none}
+#perf{position:absolute;left:50%;top:20.6%;transform:translate(-50%,-50%);pointer-events:none;text-align:center;white-space:pre;max-width:96%;background:linear-gradient(#274a95,#181844);color:#fff5da;padding:9px 17px;font:clamp(9px,2.85vw,14px)/1.45 BrickExpress,monospace;border:2px solid #a7d9fa;box-shadow:0 0 0 2px #111035,3px 5px 0 #100f3975}
+#perf::first-line{color:#ffdf7a}
+#aim{position:absolute;pointer-events:none;max-width:calc(100% - 16px);overflow:hidden;text-overflow:ellipsis;white-space:pre;background:linear-gradient(#254f9b,#191942);color:#fff5db;padding:8px 13px;border:2px solid #ffde75;font:15px/1.15 BrickExpress,monospace;box-shadow:0 0 0 2px #111033,2px 5px 0 #12133959}
+#aim::before{content:"";display:inline-block;background:#ffbc46;width:8px;height:8px;margin-right:9px;vertical-align:1px;box-shadow:1px 1px 0 #a04750}
+#question{position:absolute;z-index:1;min-width:0;padding:0 .82em;border:2px solid #8db7ee;color:#fffbdc;border-radius:0;background:linear-gradient(#111336,#19245b);font:16px/1.1 BrickLocal,Arial,sans-serif;outline:none;box-shadow:none;appearance:none;caret-color:#ffcb59}
+#question::placeholder{color:#bcd2e3}
+#question:focus{border-color:#9efacc;box-shadow:0 0 0 2px #87f5d329}
+#hud[data-action]{cursor:pointer!important}
+.sr{position:absolute;top:0;left:0;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+#boot{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;flex-direction:column;background:linear-gradient(#142457,#31488d 40%,#3d3d7e 64%,#603868 81%,#a95169);color:white;font:clamp(40px,7vw,90px) BrickTerminal,monospace;z-index:2;transition:opacity .24s ease-out;pointer-events:none}
+#boot img{width:min(90vw,640px);aspect-ratio:237/66;height:auto;image-rendering:pixelated}
+#boot small{font:clamp(15px,2vw,20px) BrickExpress,monospace;color:#ffefd2;letter-spacing:.02em;text-shadow:2px 2px #191739;margin-top:20px;text-align:center;max-width:90%}
+#boot i{width:min(68vw,360px);height:18px;background:#17143f;overflow:hidden;margin-top:32px;border:3px solid #161435;outline:2px solid #8ebde9;box-shadow:0 4px 0 #31224b}
+#boot i::after{content:"";display:block;width:44%;height:100%;background:linear-gradient(#ffffc8,#ffcf47,#f5833c);animation:travel 1.3s infinite ease-in-out}
+@keyframes travel{from{transform:translateX(-101%)}to{transform:translateX(242%)}}
+#proof{background:linear-gradient(#28509e,#17163c);color:#fffada;width:min(95vw,1080px);max-width:96vw;max-height:96vh;max-height:96dvh;padding:9px 9px 12px;border:3px solid #88c8ff;box-shadow:0 0 0 3px #181432,0 6px 0 3px #0c0c29;font:16px/1.35 BrickExpress,monospace}
+#proof::backdrop{background:#090830cf}
+#proof img{display:block;margin:auto;max-width:100%;height:auto;max-height:calc(95vh - 122px);max-height:calc(95dvh - 122px);object-fit:contain;touch-action:manipulation;-webkit-touch-callout:default}
+#proof footer{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:13px 2px 0}
+#proof p{flex:1 1 225px;font:14px/1.3 BrickExpress,monospace;color:#ffefc4;margin:0}
+#proof a,#proof button{border:2px solid #121333;box-shadow:inset 0 2px #ffffffab,0 3px #0b0826;border-radius:7px;background:linear-gradient(#3588de,#224595 52%,#1d3677);color:#fffce3;font:inherit;text-decoration:none;text-align:center;min-height:44px;display:grid;place-items:center;padding:6px 19px;cursor:pointer}
+#proof a{color:#39173b;background:linear-gradient(#fffdbe,#ffd050 51%,#f67f2a)}
+#proof a:focus-visible,#proof button:focus-visible{outline:3px solid #9ffffa;outline-offset:2px}
+#proof a:hover,#proof button:hover{filter:brightness(1.12)}
+@media(max-width:590px){#proof footer{gap:8px;margin-top:8px}#proof p{flex:1 0 100%;text-align:center;font-size:12px}#proof a,#proof button{flex:1;padding:5px;font-size:14px}#proof img{max-height:calc(94dvh - 137px)}}
+@media(max-height:390px) and (min-width:500px){#proof p{font-size:11px;flex-basis:130px}#proof a,#proof button{font-size:13px;min-height:36px;flex:0 0 120px}#proof img{max-height:calc(94dvh - 94px)}}
+@media(prefers-reduced-motion:reduce){#boot i::after{animation:none}#boot{transition:none}}
+</style>
+</head>
+<body>
+<main aria-label="Effective Brick game">
+<canvas id="map" aria-hidden="true"></canvas>
+<canvas id="hud" aria-hidden="true"></canvas>
+<canvas id="instruments" aria-hidden="true"></canvas>
+<canvas id="marker" aria-hidden="true"></canvas>
+<div id="aim" hidden aria-hidden="true"></div>
+<input id="question" hidden type="text" maxlength="114" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="send" aria-label="Ask Finch, your local courier" placeholder="Ask about a place, job or plan…">
+<div id="perf" hidden></div>
+<div id="boot"><!-- BRICK --><i></i><small>Building Meridian Bay…</small><noscript>Enable JavaScript to play Effective Brick.</noscript></div>
+<section class="sr">
+<h1>Effective Brick</h1>
+<p>On the title screen, use the arrows and Enter. X boards the 12:12 with Echo. When a neighbor is on the dock, P visits their pier. G enters Club 88. Inside, click to walk or use WASD. E interacts, 1 to 4 express an emotion and C opens the outfits. P visits the pier arcade. F finds Finch. Escape returns.</p>
+<p>V opens Letters on the title screen, on the building map and at Club 88. B lists the six residents. Choose 1 or 2 to answer a letter. In a reply, Enter visits the pier, F invites a guest in Discovery or meets them at their cart and R reopens the letter. Press E at the cart to try what they brought. Inside Letters, P opens your postcards and K previews your collection for saving. In the street, E reads a nearby letter and Z controls a delivery or boards the night ferry.</p>
+<p>Help two different neighbors. On a reply, H opens Night Post. Choose a pier with the arrows. Enter sends the parcel and Z takes it aboard the ferry. Press Z at the dock to deliver it. At the receiving pier, press 1 to play the gift. Space winds it up. A plays all the gifts together.</p>
+<p>Inside the Metro or Skyrail, P changes view. In the carriage, E waves and 1 or 2 sound the bells. With Echo aboard or in the Piano Lounge, Z starts a duet. Play four notes with 1 through 8. R repeats the tune, S keeps it, B cuts a record of those notes and Escape takes you back. In the Club 88 jukebox, B changes sides or takes you to the piano for the first recording. On Side B, K saves the audio and C opens your cover.</p>
+<p>When you reach utopia, press 1 through 5 to visit your newest neighbourhoods, K for a souvenir print, R to roam or Enter to keep building.</p>
+<p>Press J to govern a separate city in the Meridian Charter campaign. Survey neighboring parcels. A opens the city atlas, D changes zoning, Z plans transport, T opens research and V shows projects. I replays your history. H shows the rules.</p>
+<p>F opens Field Notes, or N in Roam. Swipe through five drawings to find three games, your passport and the Lantern Night route. In a finished city, visit the maze at D6 with the travel map. O opens graphics and sound. Use F2 in Roam and F3 for frame statistics.</p>
+<p>L opens Rides and radio, or Q from the Charter map. Use Left and Right to choose Rides, Finch, Jobs or Works. Press 1 through 6 and Enter to choose a ride or job. F talks to Finch. Press Enter to type and Enter again to send. Escape closes the radio. Z operates the job button and the right bracket switches stops. Use WASD to steer and Shift to boost. E and Q adjust plane height. P changes view. Enter lands or dismounts.</p>
+<p>T opens four tours from the planning board. Press Y to tour a finished city by Skyrail. Press Y again to return to your run.</p>
+<p>On the planning board, U opens Save and share. Press G to meet the Dots. Use the arrows or swipe to meet a neighbour. E waves, W walks and Enter visits their building. Tap a Dot on the street to say hello.</p>
+<p>Swipe right or press the right arrow to build. Swipe left or press the left arrow to pass. S swaps cards. I opens district details. H opens help. X toggles the building preview. P opens the site map. Use 1 or 2 to compare offers and Enter to select. K follows your pinned letter. B opens all districts. C shows the aerial map. Q and E rotate. Use plus and minus to zoom. 0 centers the view. M toggles sound. R roams the streets. In Roam, move with WASD and turn with the arrows or drag. Click a building or press Enter to visit. Press E or Enter to interact indoors. P toggles the follow camera on foot or in a car. On foot, press 9 for a bicycle. C drives or parks a car. B opens the garage while driving. Steer with A or D and use W for power, S for reverse and Space to brake. In the car, open the travel map with V, pick a destination and press D for an automatic drive. Steer or use the pedals to take over. F flies, Q and E change height, V opens the travel map and T changes the light. On the travel map, pick a stop and press P to follow Finch, or Enter to fast travel. Move to steer yourself and press Z to resume the walk. Press I to switch to an illustrated plan or K to download a printable map. B selects an open site on foot. X boards or leaves a train when the line is open. Space pauses a train ride. K saves a photograph. In Roam, U opens the photo walk. Drag to compose, press Space to shoot, X to change frame shape, B to toggle the stamp, P to view the album. Escape goes back.</p>
+<div id="announcement" role="status" aria-live="polite"></div>
+<nav aria-label="Game actions" id="actions"></nav>
+</section>
+</main>
+<dialog id="proof" aria-label="Postcards from Meridian Bay" aria-describedby="proof-tip">
+<img alt="Your souvenir sheet">
+<footer><p id="proof-tip">2400 × 1800 PNG. You can also hold or right-click the picture to save it.</p>
+<a download="Effective-Brick-Postcards.png">Save PNG</a><button type="button">Done</button></footer>
+</dialog>
+<script id="engine">/* CITY */</script>
+<script type="text/plain" id="jobs">/* BACKGROUND */</script>
+<script>/* PLAY */</script>
+<!-- FONTS -->
+</body>
+</html>

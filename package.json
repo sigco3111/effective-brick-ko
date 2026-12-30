@@ -1,0 +1,41 @@
+{
+  "name": "effective-brick",
+  "version": "3.5.0",
+  "private": true,
+  "description": "Effective Brick, a ten-card city builder, turn-based strategy campaign and explorable 3D city",
+  "type": "commonjs",
+  "scripts": {
+    "build": "node build.cjs",
+    "web": "node build.cjs && node render/site.cjs",
+    "test": "node test/spec.cjs && node test/discovery.cjs",
+    "verify": "node test/run.cjs",
+    "verify:native": "node test/run.cjs --native",
+    "test:charter": "node test/charter.cjs && node test/govern.cjs && node test/commerce.cjs && node test/zoning.cjs && node test/services.cjs && node test/atlas.cjs",
+    "test:world": "node test/footpaths.cjs --all && node test/streetlife-check.cjs --all",
+    "test:letters": "node test/residents.cjs && node test/mail-ui.cjs all && node test/river-post.cjs all && node test/waterline.cjs all && node test/opening-day.cjs all && node test/night-post.cjs all",
+    "test:dots": "node test/dots.cjs",
+    "test:brand": "node test/brand.cjs",
+    "test:music": "node test/music.cjs && node test/turntable.cjs && node test/duet.cjs && node test/musicbox.cjs all",
+    "test:walkthrough": "node render/walkthrough.cjs --quiet",
+    "test:play": "node test/vision-roam.cjs && node test/vision-flight.cjs && node test/vision-motion.cjs && node test/ride.cjs && node test/carriage.cjs && node test/drive.cjs && node test/auto-drive.cjs && node test/interiors.cjs && node test/props.cjs && node render/sequence.cjs",
+    "test:gpu": "node test/lights-play.cjs && node test/lights-timing.cjs",
+    "balance": "node test/balance.cjs 2000",
+    "logos": "node render/identity.cjs",
+    "map": "node render/map.cjs && node render/ticket.cjs && node render/post.cjs",
+    "neighbours": "node render/neighbours.cjs --publish",
+    "cover": "node render/cover.cjs cover --large --publish",
+    "portraits": "node --expose-gc render/portrait.cjs --publish",
+    "stills": "node --expose-gc render/postcards.cjs && node test/residents.cjs --print",
+    "soundtrack": "node -e \"process.env.EFFECTIVE_BRICK_CUT='full';require('./render/mix.cjs').score(true)\"",
+    "quick-tour": "node render/all.cjs",
+    "record": "node render/record.cjs",
+    "after-hours": "node --expose-gc render/after-hours.cjs --print",
+    "trailer:tracks": "node --expose-gc render/tracks.cjs",
+    "trailer": "node --expose-gc render/trailer.cjs --both",
+    "encore": "node --expose-gc render/encore.cjs",
+    "walkthrough": "node render/all.cjs --full"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "1.2.1"
+  }
+}

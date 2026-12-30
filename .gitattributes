@@ -1,0 +1,12 @@
+# Keep the downloadable game byte-for-byte identical on every checkout.
+* text=auto eol=lf
+src/models.js -text
+assets/audio/bank.json -text
+*.ttf binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.mp3 binary
+*.wav binary
+*.mp4 binary
+dist/** -text -diff linguist-generated=true

@@ -1,0 +1,32 @@
+# Tooling and development outputs
+node_modules/
+__pycache__/
+*.py[cod]
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*
+/tmp/
+/qa/
+/backup/
+/film-*/
+/test/*.png
+/test/*.dll
+/test/*.exe
+/test/*.jpg
+/test/*.webp
+
+# Ship the standalone game and identity art. Larger exports go in Releases.
+/dist/*
+!/dist/Effective-Brick.html
+!/dist/Effective-Brick-Thumbnail.jpg
+!/dist/Effective-Brick-Icon.png
+!/dist/Effective-Brick-Logo.png
+!/dist/Effective-Brick-Pixel-Icon.png
+!/dist/Effective-Brick-Pixel-Logo.png
+!/dist/Effective-Brick-Wordmark.png
+!/dist/Effective-Brick-Logo.svg
+!/dist/Effective-Brick-Mark.svg
+!/dist/Effective-Brick-Short.svg
+!/dist/Effective-Brick-Stacked.svg
